@@ -8,3 +8,4 @@ mlflow.db
 chroma_db/
 runs/
 .env
+feedback/
