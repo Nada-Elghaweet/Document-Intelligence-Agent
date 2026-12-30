@@ -74,32 +74,38 @@ def make_items(chunks, llm, kind, count, first_page, last_page, seed=0):
 def show(document, llm, retriever):
     import streamlit as st  # imported here because the GitHub checks do not install it
 
-    st.subheader("Study")
-    kind = st.radio("Make", ["quiz", "flashcards"], horizontal=True)
-    first = st.number_input("From page", 1, document.page_count, 1)
-    last = st.number_input("To page", 1, document.page_count, document.page_count)
+    import orbix_ui as ox
+
+    st.title("Study")
+    kind = st.radio("Make", ["quiz", "flashcards"], horizontal=True, format_func=str.capitalize)
+    first_col, last_col = st.columns(2)
+    first = first_col.number_input("From page", 1, document.page_count, 1)
+    last = last_col.number_input("To page", 1, document.page_count, document.page_count)
     count = st.slider("How many", 3, 15, 5)
     saved = st.session_state.setdefault("study", {})
     key = (document.doc_id, kind)
-    if st.button("Create"):
-        with st.spinner("Writing questions..."):
-            try:
-                saved[key] = make_items(document.chunks, llm, kind, count, first, last)
-            except LLMError as exc:
-                st.error(f"Qwen could not finish ({exc.kind}). Check that Ollama is running, then try again.")
+    if st.button("Create", type="primary"):
+        waiting = st.empty()
+        with waiting:
+            ox.thinking("Writing questions...")
+        try:
+            saved[key] = make_items(document.chunks, llm, kind, count, first, last)
+            # new keys, so picks from the last quiz do not carry over
+            st.session_state["study_round"] = st.session_state.get("study_round", 0) + 1
+        except LLMError as exc:
+            ox.notice("error", "study", f"Qwen could not finish ({exc.kind}).",
+                      "Check that Ollama is running, then try again.")
+        waiting.empty()
         if key in saved and len(saved[key]) < count:
-            st.info(f"Only {len(saved[key])} of {count} passed the checks, so there are fewer than you asked for.")
+            ox.notice("info", "study-fewer", f"Only {len(saved[key])} of {count} passed the checks.",
+                      "So there are fewer than you asked for.")
+    round_ = st.session_state.get("study_round", 0)
     for number, item in enumerate(saved.get(key, []), start=1):
+        item_key = f"{document.doc_id}-{kind}-{round_}-{number}"
         if kind == "flashcards":
-            with st.expander(f"{number}. {item['question']}"):
-                st.write(f"{item['answer']} [p. {item['page']}]")
-            continue
-        choice = st.radio(f"{number}. {item['question']}", item["options"], index=None,
-                          key=f"quiz_{document.doc_id}_{number}_{item['question']}")
-        if choice:  # the answer, explanation and page appear only after the user answers
-            right = choice == item["answer"]
-            (st.success if right else st.error)("Correct" if right else f"Answer: {item['answer']}")
-            st.caption(f"{item['explanation']} [p. {item['page']}]")
+            ox.flashcard(item, item_key)
+        else:  # the answer, explanation and page appear only after the user answers
+            ox.quiz_item(number, {**item, "why": item["explanation"]}, item_key)
     items = saved.get(key, [])
     if items:  # save buttons (export.py)
         name = st.session_state.get("file_name") or "document"

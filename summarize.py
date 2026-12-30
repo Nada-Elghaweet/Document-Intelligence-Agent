@@ -59,19 +59,26 @@ def summarize(chunks, llm, length="in 5 to 8 sentences", on_progress=lambda shar
 def show(document, llm, retriever):
     import streamlit as st  # imported here because the GitHub checks do not install it
 
-    st.subheader("Summary")
+    import orbix_ui as ox
+
+    st.title("Summary")
+    st.caption("Reads every page, so long PDFs take a minute or two.")
     kind = st.radio("Type", list(LENGTHS), horizontal=True)
     saved = st.session_state.setdefault("summaries", {})
     key = (document.doc_id, kind)
-    if st.button("Make summary"):
+    if st.button("Make summary", type="primary"):
         bar = st.progress(0.0, "Reading the document...")
         try:
             saved[key] = summarize(document.chunks, llm, LENGTHS[kind], bar.progress)
         except LLMError as exc:
-            st.error(f"Qwen could not finish ({exc.kind}). Check that Ollama is running, then try again.")
+            ox.notice("error", "summary", f"Qwen could not finish ({exc.kind}).",
+                      "Check that Ollama is running, then try again.")
         bar.empty()
     if key in saved:
-        st.markdown(saved[key] or "No readable text was found in this document.")
+        if saved[key]:
+            ox.answer(saved[key], f"summary-{kind}")
+        else:
+            ox.notice("info", "summary-empty", "No readable text was found in this document.")
     if saved.get(key):  # save buttons (export.py)
         name = st.session_state.get("file_name") or "document"
         export.download_buttons(export.summary_markdown(saved[key], kind, name), export.file_stem(name, "summary"))
