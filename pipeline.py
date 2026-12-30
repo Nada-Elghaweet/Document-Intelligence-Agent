@@ -46,6 +46,8 @@ class Document:
     index_id: str
     page_count: int
     warnings: list = field(default_factory=list)
+    chunks: list = field(default_factory=list)   # all text pieces, in page order
+    pdf_bytes: bytes = b""                       # the original file, to draw pages
 
 
 def ingest(pdf_bytes: bytes, retriever, config: AppConfig,
@@ -74,6 +76,8 @@ def ingest(pdf_bytes: bytes, retriever, config: AppConfig,
         index_id=retriever.index_document(prepared),
         page_count=check.page_count,
         warnings=prepared.get("warnings", []),
+        chunks=prepared["chunks"],
+        pdf_bytes=pdf_bytes,
     )
 
 
