@@ -5,7 +5,6 @@ Run with: streamlit run app.py
 
 from __future__ import annotations
 
-import io
 import urllib.request
 from uuid import uuid4
 
@@ -98,23 +97,6 @@ def excerpts(result: AgentResult) -> list[dict]:
             for c in result.retrieved]
 
 
-def page_picture(result: AgentResult, document, excerpts_: list[dict], selected: int | None) -> bytes | None:
-    """The evidence page with the answer's text marked in yellow (highlight.py), or None to show text."""
-    if not excerpts_ or document is None or not document.pdf_bytes:
-        return None
-    page = selected if any(e["page"] == selected for e in excerpts_) else excerpts_[0]["page"]
-    try:
-        texts, _ = highlight.find_passage(result, page)
-        image, found = highlight.highlight_page(document.pdf_bytes, page, texts)
-    except (RuntimeError, ValueError, IndexError, OSError):  # a broken page shows the text instead
-        return None
-    if not found:  # a scan: nothing could be marked, so the text is clearer
-        return None
-    out = io.BytesIO()
-    image.save(out, "PNG")
-    return out.getvalue()
-
-
 def show_result(result: AgentResult, answer_id: str, mode: str) -> None:
     """One answer, with its notices. A pressed [p. N] selects that page for the evidence panel."""
     error = pipeline.error_message(result)
@@ -134,6 +116,24 @@ def show_result(result: AgentResult, answer_id: str, mode: str) -> None:
                 st.rerun()
     if result.citation_check_failed:
         ox.citation_warning(answer_id)
+
+
+def show_evidence(result: AgentResult | None, page: int | None, document) -> None:
+    """Evidence panel. With "Show on the PDF page", the page picture is highlighted (highlight.py)."""
+    if result is None:
+        return ox.evidence_panel([], None)
+    page = page or (result.citations[0] if result.citations else None)
+    image = None
+    if page in result.citations and document.pdf_bytes and st.toggle("Show on the PDF page", key="ox-highlight"):
+        texts, exact = highlight.find_passage(result, page)
+        image, found = highlight.highlight_page(document.pdf_bytes, page, texts)
+        if not found:
+            st.caption("The text could not be marked here. The page may be a scan.")
+        elif exact:
+            st.caption("Yellow = the text that best matches the answer.")
+        else:
+            st.caption("No close match, so the whole excerpt is yellow.")
+    ox.evidence_panel(excerpts(result), page, page_image=image)
 
 
 def show_feedback(answer_id: str, result: AgentResult, mode: str, config: AppConfig) -> None:
@@ -177,9 +177,7 @@ def chat_page() -> None:
         chosen = next(((a, r) for a, r in shown if S.get("selected") and S.selected[0] == a),
                       shown[-1] if shown else (None, None))
         page = S.selected[1] if S.get("selected") and S.selected[0] == chosen[0] else None
-        shown_excerpts = excerpts(chosen[1]) if chosen[1] else []
-        picture = page_picture(chosen[1], document, shown_excerpts, page) if chosen[1] else None
-        ox.evidence_panel(shown_excerpts, page, picture)
+        show_evidence(chosen[1], page, document)
 
     question = st.chat_input("Ask a question about the document")
     if question and question.strip():
@@ -217,7 +215,7 @@ def tool_page(name: str):
             st.title(name)
             ox.needs_qwen(name.lower())
             return
-        llm = LoggedLLM(pipeline.ollama_llm(S.config), name.lower())  # every Qwen call is saved in MLflow
+        llm = LoggedLLM(pipeline.ollama_llm(S.config), name.lower())  # every call is saved in MLflow
         VIEWS[name](document, llm, get_retriever(str(S.config.chroma_dir)))
 
     page.__name__ = name.lower()  # Streamlit uses it for the page address
