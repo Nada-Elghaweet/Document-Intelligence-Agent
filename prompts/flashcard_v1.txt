@@ -1,0 +1,8 @@
+Write ONE study flashcard about the text below.
+Use only facts from the text. Keep the answer under 25 words.
+Copy the sentence that proves the answer word for word into "source".
+Reply with JSON only, in this format:
+{"question": "...", "answer": "...", "source": "..."}
+
+Text:
+$text

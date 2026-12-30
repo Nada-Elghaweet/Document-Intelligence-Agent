@@ -1,0 +1,8 @@
+Write ONE multiple-choice question about the text below.
+Use only facts from the text. Exactly one option must be correct.
+Copy the sentence that proves the answer word for word into "source".
+Reply with JSON only, in this format:
+{"question": "...", "options": ["...", "...", "...", "..."], "answer": "the correct option", "explanation": "...", "source": "..."}
+
+Text:
+$text
