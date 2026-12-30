@@ -1,0 +1,846 @@
+[
+  {
+    "id": "qasper_sentence_bert_01",
+    "pdf": "samples/public/qasper_sentence_bert.pdf",
+    "question": "What metrics are used for the STS tasks?",
+    "reference_answer": "Spearman's rank correlation",
+    "evidence": {
+      "pdf_page_index": 4,
+      "source_type": "text_layer",
+      "text": "rank correlation between the cosine-similarity of the sentence embeddings and the gold labels"
+    }
+  },
+  {
+    "id": "qasper_sentence_bert_02",
+    "pdf": "samples/public/qasper_sentence_bert.pdf",
+    "question": "How much time takes its training?",
+    "reference_answer": "20 minutes",
+    "evidence": {
+      "pdf_page_index": 3,
+      "source_type": "text_layer",
+      "text": "SBERT can be tuned in less than 20 minutes"
+    }
+  },
+  {
+    "id": "qasper_sentence_bert_03",
+    "pdf": "samples/public/qasper_sentence_bert.pdf",
+    "question": "What transfer learning tasks are evaluated?",
+    "reference_answer": "MR, CR, SUBJ, MPQA, SST, TREC, MRPC",
+    "evidence": {
+      "pdf_page_index": 6,
+      "source_type": "text_layer",
+      "text": "MR: Sentiment prediction for movie reviews"
+    }
+  },
+  {
+    "id": "qasper_sentence_bert_04",
+    "pdf": "samples/public/qasper_sentence_bert.pdf",
+    "question": "How many GPUs are used for the training of SBERT?",
+    "reference_answer": null,
+    "evidence": null
+  },
+  {
+    "id": "qasper_irony_detection_01",
+    "pdf": "samples/public/qasper_irony_detection.pdf",
+    "question": "Where did this model place in the final evaluation of the shared task?",
+    "reference_answer": "4th",
+    "evidence": {
+      "pdf_page_index": 7,
+      "source_type": "text_layer",
+      "text": "ranks 4th on this shared task"
+    }
+  },
+  {
+    "id": "qasper_irony_detection_02",
+    "pdf": "samples/public/qasper_irony_detection.pdf",
+    "question": "What in-domain data is used to continue pre-training?",
+    "reference_answer": "Dialectal tweet data",
+    "evidence": {
+      "pdf_page_index": 2,
+      "source_type": "text_layer",
+      "text": "it involves dialectal tweet data"
+    }
+  },
+  {
+    "id": "qasper_irony_detection_03",
+    "pdf": "samples/public/qasper_irony_detection.pdf",
+    "question": "What dialect is used in the Google BERT model and what is used in the task data?",
+    "reference_answer": "Modern Standard Arabic (MSA) in the Google BERT model; MSA as well as dialects such as Egyptian, Gulf, and Levantine in the task data",
+    "evidence": {
+      "pdf_page_index": 2,
+      "source_type": "text_layer",
+      "text": "almost exclusively Modern Standard Arabic (MSA)"
+    }
+  },
+  {
+    "id": "qasper_irony_detection_04",
+    "pdf": "samples/public/qasper_irony_detection.pdf",
+    "question": "What are the tasks used in the mulit-task learning setup?",
+    "reference_answer": "Author profiling and deception detection in Arabic, LAMA+DINA emotion detection, and sentiment analysis in Arabic tweets",
+    "evidence": {
+      "pdf_page_index": 4,
+      "source_type": "text_layer",
+      "text": "Our multi-task BERT models involve six different Arabic classification tasks"
+    }
+  },
+  {
+    "id": "qasper_online_harassment_01",
+    "pdf": "samples/public/qasper_online_harassment.pdf",
+    "question": "What language(s) is/are represented in the dataset?",
+    "reference_answer": "English",
+    "evidence": {
+      "pdf_page_index": 4,
+      "source_type": "text_layer",
+      "text": "tweets of the train set from english to german, french and greek"
+    }
+  },
+  {
+    "id": "qasper_online_harassment_02",
+    "pdf": "samples/public/qasper_online_harassment.pdf",
+    "question": "What baseline model is used?",
+    "reference_answer": "LastStateRNN, AvgRNN, AttentionRNN",
+    "evidence": {
+      "pdf_page_index": 8,
+      "source_type": "text_layer",
+      "text": "LastStateRNN is the classic RNN model"
+    }
+  },
+  {
+    "id": "qasper_online_harassment_03",
+    "pdf": "samples/public/qasper_online_harassment.pdf",
+    "question": "Which variation provides the best results on this dataset?",
+    "reference_answer": "The model with multi-attention mechanism and a projected layer",
+    "evidence": {
+      "pdf_page_index": 8,
+      "source_type": "text_layer",
+      "text": "particularly the one with the Projected Layer has the highest performance"
+    }
+  },
+  {
+    "id": "qasper_online_harassment_04",
+    "pdf": "samples/public/qasper_online_harassment.pdf",
+    "question": "What dataset is used for this work?",
+    "reference_answer": "The dataset from the SociaL Media And Harassment Competition of the ECML PKDD 2019 Conference",
+    "evidence": {
+      "pdf_page_index": 2,
+      "source_type": "text_layer",
+      "text": "Harassment Competition of the ECML PKDD 2019 Conference"
+    }
+  },
+  {
+    "id": "qasper_online_harassment_05",
+    "pdf": "samples/public/qasper_online_harassment.pdf",
+    "question": "What types of online harassment are studied?",
+    "reference_answer": "Indirect harassment, sexual and physical harassment",
+    "evidence": {
+      "pdf_page_index": 3,
+      "source_type": "text_layer",
+      "text": "three sub-categories which are indirect harassment, sexual and physical harassment"
+    }
+  },
+  {
+    "id": "cuad_egain_hosting_01",
+    "pdf": "samples/public/cuad_egain_hosting.pdf",
+    "question": "Which two companies made this agreement?",
+    "reference_answer": "eGain Communications Corporation and Eliance Corporation",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "entered into by eGain Communications Corporation"
+    }
+  },
+  {
+    "id": "cuad_egain_hosting_02",
+    "pdf": "samples/public/cuad_egain_hosting.pdf",
+    "question": "Which state's laws govern this agreement?",
+    "reference_answer": "California",
+    "evidence": {
+      "pdf_page_index": 3,
+      "source_type": "text_layer",
+      "text": "in accordance with the laws of the State of California"
+    }
+  },
+  {
+    "id": "cuad_egain_hosting_03",
+    "pdf": "samples/public/cuad_egain_hosting.pdf",
+    "question": "For how long does the agreement renew each time?",
+    "reference_answer": "One year",
+    "evidence": {
+      "pdf_page_index": 3,
+      "source_type": "text_layer",
+      "text": "renew automatically for successive one (1) year periods"
+    }
+  },
+  {
+    "id": "cuad_egain_hosting_04",
+    "pdf": "samples/public/cuad_egain_hosting.pdf",
+    "question": "How many days of written notice are needed to stop the renewal?",
+    "reference_answer": "30 days",
+    "evidence": {
+      "pdf_page_index": 3,
+      "source_type": "text_layer",
+      "text": "at least thirty (30) days prior written notice of its intent not to renew"
+    }
+  },
+  {
+    "id": "cuad_egain_hosting_05",
+    "pdf": "samples/public/cuad_egain_hosting.pdf",
+    "question": "What must eGain give the customer after the agreement ends?",
+    "reference_answer": "An electronic copy of the final Reports",
+    "evidence": {
+      "pdf_page_index": 3,
+      "source_type": "text_layer",
+      "text": "provide Customer with an electronic copy of the final Reports"
+    }
+  },
+  {
+    "id": "cuad_egain_hosting_06",
+    "pdf": "samples/public/cuad_egain_hosting.pdf",
+    "question": "What insurance must the customer have?",
+    "reference_answer": null,
+    "evidence": null
+  },
+  {
+    "id": "cuad_lucid_distributor_01",
+    "pdf": "samples/public/cuad_lucid_distributor.pdf",
+    "question": "How long is the first term of the agreement?",
+    "reference_answer": "Three years",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "shall be three (3) calendar years from the Agreement date"
+    }
+  },
+  {
+    "id": "cuad_lucid_distributor_02",
+    "pdf": "samples/public/cuad_lucid_distributor.pdf",
+    "question": "After the first term, for how long does the agreement renew each time?",
+    "reference_answer": "One calendar year",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "automatically renew for periods of one (1) calendar year each"
+    }
+  },
+  {
+    "id": "cuad_lucid_distributor_03",
+    "pdf": "samples/public/cuad_lucid_distributor.pdf",
+    "question": "Which state's laws govern this agreement?",
+    "reference_answer": "New York",
+    "evidence": {
+      "pdf_page_index": 7,
+      "source_type": "text_layer",
+      "text": "in accordance with the laws of the State of New York"
+    }
+  },
+  {
+    "id": "cuad_lucid_distributor_04",
+    "pdf": "samples/public/cuad_lucid_distributor.pdf",
+    "question": "How much written notice does a party need to give to end the agreement for any reason?",
+    "reference_answer": "Ninety days",
+    "evidence": {
+      "pdf_page_index": 6,
+      "source_type": "text_layer",
+      "text": "terminate this agreement by providing Ninety days Written Notice"
+    }
+  },
+  {
+    "id": "cuad_lucid_distributor_05",
+    "pdf": "samples/public/cuad_lucid_distributor.pdf",
+    "question": "At least how many full-time Lucid product managers must the distributor employ?",
+    "reference_answer": "One",
+    "evidence": {
+      "pdf_page_index": 3,
+      "source_type": "text_layer",
+      "text": "as a minimum one full-time Lucid dedicated Product Manager"
+    }
+  },
+  {
+    "id": "cuad_lucid_distributor_06",
+    "pdf": "samples/public/cuad_lucid_distributor.pdf",
+    "question": "How long is the warranty on the products?",
+    "reference_answer": null,
+    "evidence": null
+  },
+  {
+    "id": "cuad_torvec_sponsorship_01",
+    "pdf": "samples/public/cuad_torvec_sponsorship.pdf",
+    "question": "On what date was this agreement made?",
+    "reference_answer": "May 18, 2010",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "entered into as of May 18, 2010"
+    }
+  },
+  {
+    "id": "cuad_torvec_sponsorship_02",
+    "pdf": "samples/public/cuad_torvec_sponsorship.pdf",
+    "question": "When does the term of the agreement end?",
+    "reference_answer": "October 31, 2010",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "conclude on October 31, 2010"
+    }
+  },
+  {
+    "id": "cuad_torvec_sponsorship_03",
+    "pdf": "samples/public/cuad_torvec_sponsorship.pdf",
+    "question": "Which state's laws govern this agreement?",
+    "reference_answer": "New York",
+    "evidence": {
+      "pdf_page_index": 3,
+      "source_type": "text_layer",
+      "text": "according to the laws of the State of New York"
+    }
+  },
+  {
+    "id": "cuad_torvec_sponsorship_04",
+    "pdf": "samples/public/cuad_torvec_sponsorship.pdf",
+    "question": "What is the minimum limit of the general liability insurance?",
+    "reference_answer": "$1 million each occurrence",
+    "evidence": {
+      "pdf_page_index": 2,
+      "source_type": "text_layer",
+      "text": "limit of not less than $1 million each occurrence"
+    }
+  },
+  {
+    "id": "cuad_torvec_sponsorship_05",
+    "pdf": "samples/public/cuad_torvec_sponsorship.pdf",
+    "question": "What percentage of its revenue must Torvec share with the vendor?",
+    "reference_answer": null,
+    "evidence": null
+  },
+  {
+    "id": "qasper_seva_concepts_01",
+    "pdf": "samples/public/qasper_seva_concepts.pdf",
+    "question": "What metrics are used for evaluation?",
+    "reference_answer": "F1-score",
+    "evidence": {
+      "pdf_page_index": 3,
+      "source_type": "text_layer",
+      "text": "The model gives an F1-score"
+    }
+  },
+  {
+    "id": "qasper_seva_concepts_02",
+    "pdf": "samples/public/qasper_seva_concepts.pdf",
+    "question": "What is the performance of fine tuned model on this dataset?",
+    "reference_answer": "F1-score of 0.89",
+    "evidence": {
+      "pdf_page_index": 3,
+      "source_type": "text_layer",
+      "text": "an F1-score of 0.89 for the concept recognition task"
+    }
+  },
+  {
+    "id": "qasper_seva_concepts_03",
+    "pdf": "samples/public/qasper_seva_concepts.pdf",
+    "question": "What pretrained language model is used?",
+    "reference_answer": "BERT",
+    "evidence": {
+      "pdf_page_index": 3,
+      "source_type": "text_layer",
+      "text": "We choose to go with BERT"
+    }
+  },
+  {
+    "id": "qasper_seva_concepts_04",
+    "pdf": "samples/public/qasper_seva_concepts.pdf",
+    "question": "How big is constructed dataset?",
+    "reference_answer": "3700 sentences",
+    "evidence": {
+      "pdf_page_index": 3,
+      "source_type": "text_layer",
+      "text": "we annotate roughly 3700 sentences"
+    }
+  },
+  {
+    "id": "qasper_word2vec_01",
+    "pdf": "samples/public/qasper_word2vec.pdf",
+    "question": "What hyperparameters are explored?",
+    "reference_answer": "Dimension size, window size, architecture, algorithm and epochs",
+    "evidence": {
+      "pdf_page_index": 3,
+      "source_type": "text_layer",
+      "text": "describes most hyper-parameters explored for each dataset"
+    }
+  },
+  {
+    "id": "qasper_word2vec_02",
+    "pdf": "samples/public/qasper_word2vec.pdf",
+    "question": "What Named Entity Recognition dataset is used?",
+    "reference_answer": "Groningen Meaning Bank (GMB)",
+    "evidence": {
+      "pdf_page_index": 2,
+      "source_type": "text_layer",
+      "text": "that for NER is the Groningen Meaning Bank (GMB)"
+    }
+  },
+  {
+    "id": "qasper_word2vec_03",
+    "pdf": "samples/public/qasper_word2vec.pdf",
+    "question": "What sentiment analysis dataset is used?",
+    "reference_answer": "IMDb dataset of movie reviews",
+    "evidence": {
+      "pdf_page_index": 2,
+      "source_type": "text_layer",
+      "text": "The corpus used for sentiment analysis is the internet movie database (IMDb) of movie reviews"
+    }
+  },
+  {
+    "id": "qasper_data_to_text_01",
+    "pdf": "samples/public/qasper_data_to_text.pdf",
+    "question": "How is faithfulness of the resulting text evaluated?",
+    "reference_answer": "Manually inspect samples",
+    "evidence": {
+      "pdf_page_index": 5,
+      "source_type": "text_layer",
+      "text": "We manually inspect 148 samples from the seen part of the test set"
+    }
+  },
+  {
+    "id": "qasper_data_to_text_02",
+    "pdf": "samples/public/qasper_data_to_text.pdf",
+    "question": "How are typing hints suggested?",
+    "reference_answer": "By concatenating to the embedding vector",
+    "evidence": {
+      "pdf_page_index": 3,
+      "source_type": "text_layer",
+      "text": "We incorporate typing information by concatenating to the embedding vector"
+    }
+  },
+  {
+    "id": "qasper_data_to_text_03",
+    "pdf": "samples/public/qasper_data_to_text.pdf",
+    "question": "How is neural planning component trained?",
+    "reference_answer": "Plan-to-DFS mapping to perform the correct sequence of traversals, and train a neural classifier to act as a controller",
+    "evidence": {
+      "pdf_page_index": 2,
+      "source_type": "text_layer",
+      "text": "we use the plan-to-DFS mapping to perform the correct sequence of traversals"
+    }
+  },
+  {
+    "id": "qasper_gender_translation_01",
+    "pdf": "samples/public/qasper_gender_translation.pdf",
+    "question": "Which neural machine translation system is used?",
+    "reference_answer": "Google's machine translation system (GMT)",
+    "evidence": {
+      "pdf_page_index": 2,
+      "source_type": "text_layer",
+      "text": "machine translation system (GMT)"
+    }
+  },
+  {
+    "id": "qasper_gender_translation_02",
+    "pdf": "samples/public/qasper_gender_translation.pdf",
+    "question": "How is it demonstrated that the correct gender and number information is injected using this system?",
+    "reference_answer": "Correct information substantially improves it, with an increase of up to 2.3 BLEU over the baseline",
+    "evidence": {
+      "pdf_page_index": 3,
+      "source_type": "text_layer",
+      "text": "an increase of up to 2.3 BLEU over the baseline"
+    }
+  },
+  {
+    "id": "qasper_gender_translation_03",
+    "pdf": "samples/public/qasper_gender_translation.pdf",
+    "question": "What conclusions are drawn from the syntactic analysis?",
+    "reference_answer": "The method enables to control the morphological realization of first and second-person pronouns, together with verbs and adjectives related to them",
+    "evidence": {
+      "pdf_page_index": 6,
+      "source_type": "text_layer",
+      "text": "enables to control the morphological realization of first and second-person pronouns"
+    }
+  },
+  {
+    "id": "qasper_german_change_01",
+    "pdf": "samples/public/qasper_german_change.pdf",
+    "question": "What is the corpus used for the task?",
+    "reference_answer": "DTA18 and DTA19",
+    "evidence": {
+      "pdf_page_index": 2,
+      "source_type": "text_layer",
+      "text": "DTA18 and DTA19"
+    }
+  },
+  {
+    "id": "qasper_german_change_02",
+    "pdf": "samples/public/qasper_german_change.pdf",
+    "question": "How is evaluation performed?",
+    "reference_answer": "Spearman's rank-order correlation",
+    "evidence": {
+      "pdf_page_index": 2,
+      "source_type": "text_layer",
+      "text": "rank-order correlation the better the system"
+    }
+  },
+  {
+    "id": "cuad_tickets_sponsorship_01",
+    "pdf": "samples/public/cuad_tickets_sponsorship.pdf",
+    "question": "On what date was this agreement made?",
+    "reference_answer": "February 17, 1999",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "entered into on February 17, 1999"
+    }
+  },
+  {
+    "id": "cuad_tickets_sponsorship_02",
+    "pdf": "samples/public/cuad_tickets_sponsorship.pdf",
+    "question": "Which state's laws govern this agreement?",
+    "reference_answer": "California",
+    "evidence": {
+      "pdf_page_index": 2,
+      "source_type": "text_layer",
+      "text": "in accordance with the laws of the State of California"
+    }
+  },
+  {
+    "id": "cuad_tickets_sponsorship_03",
+    "pdf": "samples/public/cuad_tickets_sponsorship.pdf",
+    "question": "What is the minimum number of impressions per month that MP3.com must deliver?",
+    "reference_answer": "3,000,000",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "guaranteed minimum of 3,000,000 Impressions per month"
+    }
+  },
+  {
+    "id": "cuad_tickets_sponsorship_04",
+    "pdf": "samples/public/cuad_tickets_sponsorship.pdf",
+    "question": "How long does the agreement last?",
+    "reference_answer": "One year",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "until one (1) year subsequent to the Effective Date"
+    }
+  },
+  {
+    "id": "cuad_tickets_sponsorship_05",
+    "pdf": "samples/public/cuad_tickets_sponsorship.pdf",
+    "question": "How many days of notice must Tickets give to end the agreement for any reason?",
+    "reference_answer": "30 days",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "may terminate this Agreement for any reason upon thirty (30) days' notice"
+    }
+  },
+  {
+    "id": "cuad_tickets_sponsorship_06",
+    "pdf": "samples/public/cuad_tickets_sponsorship.pdf",
+    "question": "When can Tickets assign the agreement without MP3.com's consent?",
+    "reference_answer": "If another entity acquires substantially all the assets of Tickets",
+    "evidence": {
+      "pdf_page_index": 2,
+      "source_type": "text_layer",
+      "text": "if another entity acquires substantially all the assets of Tickets"
+    }
+  },
+  {
+    "id": "cuad_tickets_sponsorship_07",
+    "pdf": "samples/public/cuad_tickets_sponsorship.pdf",
+    "question": "What insurance must Tickets have?",
+    "reference_answer": null,
+    "evidence": null
+  },
+  {
+    "id": "cuad_gainsco_sponsorship_01",
+    "pdf": "samples/public/cuad_gainsco_sponsorship.pdf",
+    "question": "Which two companies made this agreement?",
+    "reference_answer": "Stallings Capital Group Consultants, Ltd. and GAINSCO, INC.",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "by and between Stallings Capital Group Consultants, Ltd."
+    }
+  },
+  {
+    "id": "cuad_gainsco_sponsorship_02",
+    "pdf": "samples/public/cuad_gainsco_sponsorship.pdf",
+    "question": "When does the term of the agreement end?",
+    "reference_answer": "December 31, 2010",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "January 1, 2010 and extend through December 31, 2010"
+    }
+  },
+  {
+    "id": "cuad_gainsco_sponsorship_03",
+    "pdf": "samples/public/cuad_gainsco_sponsorship.pdf",
+    "question": "Which state's laws govern this agreement?",
+    "reference_answer": "Texas",
+    "evidence": {
+      "pdf_page_index": 6,
+      "source_type": "text_layer",
+      "text": "in accordance with the internal laws of the State of Texas"
+    }
+  },
+  {
+    "id": "cuad_gainsco_sponsorship_04",
+    "pdf": "samples/public/cuad_gainsco_sponsorship.pdf",
+    "question": "What is the minimum limit of the automobile liability insurance?",
+    "reference_answer": "$5,000,000 per occurrence",
+    "evidence": {
+      "pdf_page_index": 3,
+      "source_type": "text_layer",
+      "text": "not less than $5,000,000 per occurrence"
+    }
+  },
+  {
+    "id": "cuad_gainsco_sponsorship_05",
+    "pdf": "samples/public/cuad_gainsco_sponsorship.pdf",
+    "question": "How can the Sponsor end the agreement before December 31, 2010?",
+    "reference_answer": "By giving written notice to Racing",
+    "evidence": {
+      "pdf_page_index": 5,
+      "source_type": "text_layer",
+      "text": "to terminate this Agreement by giving written notice of such termination to Racing"
+    }
+  },
+  {
+    "id": "cuad_gainsco_sponsorship_06",
+    "pdf": "samples/public/cuad_gainsco_sponsorship.pdf",
+    "question": "What does a party need before it can assign its rights to someone else?",
+    "reference_answer": "Prior written consent of the other party",
+    "evidence": {
+      "pdf_page_index": 5,
+      "source_type": "text_layer",
+      "text": "Neither party shall assign any of its rights or obligations hereunder without the prior written consent of the other party"
+    }
+  },
+  {
+    "id": "cuad_gainsco_sponsorship_07",
+    "pdf": "samples/public/cuad_gainsco_sponsorship.pdf",
+    "question": "Who has the right to audit Racing's financial records?",
+    "reference_answer": null,
+    "evidence": null
+  },
+  {
+    "id": "cuad_purinix_service_01",
+    "pdf": "samples/public/cuad_purinix_service.pdf",
+    "question": "Which two companies made this agreement?",
+    "reference_answer": "CRO Consulting (Pty) Limited and Purinix Pharmaceuticals LLC",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "by and between CRO Consulting (Pty) Limited"
+    }
+  },
+  {
+    "id": "cuad_purinix_service_02",
+    "pdf": "samples/public/cuad_purinix_service.pdf",
+    "question": "Which state's laws govern this agreement?",
+    "reference_answer": "Connecticut",
+    "evidence": {
+      "pdf_page_index": 5,
+      "source_type": "text_layer",
+      "text": "governed by the laws of the State of Connecticut"
+    }
+  },
+  {
+    "id": "cuad_purinix_service_03",
+    "pdf": "samples/public/cuad_purinix_service.pdf",
+    "question": "How many days of notice must the Client give to end the agreement without cause?",
+    "reference_answer": "30 days",
+    "evidence": {
+      "pdf_page_index": 2,
+      "source_type": "text_layer",
+      "text": "Client may terminate this Agreement on thirty (30) days written notice without cause"
+    }
+  },
+  {
+    "id": "cuad_purinix_service_04",
+    "pdf": "samples/public/cuad_purinix_service.pdf",
+    "question": "Within how many years must a legal action about the agreement be started?",
+    "reference_answer": "Five years",
+    "evidence": {
+      "pdf_page_index": 5,
+      "source_type": "text_layer",
+      "text": "must be commenced within five (5) years"
+    }
+  },
+  {
+    "id": "cuad_purinix_service_05",
+    "pdf": "samples/public/cuad_purinix_service.pdf",
+    "question": "For how many years after the agreement must CRO still assign its inventions to the Client?",
+    "reference_answer": "Three years",
+    "evidence": {
+      "pdf_page_index": 3,
+      "source_type": "text_layer",
+      "text": "for a period of three years thereafter"
+    }
+  },
+  {
+    "id": "cuad_purinix_service_06",
+    "pdf": "samples/public/cuad_purinix_service.pdf",
+    "question": "What must CRO give back to the Client when the agreement ends?",
+    "reference_answer": "All materials which were provided to CRO",
+    "evidence": {
+      "pdf_page_index": 4,
+      "source_type": "text_layer",
+      "text": "all materials which were provided to CRO under the terms of this Agreement"
+    }
+  },
+  {
+    "id": "cuad_purinix_service_07",
+    "pdf": "samples/public/cuad_purinix_service.pdf",
+    "question": "For how long does the agreement renew automatically?",
+    "reference_answer": null,
+    "evidence": null
+  },
+  {
+    "id": "cuad_hertz_trademark_01",
+    "pdf": "samples/public/cuad_hertz_trademark.pdf",
+    "question": "Which state's laws govern this agreement?",
+    "reference_answer": "California",
+    "evidence": {
+      "pdf_page_index": 4,
+      "source_type": "text_layer",
+      "text": "in accordance with the laws of the State of California"
+    }
+  },
+  {
+    "id": "cuad_hertz_trademark_02",
+    "pdf": "samples/public/cuad_hertz_trademark.pdf",
+    "question": "How many days of written notice must a party give to end the agreement?",
+    "reference_answer": "30 days",
+    "evidence": {
+      "pdf_page_index": 3,
+      "source_type": "text_layer",
+      "text": "by giving the other Party thirty (30) days' prior written notice"
+    }
+  },
+  {
+    "id": "cuad_hertz_trademark_03",
+    "pdf": "samples/public/cuad_hertz_trademark.pdf",
+    "question": "Is the license exclusive or nonexclusive?",
+    "reference_answer": "Nonexclusive",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "hereby grants Licensed Users a nonexclusive"
+    }
+  },
+  {
+    "id": "cuad_hertz_trademark_04",
+    "pdf": "samples/public/cuad_hertz_trademark.pdf",
+    "question": "In which country can the Licensed Mark be used under this license?",
+    "reference_answer": "United States",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "the Licensed Mark in the United States solely in connection with"
+    }
+  },
+  {
+    "id": "cuad_hertz_trademark_05",
+    "pdf": "samples/public/cuad_hertz_trademark.pdf",
+    "question": "What must Licensed Users not challenge?",
+    "reference_answer": "The validity of the Licensed Mark, and Licensor's ownership of it",
+    "evidence": {
+      "pdf_page_index": 2,
+      "source_type": "text_layer",
+      "text": "Licensed Users shall not challenge the validity of the Licensed Mark"
+    }
+  },
+  {
+    "id": "cuad_hertz_trademark_06",
+    "pdf": "samples/public/cuad_hertz_trademark.pdf",
+    "question": "What happens to the agreement if a third party acquires the Licensee?",
+    "reference_answer": "The agreement and the licenses terminate",
+    "evidence": {
+      "pdf_page_index": 3,
+      "source_type": "text_layer",
+      "text": "Licensee is acquired by a third party"
+    }
+  },
+  {
+    "id": "cuad_hertz_trademark_07",
+    "pdf": "samples/public/cuad_hertz_trademark.pdf",
+    "question": "What minimum amount must the Licensee buy each year?",
+    "reference_answer": null,
+    "evidence": null
+  },
+  {
+    "id": "cuad_comware_distributor_01",
+    "pdf": "samples/public/cuad_comware_distributor.pdf",
+    "question": "What is the minimum value of products that COMWARE must buy by April 15, 2000?",
+    "reference_answer": "$22,710.00",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "must purchase no less than $22,710.00 worth of Products"
+    }
+  },
+  {
+    "id": "cuad_comware_distributor_02",
+    "pdf": "samples/public/cuad_comware_distributor.pdf",
+    "question": "When does the initial distribution period end?",
+    "reference_answer": "October 15, 2000",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "April 15, 2000 through October 15, 2000"
+    }
+  },
+  {
+    "id": "cuad_comware_distributor_03",
+    "pdf": "samples/public/cuad_comware_distributor.pdf",
+    "question": "For how long does the agreement renew?",
+    "reference_answer": "6 months",
+    "evidence": {
+      "pdf_page_index": 2,
+      "source_type": "text_layer",
+      "text": "this Agreement will automatically renew for an additional 6 months"
+    }
+  },
+  {
+    "id": "cuad_comware_distributor_04",
+    "pdf": "samples/public/cuad_comware_distributor.pdf",
+    "question": "How long is the warranty on the products?",
+    "reference_answer": "3 years",
+    "evidence": {
+      "pdf_page_index": 2,
+      "source_type": "text_layer",
+      "text": "for 3 years after shipment from the manufacturer"
+    }
+  },
+  {
+    "id": "cuad_comware_distributor_05",
+    "pdf": "samples/public/cuad_comware_distributor.pdf",
+    "question": "How much written notice is needed to end the agreement for any reason?",
+    "reference_answer": "30 days",
+    "evidence": {
+      "pdf_page_index": 2,
+      "source_type": "text_layer",
+      "text": "terminate this Agreement with 30 days written notice"
+    }
+  },
+  {
+    "id": "cuad_comware_distributor_06",
+    "pdf": "samples/public/cuad_comware_distributor.pdf",
+    "question": "Which state's laws govern this agreement?",
+    "reference_answer": "Texas",
+    "evidence": {
+      "pdf_page_index": 3,
+      "source_type": "text_layer",
+      "text": "governed by the laws of the State of Texas"
+    }
+  },
+  {
+    "id": "cuad_comware_distributor_07",
+    "pdf": "samples/public/cuad_comware_distributor.pdf",
+    "question": "What insurance must COMWARE have?",
+    "reference_answer": null,
+    "evidence": null
+  }
+]
