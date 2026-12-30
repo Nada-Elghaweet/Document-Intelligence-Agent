@@ -1,0 +1,75 @@
+/* ORBIX custom CSS. Two rules carry the design:
+   1. Yellow highlighter is only ever used for evidence.
+   2. The serif (Literata) is only ever used for words that come from the PDF. */
+
+.stApp {
+  --ox-ink: light-dark(#14272B, #E6EFED);
+  --ox-soft: light-dark(#44595C, #A9BCB9);
+  --ox-line: light-dark(#CBD8D5, #38504F);
+  --ox-panel: light-dark(#F6F9F8, #1A2B2E);
+  --ox-green: light-dark(#0B6B62, #5CC4B5);
+  --ox-rust: light-dark(#9C3A1B, #F2A07F);
+  --ox-mark: light-dark(#FFE68A, #F2CB4B);
+  --ox-mark-ink: #14272B;
+  --ox-bubble: light-dark(#14272B, #2B4447);
+  --ox-serif: Literata, Georgia, serif;
+}
+
+/* Layout */
+[data-testid="stCaptionContainer"], [data-testid="stCaptionContainer"] p { color: var(--ox-soft); }
+.stMainBlockContainer { max-width: 1240px; padding-top: 5rem; }
+[data-testid="stSidebar"] hr { margin: 0.5rem 0; }
+:is(a, button, input, textarea, summary):focus-visible { outline: 3px solid var(--ox-green); outline-offset: 2px; }
+
+/* Words from the PDF */
+.ox-doc { font-family: var(--ox-serif); font-size: 1rem; line-height: 1.65; max-width: 68ch; white-space: pre-wrap; margin: 0; overflow-wrap: anywhere; }
+.ox-doc mark, .ox-cite { background: var(--ox-mark); color: var(--ox-mark-ink); }
+.ox-doc mark { padding: 2px 0; }
+.ox-cite { border-radius: 4px; padding: 1px 6px; font-weight: 600; white-space: nowrap; }
+.ox-soft { color: var(--ox-soft); font-size: 0.94rem; margin: 0; }
+.ox-good, .ox-bad { font-weight: 600; margin: 0; }
+.ox-good { color: var(--ox-green); }
+.ox-bad { color: var(--ox-rust); }
+
+.ox-options { list-style: none; margin: 0 0 0.75rem; padding: 0; }
+.ox-options li { margin: 0; padding: 0.3rem 0; }
+.ox-options li span { display: inline-block; width: 1.6rem; }
+.ox-options { padding: 0 !important; }
+.ox-options li { margin-left: 0 !important; }
+.ox-quiz { font-size: 1.2rem; line-height: 1.35; padding: 0; margin: 0.75rem 0 0; }
+.ox-front { font-size: 1.35rem; line-height: 1.35; padding: 0; margin: 0; }
+
+/* Top navigation */
+[data-testid="stTopNavLink"][aria-current="page"] { background: transparent; border-radius: 0; box-shadow: inset 0 -3px 0 var(--ox-green); }
+
+/* Chat */
+[data-testid="stChatInput"] > div { border-color: var(--ox-soft); }
+[class*="st-key-ox-q-"] { align-self: flex-end; width: fit-content !important; max-width: 80%; background: var(--ox-bubble); border-radius: 18px 18px 4px 18px; padding: 0.7rem 1.1rem; }
+[class*="st-key-ox-q-"] * { color: #FFFFFF !important; font-family: inherit; white-space: pre-wrap; }
+
+/* Evidence panel: page first, excerpts under it */
+.st-key-ox-evidence { background: var(--ox-panel); border: 1px solid var(--ox-line); padding: 1.25rem; }
+.ox-page { background: light-dark(#FFFFFF, #142326); border: 1px solid var(--ox-line); padding: 1.5rem; }
+
+/* Notices: icon and words first, colour second */
+[class*="st-key-ox-note-"] { border: 1px solid var(--ox-line); border-radius: 6px; padding: 1rem 1.25rem; background: var(--ox-panel); }
+[class*="st-key-ox-note-error-"] { border-color: var(--ox-rust); }
+[class*="st-key-ox-note-demo-"] { border-style: dashed; border-color: var(--ox-ink); }
+
+/* Waiting: a dot circles the page */
+.ox-orbit { display: flex; align-items: center; gap: 0.9rem; }
+.ox-orbit svg { width: 40px; height: 40px; flex: none; overflow: visible; }
+.ox-orbit .dot { transform-origin: 20px 20px; animation: ox-turn 1.8s linear infinite; }
+@keyframes ox-turn { to { transform: rotate(360deg); } }
+
+/* Flashcards */
+[class*="st-key-ox-card-"] { border: 1px solid var(--ox-line); border-radius: 14px; padding: 1.75rem; min-height: 230px; justify-content: center; background: var(--ox-panel); }
+[class*="st-key-ox-card-back-"] { background: light-dark(#FFFFFF, #142326); border: 2px solid var(--ox-green); animation: ox-flip 0.35s ease-out; }
+@keyframes ox-flip { from { transform: perspective(900px) rotateY(80deg); } to { transform: none; } }
+
+/* Stats: figures on ruled lines */
+[data-testid="stMetric"] { border-top: 2px solid var(--ox-ink); padding-top: 0.75rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ox-orbit .dot, [class*="st-key-ox-card-back-"] { animation: none; }
+}
