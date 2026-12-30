@@ -12,3 +12,5 @@ runs
 tests
 docs
 monitoring
+samples/public
+samples/questions_500.json
