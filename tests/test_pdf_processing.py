@@ -1,4 +1,4 @@
-"""Essential tests for pdf_processing.py.
+"""Essential tests for pdf/pdf_processing.py.
 
 Run from the repository root with either:
     python -m unittest discover -s tests -v
@@ -21,7 +21,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from PIL import Image, ImageDraw, ImageFont  # noqa: E402
 
-import pdf_processing as pp  # noqa: E402
+from pdf import pdf_processing as pp  # noqa: E402
 
 try:
     from reportlab.pdfgen import canvas as rl_canvas

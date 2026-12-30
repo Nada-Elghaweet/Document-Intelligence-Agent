@@ -3,7 +3,7 @@ import logging
 
 from conftest import FakeRetriever, chunk
 
-from agent import (
+from qwen.agent import (
     ERROR_MESSAGE,
     NOT_FOUND_MESSAGE,
     AgentConfig,
@@ -12,7 +12,7 @@ from agent import (
     check_citations,
     parse_citations,
 )
-from llm import FakeLLM, LLMTimeoutError
+from qwen.llm import FakeLLM, LLMTimeoutError
 
 GOOD = [chunk(3, 0.72, "Threads share the address space."), chunk(5, 0.55)]
 WEAK = [chunk(2, 0.10), chunk(6, 0.08)]

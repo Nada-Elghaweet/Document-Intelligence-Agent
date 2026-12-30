@@ -1,9 +1,14 @@
 import pytest
 from conftest import FakeRetriever, chunk
 
-from agent import AgentConfig, ChatAgent
-from evaluate_answers import answer_token_recall, pick_best, run_cases, summarize
-from llm import FakeLLM
+from evaluation.evaluate_answers import (
+    answer_token_recall,
+    pick_best,
+    run_cases,
+    summarize,
+)
+from qwen.agent import AgentConfig, ChatAgent
+from qwen.llm import FakeLLM
 
 CASES = [
     {"id": "a1", "pdf": "x.pdf", "question": "What checks spelling?",

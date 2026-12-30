@@ -3,8 +3,8 @@ import json
 import pytest
 from conftest import chunk
 
-from llm import FakeLLM, LLMTimeoutError
-from study import make_items, parse_item
+from features.study import make_items, parse_item
+from qwen.llm import FakeLLM, LLMTimeoutError
 
 TEXT = "Threads of one process share its memory. " * 5
 GOOD = {"question": "What do threads share?", "options": ["Memory", "Stack", "Registers", "Nothing"],

@@ -4,8 +4,8 @@ import urllib.error
 
 import pytest
 
-import llm as llm_module
-from llm import (
+from qwen import llm as llm_module
+from qwen.llm import (
     FakeLLM,
     LLMTimeoutError,
     LLMTruncatedError,
@@ -13,7 +13,7 @@ from llm import (
     OllamaLLM,
     clean_output,
 )
-from prompts import render_prompt
+from qwen.prompts import render_prompt
 
 
 def test_fake_llm_returns_in_order_and_records_calls():

@@ -12,10 +12,10 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from agent import AgentResult, ChatAgent, Turn
 from config import AppConfig
-from llm import LLM, FakeLLM, OllamaLLM
-from pdf_processing import PDFValidationError, validate_pdf
+from pdf.pdf_processing import PDFValidationError, validate_pdf
+from qwen.agent import AgentResult, ChatAgent, Turn
+from qwen.llm import LLM, FakeLLM, OllamaLLM
 
 # Codes not listed here (file too large, too many pages) already have a clear message.
 UPLOAD_MESSAGES = {
@@ -63,7 +63,7 @@ def ingest(pdf_bytes: bytes, retriever, config: AppConfig,
 
         if prepare is None:
             # Imported here because it needs tokenizers, which CI does not have.
-            from prepare_chunks import prepare_chunks as prepare
+            from pdf.prepare_chunks import prepare_chunks as prepare
         try:
             prepared = prepare(path)
         except PDFValidationError as exc:

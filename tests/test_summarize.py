@@ -1,8 +1,8 @@
 ﻿import pytest
 from conftest import chunk
 
-from llm import FakeLLM, LLMTimeoutError
-from summarize import PART_SIZE, summarize
+from features.summarize import PART_SIZE, summarize
+from qwen.llm import FakeLLM, LLMTimeoutError
 
 
 def test_every_part_is_read_and_wrong_pages_are_removed():

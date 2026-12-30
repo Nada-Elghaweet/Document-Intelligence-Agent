@@ -4,9 +4,9 @@ import pytest
 from conftest import FakeRetriever, chunk
 
 import pipeline
-from agent import Turn
 from config import load_config
-from llm import FakeLLM, LLMTimeoutError, LLMUnavailableError
+from qwen.agent import Turn
+from qwen.llm import FakeLLM, LLMTimeoutError, LLMUnavailableError
 
 PDF = (Path(__file__).parent / "sample_mixed_digital_scanned.pdf").read_bytes()
 DOC = pipeline.Document(doc_id="doc", index_id="idx", page_count=3)

@@ -1,8 +1,7 @@
 import csv
 import io
 
-from agent import AgentResult
-from export import (
+from features.export import (
     chat_markdown,
     file_stem,
     markdown_pdf,
@@ -10,6 +9,7 @@ from export import (
     study_markdown,
     summary_markdown,
 )
+from qwen.agent import AgentResult
 
 QUIZ = [{"question": "What do threads share?", "options": ["Memory", "Stack", "Registers", "PC"],
          "answer": "Memory", "explanation": "Threads of one process share its memory.", "page": 3}]

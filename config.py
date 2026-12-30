@@ -8,8 +8,8 @@ from pathlib import Path
 
 import yaml
 
-from agent import AgentConfig
-from pdf_processing import PipelineConfig
+from pdf.pdf_processing import PipelineConfig
+from qwen.agent import AgentConfig
 
 ROOT = Path(__file__).resolve().parent
 
@@ -41,9 +41,8 @@ def load_config(path: Path = ROOT / "config.yaml") -> AppConfig:
 def index_settings() -> dict:
     """Chunking and embedding settings, read from Manar's modules for display and logs."""
     # Imported here because these modules load chromadb and torch, which CI does not have.
-    import prepare_chunks
-    import retrieval
-
+    from pdf import prepare_chunks
+    from search import retrieval
     return {
         "chunk_size": prepare_chunks.CHUNK_SIZE,
         "chunk_overlap": prepare_chunks.CHUNK_OVERLAP,

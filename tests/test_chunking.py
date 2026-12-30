@@ -1,4 +1,4 @@
-"""Tests for chunking.py.
+"""Tests for pdf/chunking.py.
 
 Run from the repository root with either:
     python -m unittest discover -s tests -v
@@ -19,10 +19,10 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-import chunking as ck  # noqa: E402
+from pdf import chunking as ck  # noqa: E402
 
 try:
-    import pdf_processing as pp
+    from pdf import pdf_processing as pp
 except ImportError:  # pragma: no cover
     pp = None
 try:
@@ -36,7 +36,7 @@ MIXED_PDF = Path(__file__).with_name("sample_mixed_digital_scanned.pdf")
 
 
 def make_page(index, text, label=None, doc_id="doc1", source_type="text_layer", flags=None):
-    """A page dict with the fields chunking.py reads (same shape as pdf_processing output)."""
+    """A page dict with the fields pdf/chunking.py reads (same shape as pdf_processing output)."""
     return {
         "doc_id": doc_id, "pdf_page_index": index, "printed_page_label": label,
         "source": {"type": source_type}, "raw_text": text, "ocr_text": None, "text": text,

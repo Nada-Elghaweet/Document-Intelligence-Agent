@@ -4,8 +4,8 @@ pytest.importorskip("prometheus_client")
 
 from prometheus_client import CollectorRegistry, generate_latest
 
-from metrics import append_jsonl
-from metrics_exporter import StatsCollector
+from tracking.metrics import append_jsonl
+from tracking.metrics_exporter import StatsCollector
 
 
 def answer(mode, total_s, not_found=False, errors=()):

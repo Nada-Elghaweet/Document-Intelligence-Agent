@@ -2,9 +2,9 @@ import sqlite3
 
 import pytest
 
-import mlflow_log
-from llm import FakeLLM, LLMTimeoutError
-from mlflow_log import LoggedLLM, wait_until_saved
+from qwen.llm import FakeLLM, LLMTimeoutError
+from tracking import mlflow_log
+from tracking.mlflow_log import LoggedLLM, wait_until_saved
 
 
 def test_answer_still_comes_back_when_mlflow_fails(monkeypatch, tmp_path):
@@ -50,7 +50,7 @@ def test_each_call_is_saved_without_the_prompt(tmp_path):
 
 def test_old_trials_are_copied_once_and_the_old_file_is_unchanged(tmp_path):
     mlflow = pytest.importorskip("mlflow")
-    from copy_old_trials import OLD_ID, PARENT_ID, copy_folder
+    from evaluation.copy_old_trials import OLD_ID, PARENT_ID, copy_folder
 
     old = tmp_path / "answers"
     old.mkdir()

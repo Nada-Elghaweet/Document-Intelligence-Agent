@@ -35,7 +35,7 @@ jobs:
       - name: Lint (ruff)
         run: >
           ruff check .
-          --extend-exclude pdf_processing.py,chunking.py,diagram_evidence.py,prepare_chunks.py,tests/test_chunking.py,tests/test_pdf_processing.py
+          --extend-exclude pdf/pdf_processing.py,pdf/chunking.py,pdf/diagram_evidence.py,pdf/prepare_chunks.py,tests/test_chunking.py,tests/test_pdf_processing.py
 
       - name: Tests (pytest)
         run: pytest -q -rs tests
@@ -48,7 +48,7 @@ jobs:
       - uses: actions/checkout@v6
 
       - name: Build the app image
-        run: docker build -t doc-agent-app .
+        run: docker build -f docker/Dockerfile -t doc-agent-app .
 
       - name: Start it and check it answers
         run: |
@@ -66,7 +66,7 @@ jobs:
       - name: Check the app can save MLflow runs
         run: |
           docker exec app python -c "
-          import mlflow, mlflow_log
+          import mlflow; from tracking import mlflow_log
           with mlflow.start_run(experiment_id=mlflow_log.open_experiment('ci-check')):
               mlflow.log_metric('ok', 1)
           print('MLflow saved in', mlflow_log.RUNS_DIR)

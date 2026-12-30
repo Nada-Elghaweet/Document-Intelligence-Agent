@@ -1,8 +1,8 @@
 from conftest import FakeRetriever, chunk
 
-from explain import explain, page_text
-from llm import FakeLLM
+from features.explain import explain, page_text
 from pipeline import Document
+from qwen.llm import FakeLLM
 
 
 def test_prompt_has_the_selection_and_related_text():

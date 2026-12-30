@@ -1,7 +1,7 @@
 # Document Intelligence Agent: runtime stack.
 # This file has the LLM part (Ollama + Qwen3-4B on the NVIDIA GPU) and the Streamlit app.
 # Prometheus and Grafana services get added here later.
-# No NVIDIA GPU? See docker-compose.cpu.yml.
+# No NVIDIA GPU? See docker/docker-compose.cpu.yml.
 #
 #   docker compose up -d --build  # first start downloads the model (~2.5 GB) once
 #   docker compose logs -f ollama-pull
@@ -66,7 +66,9 @@ services:
   # Streamlit app: http://localhost:8501
   app:
     image: ghcr.io/nada-elghaweet/document-intelligence-agent:latest   # published by the CD workflow; `docker compose pull app` downloads it
-    build: .                    # `--build` makes it from this folder instead
+    build:                      # `--build` makes it from this folder instead
+      context: .
+      dockerfile: docker/Dockerfile
     restart: unless-stopped
     environment:
       OLLAMA_URL: http://ollama:11434
@@ -74,7 +76,7 @@ services:
     volumes:
       - chroma_db:/app/chroma_db          # search index survives restarts
       - monitoring:/app/monitoring        # stats and 👍/👎 ratings survive restarts
-      - runs:/app/runs                    # MLflow: every Qwen call (README-mlflow.md)
+      - runs:/app/runs                    # MLflow: every Qwen call (docs/README-mlflow.md)
     ports:
       - "127.0.0.1:${APP_PORT:-8501}:8501"
     depends_on:
@@ -87,7 +89,7 @@ services:
     image: ghcr.io/nada-elghaweet/document-intelligence-agent:latest   # same image as the app
     profiles: [monitoring]
     restart: unless-stopped
-    command: ["python", "metrics_exporter.py"]
+    command: ["python", "-m", "tracking.metrics_exporter"]
     volumes:
       - monitoring:/app/monitoring:ro
 
@@ -106,7 +108,7 @@ services:
     profiles: [monitoring]
     restart: unless-stopped
     volumes:
-      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./docker/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
       - prometheus_data:/prometheus
     ports:
       - "127.0.0.1:9090:9090"
@@ -121,8 +123,8 @@ services:
       GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:-admin}
       GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /etc/grafana/dashboards/doc-agent.json
     volumes:
-      - ./grafana/provisioning:/etc/grafana/provisioning:ro
-      - ./grafana/dashboards:/etc/grafana/dashboards:ro
+      - ./docker/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./docker/grafana/dashboards:/etc/grafana/dashboards:ro
       - grafana_data:/var/lib/grafana
     ports:
       - "127.0.0.1:3000:3000"

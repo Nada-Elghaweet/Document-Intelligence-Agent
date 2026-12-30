@@ -10,24 +10,26 @@ from uuid import uuid4
 
 import streamlit as st
 
-import explain
-import export
-import highlight
-import orbix_ui as ox
 import pipeline
-import study
-import summarize
-from agent import AgentResult, Turn
 from config import AppConfig, index_settings, load_config
-from feedback import FEEDBACK_FILE, feedback_record, load_feedback, save_feedback
-from metrics import (
+from features import explain, export, study, summarize
+from qwen.agent import AgentResult, Turn
+from search import highlight
+from tracking.feedback import (
+    FEEDBACK_FILE,
+    feedback_record,
+    load_feedback,
+    save_feedback,
+)
+from tracking.metrics import (
     ANSWERS_FILE,
     answer_record,
     append_jsonl,
     read_jsonl,
     summarize_answers,
 )
-from mlflow_log import LoggedLLM
+from tracking.mlflow_log import LoggedLLM
+from ui import orbix_ui as ox
 
 DEMO, QWEN = "Demo (no AI)", "Qwen (Ollama)"
 VIEWS = {"Summary": summarize.show, "Study": study.show, "Read": explain.show}
@@ -37,7 +39,7 @@ S = st.session_state
 @st.cache_resource(show_spinner="Loading the search model...")
 def get_retriever(chroma_dir: str):
     # Imported here because it loads torch and chromadb, which is slow.
-    from retrieval import Retriever
+    from search.retrieval import Retriever
 
     return Retriever(chroma_dir)
 
@@ -119,7 +121,7 @@ def show_result(result: AgentResult, answer_id: str, mode: str) -> None:
 
 
 def show_evidence(result: AgentResult | None, page: int | None, document) -> None:
-    """Evidence panel. With "Show on the PDF page", the page picture is highlighted (highlight.py)."""
+    """Evidence panel. With "Show on the PDF page", the page picture is highlighted (search/highlight.py)."""
     if result is None:
         return ox.evidence_panel([], None)
     page = page or (result.citations[0] if result.citations else None)
@@ -168,7 +170,7 @@ def chat_page() -> None:
             ox.question(question, answer_id)
             show_result(result, answer_id, answer_mode)
             show_feedback(answer_id, result, answer_mode, config)
-        if S.chat:  # save buttons (export.py)
+        if S.chat:  # save buttons (features/export.py)
             name = S.get("file_name") or "document"
             chat = [(q, r) for _, q, r, _ in S.chat]
             export.download_buttons(export.chat_markdown(chat, name), export.file_stem(name, "chat"))

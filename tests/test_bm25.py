@@ -1,6 +1,6 @@
 from conftest import chunk
 
-from bm25 import BM25Retriever
+from search.bm25 import BM25Retriever
 
 
 def test_chunk_with_the_rare_word_is_first():

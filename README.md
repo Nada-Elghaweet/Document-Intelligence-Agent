@@ -1,4 +1,28 @@
-# PDF Processing
+# Document Intelligence Agent
+
+Upload a PDF, ask questions, and get answers with page citations from Qwen, which runs on your own computer through Ollama.
+
+## Folder layout
+
+| Folder | What is in it |
+|---|---|
+| `app.py`, `pipeline.py`, `config.py`, `config.yaml` | The Streamlit app and its settings (run `streamlit run app.py`) |
+| `pdf/` | Reading PDFs: checking, text, OCR, cleaning and chunks |
+| `search/` | Finding the right chunks: MiniLM + ChromaDB, BM25, highlighting |
+| `qwen/` | Qwen through Ollama: the LLM client, the chat agent and `qwen/prompts/` |
+| `features/` | The Summary, Study and Read pages, and export |
+| `tracking/` | Stats numbers, Prometheus exporter, thumbs up/down, MLflow logging |
+| `evaluation/` | Scripts that score search and answers, and the hand-scoring sheets |
+| `ui/` | The ORBIX look: styles, logo and page parts |
+| `docker/` | Dockerfile, CPU compose file, Prometheus and Grafana settings |
+| `docs/` | Guides: app, deploy, MLflow, Qwen answers, results |
+| `samples/`, `tests/`, `static/` | Sample PDFs and questions, tests, fonts |
+
+Scripts in a folder run from the repo root with `-m`, for example `python -m evaluation.evaluate_answers`.
+
+The rest of this file covers PDF processing and chunking (`pdf/`).
+
+## PDF Processing
 
 Turns an uploaded PDF into page-level JSON for the Document Intelligence Agent: validation, text extraction, OCR for pages that need it, and conservative English cleaning. CPU only, free and open-source tools, no external APIs.
 
@@ -9,7 +33,7 @@ Turns an uploaded PDF into page-level JSON for the Document Intelligence Agent: 
 | OCR | Tesseract (English), 300 DPI, deskew and Otsu binarisation, only for pages that need it |
 | Cleaning | Conservative English rules; `raw_text` and `ocr_text` are never modified, cleaning only produces `text` and `search_text` |
 
-Chunking is a separate module, `chunking.py` (see [Chunking](#chunking)), that reads this module's output. Retrieval is handled downstream.
+Chunking is a separate module, `pdf/chunking.py` (see [Chunking](#chunking)), that reads this module's output. Retrieval is handled downstream.
 
 ## Install
 
@@ -30,7 +54,7 @@ Without Tesseract, everything except OCR still works. Pages that need OCR are fl
 ## Usage
 
 ```python
-import pdf_processing as pp
+from pdf import pdf_processing as pp
 
 result = pp.process_pdf("lecture1.pdf")     # raises PDFValidationError if the file is rejected
 for page in result["pages"]:
@@ -150,8 +174,8 @@ Splits the page-level JSON from `process_pdf` into chunk-level JSON for embeddin
 ## Usage
 
 ```python
-import pdf_processing as pp
-import chunking as ck
+from pdf import pdf_processing as pp
+from pdf import chunking as ck
 
 result = pp.process_pdf("lecture1.pdf")
 chunked = ck.chunk_document(result)                       # provisional defaults

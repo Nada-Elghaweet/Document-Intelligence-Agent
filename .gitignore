@@ -9,3 +9,6 @@ chroma_db/
 runs/
 .env
 monitoring/
+
+# Local slides (the repo is public)
+docs/*.pptx

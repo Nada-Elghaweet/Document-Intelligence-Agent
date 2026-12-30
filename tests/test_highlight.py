@@ -3,8 +3,8 @@ from pathlib import Path
 from conftest import chunk
 from PIL import ImageChops
 
-from agent import AgentResult
-from highlight import find_passage, highlight_page
+from qwen.agent import AgentResult
+from search.highlight import find_passage, highlight_page
 
 ROOT = Path(__file__).parents[1]
 PDF = (ROOT / "samples" / "threads_pages_3-7.pdf").read_bytes()

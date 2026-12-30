@@ -1,6 +1,6 @@
 # App settings. Environment variables QWEN_MODEL, OLLAMA_URL and LLM_TIMEOUT_S
 # override the llm section (Docker uses them).
-# Chunk size and embedding model are set in prepare_chunks.py and retrieval.py.
+# Chunk size and embedding model are set in pdf/prepare_chunks.py and search/retrieval.py.
 
 agent:
   top_k: 5
