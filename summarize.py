@@ -1,5 +1,6 @@
 """Summarize the whole document: summarize each part, then join the parts."""
 
+import export
 from agent import check_citations
 from llm import LLMError
 from prompts import render_prompt
@@ -71,3 +72,6 @@ def show(document, llm, retriever):
         bar.empty()
     if key in saved:
         st.markdown(saved[key] or "No readable text was found in this document.")
+    if saved.get(key):  # save buttons (export.py)
+        name = st.session_state.get("file_name") or "document"
+        export.download_buttons(export.summary_markdown(saved[key], kind, name), export.file_stem(name, "summary"))

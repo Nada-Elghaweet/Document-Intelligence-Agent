@@ -3,6 +3,7 @@
 import json
 import random
 
+import export
 from llm import LLMError
 from prompts import render_prompt
 
@@ -99,3 +100,8 @@ def show(document, llm, retriever):
             right = choice == item["answer"]
             (st.success if right else st.error)("Correct" if right else f"Answer: {item['answer']}")
             st.caption(f"{item['explanation']} [p. {item['page']}]")
+    items = saved.get(key, [])
+    if items:  # save buttons (export.py)
+        name = st.session_state.get("file_name") or "document"
+        export.download_buttons(export.study_markdown(items, kind, name), export.file_stem(name, kind),
+                                export.study_csv(items, kind))
