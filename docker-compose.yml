@@ -65,8 +65,8 @@ services:
 
   # Streamlit app: http://localhost:8501
   app:
-    image: doc-agent-app
-    build: .
+    image: ghcr.io/nada-elghaweet/document-intelligence-agent:latest   # published by the CD workflow; `docker compose pull app` downloads it
+    build: .                    # `--build` makes it from this folder instead
     restart: unless-stopped
     environment:
       OLLAMA_URL: http://ollama:11434
@@ -74,6 +74,7 @@ services:
     volumes:
       - chroma_db:/app/chroma_db          # search index survives restarts
       - monitoring:/app/monitoring        # stats and 👍/👎 ratings survive restarts
+      - runs:/app/runs                    # MLflow: every Qwen call (README-mlflow.md)
     ports:
       - "127.0.0.1:${APP_PORT:-8501}:8501"
     depends_on:
@@ -81,14 +82,24 @@ services:
         condition: service_completed_successfully
 
   # Monitoring (optional): docker compose --profile monitoring up -d
-  # Grafana: http://localhost:3000   Prometheus: http://localhost:9090
+  # Grafana: http://localhost:3000   Prometheus: http://localhost:9090   MLflow: http://localhost:5000
   metrics:                                # serves the Stats numbers to Prometheus
-    image: doc-agent-app                  # same image as the app
+    image: ghcr.io/nada-elghaweet/document-intelligence-agent:latest   # same image as the app
     profiles: [monitoring]
     restart: unless-stopped
     command: ["python", "metrics_exporter.py"]
     volumes:
       - monitoring:/app/monitoring:ro
+
+  mlflow:                                 # MLflow page for the app's Qwen calls (they are saved in the runs volume)
+    image: ghcr.io/nada-elghaweet/document-intelligence-agent:latest
+    profiles: [monitoring]
+    restart: unless-stopped
+    command: ["mlflow", "ui", "--backend-store-uri", "sqlite:////app/runs/mlflow.db", "--host", "0.0.0.0", "--port", "5000"]
+    volumes:
+      - runs:/app/runs
+    ports:
+      - "127.0.0.1:5000:5000"
 
   prometheus:
     image: prom/prometheus:v3.16.0
@@ -118,9 +129,21 @@ services:
     depends_on:
       - prometheus
 
+  # Public link (optional): docker compose --profile tunnel up -d
+  # Then `docker compose logs tunnel` shows a https://....trycloudflare.com link. No account needed.
+  # Anyone with the link can use the app, and Qwen questions are saved in MLflow: stop it after the demo.
+  tunnel:
+    image: cloudflare/cloudflared:2026.12.2
+    profiles: [tunnel]
+    restart: unless-stopped
+    command: ["tunnel", "--no-autoupdate", "--url", "http://app:8501"]
+    depends_on:
+      - app
+
 volumes:
   ollama_models:
   chroma_db:
   monitoring:
   prometheus_data:
   grafana_data:
+  runs:

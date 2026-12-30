@@ -99,6 +99,22 @@ Stop with `docker compose --profile monitoring down`.
 
 Without Docker: `.venv\Scripts\python metrics_exporter.py` serves the numbers at http://localhost:9101/metrics.
 
+## Published image (CD)
+
+To deploy and run the demo on the GPU laptop, follow `README-deploy.md`.
+
+After CI passes on `main`, the CD workflow (`.github/workflows/cd.yml`) builds the app image and publishes it to GitHub's image storage:
+
+- `ghcr.io/nada-elghaweet/document-intelligence-agent:latest` is the newest `main`
+- `...:sha-<7 letters of the commit>` is one exact version, to go back to if a new one breaks
+
+To run the published image instead of building it (for example on the demo laptop):
+
+```powershell
+docker compose pull app
+docker compose up -d          # GPU laptop; add the -f files for the CPU version
+```
+
 ## Tests and CI
 
 ```powershell

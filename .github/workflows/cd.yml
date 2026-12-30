@@ -1,0 +1,64 @@
+name: CD
+
+# After CI passes on main, build the app image and publish it to GitHub's image storage (GHCR):
+#   ghcr.io/nada-elghaweet/document-intelligence-agent:latest     newest main
+#   ghcr.io/nada-elghaweet/document-intelligence-agent:sha-1a2b3c4 one exact commit, to go back to
+# "Run workflow" on the Actions tab publishes the current main by hand.
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write   # to push to GHCR with the built-in token; no secrets needed
+
+concurrency:
+  group: cd
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    # Only when CI passed for a push to main (not for a pull request into main).
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Choose the commit and image name
+        id: meta
+        env:
+          SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
+          REPO: ${{ github.repository }}
+        run: |
+          echo "sha=$SHA" >> "$GITHUB_OUTPUT"
+          echo "image=ghcr.io/${REPO,,}" >> "$GITHUB_OUTPUT"   # GHCR names must be lowercase
+          echo "short=${SHA::7}" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ steps.meta.outputs.sha }}   # exactly the commit CI tested
+
+      - uses: docker/setup-buildx-action@v4
+
+      - uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - uses: docker/build-push-action@v7
+        with:
+          context: .
+          push: true
+          tags: |
+            ${{ steps.meta.outputs.image }}:latest
+            ${{ steps.meta.outputs.image }}:sha-${{ steps.meta.outputs.short }}
+          labels: |
+            org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
+            org.opencontainers.image.revision=${{ steps.meta.outputs.sha }}
+            org.opencontainers.image.description=Document Intelligence Agent: Streamlit app (Qwen runs in Ollama)
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
