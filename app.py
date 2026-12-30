@@ -5,11 +5,14 @@ Run with: streamlit run app.py
 
 from __future__ import annotations
 
+from uuid import uuid4
+
 import streamlit as st
 
 import pipeline
 from agent import AgentResult, Turn
 from config import AppConfig, index_settings, load_config
+from feedback import feedback_record, save_feedback
 
 DEMO, QWEN = "Demo (no AI)", "Qwen (Ollama)"
 AVATARS = {"user": ":material/person:", "assistant": ":material/auto_stories:"}
@@ -87,6 +90,19 @@ def show_result(result: AgentResult) -> None:
                 st.text(chunk["text"])
 
 
+def show_feedback(answer_id: str, result: AgentResult, mode: str, config: AppConfig) -> None:
+    """👍/👎 under an answer. Saves metadata only, never the question or answer."""
+    key = f"feedback_{answer_id}"
+
+    def save() -> None:
+        if st.session_state[key] is not None:
+            save_feedback(feedback_record(
+                answer_id, st.session_state[key] == 1, result, mode="demo" if mode == DEMO else "qwen",
+                model="demo" if mode == DEMO else config.model, qa_prompt=config.agent.qa_prompt))
+
+    st.feedback("thumbs", key=key, on_change=save)
+
+
 def main() -> None:
     st.set_page_config(page_title="Document Intelligence Agent", page_icon="📄")
     config = load_config()
@@ -109,16 +125,17 @@ def main() -> None:
         st.write("Upload a PDF in the sidebar to start.")
         return
 
-    for question, result, _ in st.session_state.chat:
+    for answer_id, question, result, answer_mode in st.session_state.chat:
         st.chat_message("user", avatar=AVATARS["user"]).text(question)
         with st.chat_message("assistant", avatar=AVATARS["assistant"]):
             show_result(result)
+            show_feedback(answer_id, result, answer_mode, config)
 
     question = st.chat_input("Ask a question about the document")
     if question and question.strip():
         st.chat_message("user", avatar=AVATARS["user"]).text(question)
         # Failed, not-found and other-mode answers would only confuse the follow-up rewrite.
-        history = [Turn(q, r.answer) for q, r, m in st.session_state.chat
+        history = [Turn(q, r.answer) for _, q, r, m in st.session_state.chat
                    if m == mode and not r.errors and not r.not_found]
         llm = pipeline.demo_llm() if mode == DEMO else pipeline.ollama_llm(config)
         with st.chat_message("assistant", avatar=AVATARS["assistant"]):
@@ -126,7 +143,9 @@ def main() -> None:
                 result = pipeline.ask(question, document, get_retriever(str(config.chroma_dir)),
                                       llm, config, history)
             show_result(result)
-        st.session_state.chat.append((question, result, mode))
+            answer_id = uuid4().hex
+            show_feedback(answer_id, result, mode, config)
+        st.session_state.chat.append((answer_id, question, result, mode))
 
 
 if __name__ == "__main__":

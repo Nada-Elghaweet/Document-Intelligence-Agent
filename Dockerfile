@@ -12,7 +12,7 @@ RUN pip install --no-cache-dir torch==2.15.0 --index-url https://download.pytorc
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-RUN useradd --create-home app && mkdir chroma_db && chown app chroma_db
+RUN useradd --create-home app && mkdir chroma_db feedback && chown app chroma_db feedback
 USER app
 
 # Download MiniLM now (pinned in retrieval.py), so the app starts without internet.
