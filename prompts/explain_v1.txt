@@ -1,0 +1,14 @@
+A student is reading ONE document and does not understand the selected text.
+Explain the selected text in simple words, in at most 5 sentences.
+
+Rules:
+1. Use the excerpts below. After each fact from an excerpt, cite its page like [p. 4].
+2. If the excerpts do not explain it, start with exactly: "The document does not explain this." Then give a short general explanation that starts with "General knowledge:" and has no page numbers.
+
+Selected text (from page $page):
+$selection
+
+Excerpts:
+$context
+
+Explanation:
