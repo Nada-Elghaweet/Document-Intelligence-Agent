@@ -39,3 +39,26 @@ jobs:
 
       - name: Tests (pytest)
         run: pytest -q -rs tests
+
+  # Builds the app image and checks that it starts, so a broken Dockerfile is caught.
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Build the app image
+        run: docker build -t doc-agent-app .
+
+      - name: Start it and check it answers
+        run: |
+          docker run -d --name app -p 8501:8501 doc-agent-app
+          for i in $(seq 1 30); do
+            curl -fs http://localhost:8501/_stcore/health && exit 0
+            sleep 2
+          done
+          docker logs app
+          exit 1
+
+      - name: Check it does not run as root
+        run: test "$(docker exec app id -u)" != "0"
