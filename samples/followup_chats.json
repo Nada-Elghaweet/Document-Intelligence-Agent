@@ -1,0 +1,417 @@
+[
+  {
+    "id": "chat_01",
+    "pdf": "samples/threads_pages_3-7.pdf",
+    "turns": [
+      {
+        "question": "Which benefit lets an app keep running when part of the process is blocked?",
+        "reference_answer": "Responsiveness",
+        "page": 5
+      },
+      {
+        "question": "What are the other benefits?",
+        "reference_answer": "Resource sharing, economy, scalability",
+        "page": 5
+      }
+    ]
+  },
+  {
+    "id": "chat_02",
+    "pdf": "samples/threads_pages_3-7.pdf",
+    "turns": [
+      {
+        "question": "Why are threads lighter than processes to create?",
+        "reference_answer": "Process creation is heavy-weight while thread creation is light-weight",
+        "page": 2
+      },
+      {
+        "question": "Give examples of tasks in an application that can use them.",
+        "reference_answer": "Update display, fetch data, spell checking, answer a network request",
+        "page": 2
+      },
+      {
+        "question": "Are kernels usually built that way too?",
+        "reference_answer": "Yes, kernels are generally multithreaded",
+        "page": 2
+      }
+    ]
+  },
+  {
+    "id": "chat_03",
+    "pdf": "samples/threads_pages_3-7.pdf",
+    "turns": [
+      {
+        "question": "What does scalability mean as a benefit of threads?",
+        "reference_answer": "Process can take advantage of multicore architectures",
+        "page": 5
+      },
+      {
+        "question": "And economy?",
+        "reference_answer": "Cheaper than process creation, thread switching lower overhead than context switching",
+        "page": 5
+      },
+      {
+        "question": "What about resource sharing?",
+        "reference_answer": "Threads share resources of process, easier than shared memory or message passing",
+        "page": 5
+      }
+    ]
+  },
+  {
+    "id": "chat_04",
+    "pdf": "samples/threads_pages_3-7.pdf",
+    "turns": [
+      {
+        "question": "Which approaches to implicit threading does the chapter cover?",
+        "reference_answer": "Thread pools, fork-join, and Grand Central Dispatch",
+        "page": 1
+      },
+      {
+        "question": "For which operating systems does it describe how threads are represented?",
+        "reference_answer": "Windows and Linux",
+        "page": 1
+      },
+      {
+        "question": "And which threading APIs?",
+        "reference_answer": "Pthreads, Java, and Windows",
+        "page": 1
+      }
+    ]
+  },
+  {
+    "id": "chat_05",
+    "pdf": "samples/proposal_pages_7-11.pdf",
+    "turns": [
+      {
+        "question": "What does the doc_id field store?",
+        "reference_answer": "Stable identifier derived from a hash of the file contents",
+        "page": 1
+      },
+      {
+        "question": "And the page field?",
+        "reference_answer": "1-based page number where the chunk starts; enables [p. N] citations",
+        "page": 1
+      },
+      {
+        "question": "What about char_start and char_end?",
+        "reference_answer": "Character offsets within the page text, used to highlight evidence",
+        "page": 1
+      }
+    ]
+  },
+  {
+    "id": "chat_06",
+    "pdf": "samples/proposal_pages_7-11.pdf",
+    "turns": [
+      {
+        "question": "What is the first preprocessing step?",
+        "reference_answer": "Validation",
+        "page": 1
+      },
+      {
+        "question": "What does it check?",
+        "reference_answer": "MIME type and file signature, file size and page count",
+        "page": 1
+      },
+      {
+        "question": "And what happens if the file is encrypted?",
+        "reference_answer": "Reject encrypted or corrupted files with a clear message",
+        "page": 1
+      }
+    ]
+  },
+  {
+    "id": "chat_07",
+    "pdf": "samples/proposal_pages_7-11.pdf",
+    "turns": [
+      {
+        "question": "Which embedding model is the baseline?",
+        "reference_answer": "all-MiniLM-L6-v2",
+        "page": 2
+      },
+      {
+        "question": "How many dimensions do its embeddings have?",
+        "reference_answer": "384",
+        "page": 2
+      },
+      {
+        "question": "What are the planned alternatives to it?",
+        "reference_answer": "BAAI/bge-small-en-v1.5 and all-mpnet-base-v2",
+        "page": 2
+      }
+    ]
+  },
+  {
+    "id": "chat_08",
+    "pdf": "samples/proposal_pages_7-11.pdf",
+    "turns": [
+      {
+        "question": "What chunk size does the baseline use?",
+        "reference_answer": "About 200 tokens",
+        "page": 1
+      },
+      {
+        "question": "And how much overlap?",
+        "reference_answer": "About 40 tokens",
+        "page": 1
+      },
+      {
+        "question": "Why that overlap?",
+        "reference_answer": "So that sentences spanning a boundary remain retrievable",
+        "page": 1
+      }
+    ]
+  },
+  {
+    "id": "chat_09",
+    "pdf": "samples/proposal_pages_7-11.pdf",
+    "turns": [
+      {
+        "question": "Which vector database is the baseline store?",
+        "reference_answer": "ChromaDB",
+        "page": 2
+      },
+      {
+        "question": "What is the faster alternative?",
+        "reference_answer": "FAISS",
+        "page": 2
+      },
+      {
+        "question": "What is the cost of using it?",
+        "reference_answer": "Managing metadata separately",
+        "page": 2
+      }
+    ]
+  },
+  {
+    "id": "chat_10",
+    "pdf": "samples/proposal_pages_7-11.pdf",
+    "turns": [
+      {
+        "question": "Which LLM is the proposed baseline generator?",
+        "reference_answer": "Qwen3-4B",
+        "page": 3
+      },
+      {
+        "question": "How is it served?",
+        "reference_answer": "Locally through Ollama",
+        "page": 3
+      },
+      {
+        "question": "What are the alternatives to it?",
+        "reference_answer": "Qwen3-8B and Mistral 7B Instruct",
+        "page": 3
+      },
+      {
+        "question": "Which mode will it run in?",
+        "reference_answer": "Non-thinking mode",
+        "page": 3
+      }
+    ]
+  },
+  {
+    "id": "chat_11",
+    "pdf": "samples/proposal_pages_7-11.pdf",
+    "turns": [
+      {
+        "question": "Why does RAG suit this project?",
+        "reference_answer": "The knowledge is in the user's document, not in the model; documents change per user, so retraining is impractical; retrieved passages provide evidence for citations",
+        "page": 2
+      },
+      {
+        "question": "Does its retrieval stage use the LLM?",
+        "reference_answer": "No, retrieval does not use the LLM",
+        "page": 2
+      },
+      {
+        "question": "How many chunks does that stage return in the baseline?",
+        "reference_answer": "k = 5",
+        "page": 2
+      }
+    ]
+  },
+  {
+    "id": "chat_12",
+    "pdf": "samples/proposal_pages_7-11.pdf",
+    "turns": [
+      {
+        "question": "What are the two mechanisms for unanswerable questions?",
+        "reference_answer": "A retrieval threshold and a prompt rule",
+        "page": 3
+      },
+      {
+        "question": "How does the first one work?",
+        "reference_answer": "If the highest similarity score is below a tuned threshold, the LLM is not called and the system replies that the answer was not found",
+        "page": 3
+      },
+      {
+        "question": "Where is it tuned?",
+        "reference_answer": "On the development split, using the unanswerable questions",
+        "page": 3
+      }
+    ]
+  },
+  {
+    "id": "chat_13",
+    "pdf": "samples/proposal_pages_7-11.pdf",
+    "turns": [
+      {
+        "question": "Which summarization approach is proposed?",
+        "reference_answer": "Map-reduce summarization",
+        "page": 3
+      },
+      {
+        "question": "Why can't it rely on top-k retrieval?",
+        "reference_answer": "Summaries must cover the full text",
+        "page": 3
+      },
+      {
+        "question": "How is the key points mode different?",
+        "reference_answer": "It reuses the same pipeline with a different prompt",
+        "page": 3
+      }
+    ]
+  },
+  {
+    "id": "chat_14",
+    "pdf": "samples/proposal_pages_7-11.pdf",
+    "turns": [
+      {
+        "question": "What does Recall@k measure?",
+        "reference_answer": "Fraction of questions for which at least one evidence page appears among the top-k retrieved chunks",
+        "page": 4
+      },
+      {
+        "question": "And Precision@k?",
+        "reference_answer": "Fraction of the top-k chunks that come from evidence pages",
+        "page": 4
+      },
+      {
+        "question": "What about MRR?",
+        "reference_answer": "Mean reciprocal rank of the first relevant chunk",
+        "page": 4
+      }
+    ]
+  },
+  {
+    "id": "chat_15",
+    "pdf": "samples/proposal_pages_7-11.pdf",
+    "turns": [
+      {
+        "question": "What is the target for Recall@5?",
+        "reference_answer": "0.70",
+        "page": 5
+      },
+      {
+        "question": "And for faithfulness?",
+        "reference_answer": "85% of answers fully supported",
+        "page": 5
+      },
+      {
+        "question": "And for latency?",
+        "reference_answer": "p95 30 s per question on CPU, 10 s with a GPU",
+        "page": 5
+      }
+    ]
+  },
+  {
+    "id": "chat_16",
+    "pdf": "samples/proposal_pages_7-11.pdf",
+    "turns": [
+      {
+        "question": "Will any model be trained or fine-tuned?",
+        "reference_answer": "No model will be trained or fine-tuned",
+        "page": 3
+      },
+      {
+        "question": "Why not?",
+        "reference_answer": "It would require labeled training data and compute that are not justified for this scope",
+        "page": 3
+      },
+      {
+        "question": "What are the main levers for quality instead?",
+        "reference_answer": "Ingestion, retrieval and prompting",
+        "page": 3
+      }
+    ]
+  },
+  {
+    "id": "chat_17",
+    "pdf": "samples/proposal_pages_7-11.pdf",
+    "turns": [
+      {
+        "question": "Which two reference baselines will be measured?",
+        "reference_answer": "BM25 retrieval with the same generator, and the LLM without retrieval",
+        "page": 3
+      },
+      {
+        "question": "Where will those runs be logged?",
+        "reference_answer": "In MLflow",
+        "page": 3
+      }
+    ]
+  },
+  {
+    "id": "chat_18",
+    "pdf": "samples/proposal_pages_7-11.pdf",
+    "turns": [
+      {
+        "question": "How is the evaluation set versioned?",
+        "reference_answer": "With DVC, recording its hash in every evaluation run",
+        "page": 4
+      },
+      {
+        "question": "Which factors are then varied one at a time?",
+        "reference_answer": "Chunk size, k, embedding model, prompt version, and optionally LLM size",
+        "page": 4
+      },
+      {
+        "question": "Which values are tried for the first one?",
+        "reference_answer": "128/200/384 tokens",
+        "page": 4
+      }
+    ]
+  },
+  {
+    "id": "chat_19",
+    "pdf": "samples/proposal_pages_7-11.pdf",
+    "turns": [
+      {
+        "question": "Which automated framework could estimate faithfulness without references?",
+        "reference_answer": "RAGAs",
+        "page": 4
+      },
+      {
+        "question": "When may it be used?",
+        "reference_answer": "Only after its scores are compared with the team's human labels on the same sample",
+        "page": 4
+      },
+      {
+        "question": "Would it send document text to an outside service?",
+        "reference_answer": "No, any such judge will be a local model, so no document text leaves the server",
+        "page": 4
+      }
+    ]
+  },
+  {
+    "id": "chat_20",
+    "pdf": "samples/proposal_pages_7-11.pdf",
+    "turns": [
+      {
+        "question": "What happens to the citations after generation?",
+        "reference_answer": "A post-processing step parses them and checks that each cited page belongs to a retrieved chunk",
+        "page": 3
+      },
+      {
+        "question": "What happens to the ones that fail that check?",
+        "reference_answer": "They are removed or flagged",
+        "page": 3
+      },
+      {
+        "question": "And the remaining ones?",
+        "reference_answer": "They are rendered as links to the evidence text",
+        "page": 3
+      }
+    ]
+  }
+]
