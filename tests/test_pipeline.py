@@ -42,6 +42,7 @@ def test_ingest_indexes_pdf_and_deletes_temp_file(config):
     assert (doc.doc_id, doc.index_id, doc.warnings) == ("doc", "idx", ["w"])
     assert doc.page_count > 0
     assert retriever.indexed == prepared()
+    assert (doc.chunks, doc.pdf_bytes) == (prepared()["chunks"], PDF)
     assert not seen[0].exists()
 
 

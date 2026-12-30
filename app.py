@@ -9,12 +9,16 @@ from uuid import uuid4
 
 import streamlit as st
 
+import explain
 import pipeline
+import study
+import summarize
 from agent import AgentResult, Turn
 from config import AppConfig, index_settings, load_config
 from feedback import feedback_record, save_feedback
 
 DEMO, QWEN = "Demo (no AI)", "Qwen (Ollama)"
+VIEWS = {"Summary": summarize.show, "Study": study.show, "Read": explain.show}
 AVATARS = {"user": ":material/person:", "assistant": ":material/auto_stories:"}
 
 
@@ -70,7 +74,7 @@ def show_settings(config: AppConfig) -> None:
         st.caption("Change these in config.yaml.")
 
 
-def show_result(result: AgentResult) -> None:
+def show_result(result: AgentResult, document=None, number=0) -> None:
     error = pipeline.error_message(result)
     if error:
         st.warning(error)
@@ -111,6 +115,7 @@ def main() -> None:
     with st.sidebar:
         load_document(config)
         mode = st.radio("Answers from", [DEMO, QWEN])
+        view = st.radio("Page", ["Chat", *VIEWS])
         show_settings(config)
         if st.button("Clear chat"):
             st.session_state.chat = []
@@ -125,10 +130,17 @@ def main() -> None:
         st.write("Upload a PDF in the sidebar to start.")
         return
 
-    for answer_id, question, result, answer_mode in st.session_state.chat:
+    if view != "Chat":
+        if mode == DEMO:
+            st.warning("Choose Qwen (Ollama) in the sidebar to use this page.")
+            return
+        VIEWS[view](document, pipeline.ollama_llm(config), get_retriever(str(config.chroma_dir)))
+        return
+
+    for number, (answer_id, question, result, answer_mode) in enumerate(st.session_state.chat):
         st.chat_message("user", avatar=AVATARS["user"]).text(question)
         with st.chat_message("assistant", avatar=AVATARS["assistant"]):
-            show_result(result)
+            show_result(result, document, number)
             show_feedback(answer_id, result, answer_mode, config)
 
     question = st.chat_input("Ask a question about the document")
@@ -138,14 +150,12 @@ def main() -> None:
         history = [Turn(q, r.answer) for _, q, r, m in st.session_state.chat
                    if m == mode and not r.errors and not r.not_found]
         llm = pipeline.demo_llm() if mode == DEMO else pipeline.ollama_llm(config)
-        with st.chat_message("assistant", avatar=AVATARS["assistant"]):
-            with st.spinner("Searching the document..."):
-                result = pipeline.ask(question, document, get_retriever(str(config.chroma_dir)),
-                                      llm, config, history)
-            show_result(result)
-            answer_id = uuid4().hex
-            show_feedback(answer_id, result, mode, config)
-        st.session_state.chat.append((answer_id, question, result, mode))
+        with st.spinner("Searching the document..."):
+            result = pipeline.ask(question, document, get_retriever(str(config.chroma_dir)),
+                                  llm, config, history)
+        # Redraw so the new answer is shown by the loop above, with its feedback buttons.
+        st.session_state.chat.append((uuid4().hex, question, result, mode))
+        st.rerun()
 
 
 if __name__ == "__main__":
