@@ -78,5 +78,213 @@
     "question": "What exact URL will users visit to access the deployed app?",
     "reference_answer": null,
     "evidence": null
+  },
+  {
+    "id": "threads_06",
+    "pdf": "samples/threads_pages_3-7.pdf",
+    "question": "Which threading APIs are used to design multithreaded applications in this chapter?",
+    "reference_answer": "Pthreads, Java, and Windows threading APIs.",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "Pthreads, Java, and Windows threading APIs"
+    }
+  },
+  {
+    "id": "threads_07",
+    "pdf": "samples/threads_pages_3-7.pdf",
+    "question": "Is creating a thread heavier or lighter than creating a process?",
+    "reference_answer": "Thread creation is light-weight.",
+    "evidence": {
+      "pdf_page_index": 2,
+      "source_type": "text_layer",
+      "text": "thread creation is light-weight"
+    }
+  },
+  {
+    "id": "threads_08",
+    "pdf": "samples/threads_pages_3-7.pdf",
+    "question": "What do the threads of a multithreaded process share?",
+    "reference_answer": "The process's code, data, and files.",
+    "evidence": {
+      "pdf_page_index": 3,
+      "source_type": "diagram_caption",
+      "text": "the threads share the process's code, data, and files"
+    }
+  },
+  {
+    "id": "threads_09",
+    "pdf": "samples/threads_pages_3-7.pdf",
+    "question": "Which benefit lets a process take advantage of multicore architectures?",
+    "reference_answer": "Scalability.",
+    "evidence": {
+      "pdf_page_index": 5,
+      "source_type": "text_layer",
+      "text": "process can take advantage of multicore architectures"
+    }
+  },
+  {
+    "id": "threads_10",
+    "pdf": "samples/threads_pages_3-7.pdf",
+    "question": "Why is thread switching described as economical?",
+    "reference_answer": "It has lower overhead than context switching.",
+    "evidence": {
+      "pdf_page_index": 5,
+      "source_type": "text_layer",
+      "text": "thread switching lower overhead than context switching"
+    }
+  },
+  {
+    "id": "threads_11",
+    "pdf": "samples/threads_pages_3-7.pdf",
+    "question": "Which approaches to implicit threading are listed in the objectives?",
+    "reference_answer": "Thread pools, fork-join, and Grand Central Dispatch.",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "thread pools, fork-join, and Grand Central Dispatch"
+    }
+  },
+  {
+    "id": "threads_12",
+    "pdf": "samples/threads_pages_3-7.pdf",
+    "question": "What is the maximum number of threads a process can create?",
+    "reference_answer": null,
+    "evidence": null
+  },
+  {
+    "id": "proposal_04",
+    "pdf": "samples/proposal_pages_7-11.pdf",
+    "question": "Which library is proposed for extracting text from PDFs?",
+    "reference_answer": "PyMuPDF.",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "Use PyMuPDF"
+    }
+  },
+  {
+    "id": "proposal_05",
+    "pdf": "samples/proposal_pages_7-11.pdf",
+    "question": "Which Unicode normalization form is used when cleaning text?",
+    "reference_answer": "NFKC.",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "Unicode normalization (NFKC)"
+    }
+  },
+  {
+    "id": "proposal_06",
+    "pdf": "samples/proposal_pages_7-11.pdf",
+    "question": "After how many word pieces does all-MiniLM-L6-v2 truncate its input?",
+    "reference_answer": "256 word pieces.",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "truncates inputs beyond 256 word pieces"
+    }
+  },
+  {
+    "id": "proposal_07",
+    "pdf": "samples/proposal_pages_7-11.pdf",
+    "question": "How many chunks does the baseline retrieve for each question?",
+    "reference_answer": "5 chunks.",
+    "evidence": {
+      "pdf_page_index": 2,
+      "source_type": "text_layer",
+      "text": "baseline k = 5"
+    }
+  },
+  {
+    "id": "proposal_08",
+    "pdf": "samples/proposal_pages_7-11.pdf",
+    "question": "Which vector database is the baseline store?",
+    "reference_answer": "ChromaDB.",
+    "evidence": {
+      "pdf_page_index": 2,
+      "source_type": "text_layer",
+      "text": "The baseline store is ChromaDB"
+    }
+  },
+  {
+    "id": "proposal_09",
+    "pdf": "samples/proposal_pages_7-11.pdf",
+    "question": "Which LLM is proposed as the baseline generator?",
+    "reference_answer": "Qwen3-4B.",
+    "evidence": {
+      "pdf_page_index": 3,
+      "source_type": "text_layer",
+      "text": "The proposed baseline is Qwen3-4B"
+    }
+  },
+  {
+    "id": "proposal_10",
+    "pdf": "samples/proposal_pages_7-11.pdf",
+    "question": "What tool serves the language model locally?",
+    "reference_answer": "Ollama.",
+    "evidence": {
+      "pdf_page_index": 3,
+      "source_type": "text_layer",
+      "text": "served locally through Ollama"
+    }
+  },
+  {
+    "id": "proposal_11",
+    "pdf": "samples/proposal_pages_7-11.pdf",
+    "question": "Which approach is proposed for whole-document summaries?",
+    "reference_answer": "Map-reduce summarization.",
+    "evidence": {
+      "pdf_page_index": 3,
+      "source_type": "text_layer",
+      "text": "map-reduce summarization"
+    }
+  },
+  {
+    "id": "proposal_12",
+    "pdf": "samples/proposal_pages_7-11.pdf",
+    "question": "Will any model be trained or fine-tuned in this project?",
+    "reference_answer": "No, no model will be trained or fine-tuned.",
+    "evidence": {
+      "pdf_page_index": 3,
+      "source_type": "text_layer",
+      "text": "No model will be trained or fine-tuned"
+    }
+  },
+  {
+    "id": "proposal_13",
+    "pdf": "samples/proposal_pages_7-11.pdf",
+    "question": "What Recall@5 target does the proposal set for the team-built set?",
+    "reference_answer": "0.70.",
+    "evidence": {
+      "pdf_page_index": 5,
+      "source_type": "text_layer",
+      "text": "Recall@5 (team-built set)"
+    }
+  },
+  {
+    "id": "proposal_14",
+    "pdf": "samples/proposal_pages_7-11.pdf",
+    "question": "What is the p95 latency target per question on a CPU?",
+    "reference_answer": "30 seconds.",
+    "evidence": {
+      "pdf_page_index": 5,
+      "source_type": "text_layer",
+      "text": "30 s per question on CPU"
+    }
+  },
+  {
+    "id": "proposal_15",
+    "pdf": "samples/proposal_pages_7-11.pdf",
+    "question": "What is the project's total budget?",
+    "reference_answer": null,
+    "evidence": null
+  },
+  {
+    "id": "proposal_16",
+    "pdf": "samples/proposal_pages_7-11.pdf",
+    "question": "Which team member is responsible for summarization?",
+    "reference_answer": null,
+    "evidence": null
   }
 ]
