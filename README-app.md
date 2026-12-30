@@ -56,6 +56,9 @@ Chunk size and the embedding model are set in Manar's `prepare_chunks.py` and `r
 Stats and ratings are saved in the `monitoring/` folder on the computer that runs the app (`answers.jsonl`, `feedback.jsonl`).
 They hold metadata only: **never the question, the answer or PDF text.** The folder is not committed to git.
 
+In Qwen mode, each question and answer is also saved in MLflow on the same computer (`runs/mlflow.db`).
+See `README-mlflow.md`.
+
 ## Docker
 
 ```powershell

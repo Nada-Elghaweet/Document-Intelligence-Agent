@@ -125,7 +125,7 @@ Needs Ollama running and the sample PDFs in `samples/` (`threads_pages_3-7.pdf`,
 ```bash
 python evaluate_answers.py --run-dir runs/answers                     # sweep thresholds 0.15 to 0.50
 python evaluate_answers.py --run-dir runs/answers --qa-prompt qa_v1   # compare prompts
-mlflow ui --backend-store-uri sqlite:///runs/answers/mlflow.db
+mlflow ui --backend-store-uri sqlite:///runs/mlflow.db
 ```
 
 MLflow experiment `pdf-answers`: one parent run per sweep, plus one child run per threshold.

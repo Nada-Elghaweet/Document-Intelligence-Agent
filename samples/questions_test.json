@@ -1,0 +1,922 @@
+[
+  {
+    "id": "threads_02",
+    "pdf": "samples/threads_pages_3-7.pdf",
+    "question": "In the single-threaded versus multithreaded diagram, what does each thread have of its own?",
+    "reference_answer": "Its own registers, program counter, and stack.",
+    "evidence": {
+      "pdf_page_index": 3,
+      "source_type": "diagram_caption",
+      "text": "Each thread has its own registers, program counter, and stack."
+    }
+  },
+  {
+    "id": "threads_03",
+    "pdf": "samples/threads_pages_3-7.pdf",
+    "question": "After handing off a client's request to a new thread, what does the server do?",
+    "reference_answer": "It resumes listening for other clients.",
+    "evidence": {
+      "pdf_page_index": 4,
+      "source_type": "diagram_caption",
+      "text": "resumes listening for other clients"
+    }
+  },
+  {
+    "id": "proposal_01",
+    "pdf": "samples/proposal_pages_7-11.pdf",
+    "question": "How many dimensions are in each embedding produced by the proposal's baseline model?",
+    "reference_answer": "384 dimensions.",
+    "evidence": {
+      "pdf_page_index": 2,
+      "source_type": "text_layer",
+      "text": "384-dimensional"
+    }
+  },
+  {
+    "id": "proposal_02",
+    "pdf": "samples/proposal_pages_7-11.pdf",
+    "question": "Which metric rewards putting the first relevant chunk higher in the results?",
+    "reference_answer": "Mean reciprocal rank (MRR).",
+    "evidence": {
+      "pdf_page_index": 4,
+      "source_type": "text_layer",
+      "text": "Mean reciprocal rank of the first relevant chunk"
+    }
+  },
+  {
+    "id": "threads_07",
+    "pdf": "samples/threads_pages_3-7.pdf",
+    "question": "Is creating a thread heavier or lighter than creating a process?",
+    "reference_answer": "Thread creation is light-weight.",
+    "evidence": {
+      "pdf_page_index": 2,
+      "source_type": "text_layer",
+      "text": "thread creation is light-weight"
+    }
+  },
+  {
+    "id": "threads_08",
+    "pdf": "samples/threads_pages_3-7.pdf",
+    "question": "What do the threads of a multithreaded process share?",
+    "reference_answer": "The process's code, data, and files.",
+    "evidence": {
+      "pdf_page_index": 3,
+      "source_type": "diagram_caption",
+      "text": "the threads share the process's code, data, and files"
+    }
+  },
+  {
+    "id": "threads_10",
+    "pdf": "samples/threads_pages_3-7.pdf",
+    "question": "Why is thread switching described as economical?",
+    "reference_answer": "It has lower overhead than context switching.",
+    "evidence": {
+      "pdf_page_index": 5,
+      "source_type": "text_layer",
+      "text": "thread switching lower overhead than context switching"
+    }
+  },
+  {
+    "id": "threads_11",
+    "pdf": "samples/threads_pages_3-7.pdf",
+    "question": "Which approaches to implicit threading are listed in the objectives?",
+    "reference_answer": "Thread pools, fork-join, and Grand Central Dispatch.",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "thread pools, fork-join, and Grand Central Dispatch"
+    }
+  },
+  {
+    "id": "proposal_05",
+    "pdf": "samples/proposal_pages_7-11.pdf",
+    "question": "Which Unicode normalization form is used when cleaning text?",
+    "reference_answer": "NFKC.",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "Unicode normalization (NFKC)"
+    }
+  },
+  {
+    "id": "proposal_06",
+    "pdf": "samples/proposal_pages_7-11.pdf",
+    "question": "After how many word pieces does all-MiniLM-L6-v2 truncate its input?",
+    "reference_answer": "256 word pieces.",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "truncates inputs beyond 256 word pieces"
+    }
+  },
+  {
+    "id": "proposal_08",
+    "pdf": "samples/proposal_pages_7-11.pdf",
+    "question": "Which vector database is the baseline store?",
+    "reference_answer": "ChromaDB.",
+    "evidence": {
+      "pdf_page_index": 2,
+      "source_type": "text_layer",
+      "text": "The baseline store is ChromaDB"
+    }
+  },
+  {
+    "id": "proposal_09",
+    "pdf": "samples/proposal_pages_7-11.pdf",
+    "question": "Which LLM is proposed as the baseline generator?",
+    "reference_answer": "Qwen3-4B.",
+    "evidence": {
+      "pdf_page_index": 3,
+      "source_type": "text_layer",
+      "text": "The proposed baseline is Qwen3-4B"
+    }
+  },
+  {
+    "id": "proposal_11",
+    "pdf": "samples/proposal_pages_7-11.pdf",
+    "question": "Which approach is proposed for whole-document summaries?",
+    "reference_answer": "Map-reduce summarization.",
+    "evidence": {
+      "pdf_page_index": 3,
+      "source_type": "text_layer",
+      "text": "map-reduce summarization"
+    }
+  },
+  {
+    "id": "proposal_12",
+    "pdf": "samples/proposal_pages_7-11.pdf",
+    "question": "Will any model be trained or fine-tuned in this project?",
+    "reference_answer": "No, no model will be trained or fine-tuned.",
+    "evidence": {
+      "pdf_page_index": 3,
+      "source_type": "text_layer",
+      "text": "No model will be trained or fine-tuned"
+    }
+  },
+  {
+    "id": "proposal_14",
+    "pdf": "samples/proposal_pages_7-11.pdf",
+    "question": "What is the p95 latency target per question on a CPU?",
+    "reference_answer": "30 seconds.",
+    "evidence": {
+      "pdf_page_index": 5,
+      "source_type": "text_layer",
+      "text": "30 s per question on CPU"
+    }
+  },
+  {
+    "id": "maya_01",
+    "pdf": "samples/riverbend_library_handbook.pdf",
+    "question": "When did the library first open its doors?",
+    "reference_answer": "14 March 1987.",
+    "evidence": {
+      "pdf_page_index": 2,
+      "source_type": "text_layer",
+      "text": "opened on 14 March 1987"
+    }
+  },
+  {
+    "id": "maya_03",
+    "pdf": "samples/riverbend_library_handbook.pdf",
+    "question": "How many items can a brand-new member take home on their first day?",
+    "reference_answer": "3 items.",
+    "evidence": {
+      "pdf_page_index": 3,
+      "source_type": "text_layer",
+      "text": "borrow up to 3 items on the first day"
+    }
+  },
+  {
+    "id": "maya_04",
+    "pdf": "samples/riverbend_library_handbook.pdf",
+    "question": "I have already replaced my card once. What will a new one cost?",
+    "reference_answer": "5 crowns.",
+    "evidence": {
+      "pdf_page_index": 3,
+      "source_type": "text_layer",
+      "text": "each later one costs 5 crowns"
+    }
+  },
+  {
+    "id": "maya_06",
+    "pdf": "samples/riverbend_library_handbook.pdf",
+    "question": "How long does the library hold a reserved item before passing it on?",
+    "reference_answer": "6 days.",
+    "evidence": {
+      "pdf_page_index": 4,
+      "source_type": "text_layer",
+      "text": "on the collection shelf for 6 days"
+    }
+  },
+  {
+    "id": "maya_07",
+    "pdf": "samples/riverbend_library_handbook.pdf",
+    "question": "What happens to the late charges once an item is declared lost?",
+    "reference_answer": "They are cancelled.",
+    "evidence": {
+      "pdf_page_index": 5,
+      "source_type": "text_layer",
+      "text": "Late charges are then cancelled"
+    }
+  },
+  {
+    "id": "maya_09",
+    "pdf": "samples/riverbend_library_handbook.pdf",
+    "question": "What is the youngest age at which a child may enter the workshop?",
+    "reference_answer": "10 years old, with a certified adult.",
+    "evidence": {
+      "pdf_page_index": 7,
+      "source_type": "text_layer",
+      "text": "Children under 10 are not admitted"
+    }
+  },
+  {
+    "id": "maya_10",
+    "pdf": "samples/riverbend_library_handbook.pdf",
+    "question": "What share of the children in the last summer reading challenge completed it?",
+    "reference_answer": "About 70 percent (287 of 412).",
+    "evidence": {
+      "pdf_page_index": 8,
+      "source_type": "text_layer",
+      "text": "which is about 70 percent"
+    }
+  },
+  {
+    "id": "maya_12",
+    "pdf": "samples/riverbend_library_handbook.pdf",
+    "question": "Who decides whether donated letters and photographs go into the archive?",
+    "reference_answer": "The archivist, Dr Lena Okafor.",
+    "evidence": {
+      "pdf_page_index": 9,
+      "source_type": "text_layer",
+      "text": "The archivist, Dr Lena Okafor, considers offers"
+    }
+  },
+  {
+    "id": "maya_13",
+    "pdf": "samples/riverbend_library_handbook.pdf",
+    "question": "How much money does the library spend on new items each year?",
+    "reference_answer": "173,600 crowns.",
+    "evidence": {
+      "pdf_page_index": 11,
+      "source_type": "text_layer",
+      "text": "items is therefore 173,600 crowns"
+    }
+  },
+  {
+    "id": "maya_18",
+    "pdf": "samples/document_question_answering_guide.pdf",
+    "question": "Below how many characters should a page be treated as possibly scanned?",
+    "reference_answer": "About 50 characters.",
+    "evidence": {
+      "pdf_page_index": 3,
+      "source_type": "text_layer",
+      "text": "fewer than about 50"
+    }
+  },
+  {
+    "id": "maya_19",
+    "pdf": "samples/document_question_answering_guide.pdf",
+    "question": "With 500-token chunks and a 50-token overlap, how many chunks does a 4,550-token text need?",
+    "reference_answer": "10 chunks.",
+    "evidence": {
+      "pdf_page_index": 4,
+      "source_type": "text_layer",
+      "text": "needs exactly 10 chunks"
+    }
+  },
+  {
+    "id": "maya_21",
+    "pdf": "samples/document_question_answering_guide.pdf",
+    "question": "How much memory do the weights of a 7-billion-weight model need at 4 bits?",
+    "reference_answer": "About 3.5 gigabytes.",
+    "evidence": {
+      "pdf_page_index": 7,
+      "source_type": "text_layer",
+      "text": "about 3.5 gigabytes"
+    }
+  },
+  {
+    "id": "maya_22",
+    "pdf": "samples/document_question_answering_guide.pdf",
+    "question": "How many model calls does map-reduce make for a 120-page file split into 15-page sections?",
+    "reference_answer": "9 calls (8 map + 1 reduce).",
+    "evidence": {
+      "pdf_page_index": 8,
+      "source_type": "text_layer",
+      "text": "for a total of 9"
+    }
+  },
+  {
+    "id": "qasper_sentence_bert_01",
+    "pdf": "samples/public/qasper_sentence_bert.pdf",
+    "question": "What metrics are used for the STS tasks?",
+    "reference_answer": "Spearman's rank correlation",
+    "evidence": {
+      "pdf_page_index": 4,
+      "source_type": "text_layer",
+      "text": "rank correlation between the cosine-similarity of the sentence embeddings and the gold labels"
+    }
+  },
+  {
+    "id": "qasper_sentence_bert_02",
+    "pdf": "samples/public/qasper_sentence_bert.pdf",
+    "question": "How much time takes its training?",
+    "reference_answer": "20 minutes",
+    "evidence": {
+      "pdf_page_index": 3,
+      "source_type": "text_layer",
+      "text": "SBERT can be tuned in less than 20 minutes"
+    }
+  },
+  {
+    "id": "qasper_irony_detection_01",
+    "pdf": "samples/public/qasper_irony_detection.pdf",
+    "question": "Where did this model place in the final evaluation of the shared task?",
+    "reference_answer": "4th",
+    "evidence": {
+      "pdf_page_index": 7,
+      "source_type": "text_layer",
+      "text": "ranks 4th on this shared task"
+    }
+  },
+  {
+    "id": "qasper_irony_detection_02",
+    "pdf": "samples/public/qasper_irony_detection.pdf",
+    "question": "What in-domain data is used to continue pre-training?",
+    "reference_answer": "Dialectal tweet data",
+    "evidence": {
+      "pdf_page_index": 2,
+      "source_type": "text_layer",
+      "text": "it involves dialectal tweet data"
+    }
+  },
+  {
+    "id": "qasper_irony_detection_04",
+    "pdf": "samples/public/qasper_irony_detection.pdf",
+    "question": "What are the tasks used in the mulit-task learning setup?",
+    "reference_answer": "Author profiling and deception detection in Arabic, LAMA+DINA emotion detection, and sentiment analysis in Arabic tweets",
+    "evidence": {
+      "pdf_page_index": 4,
+      "source_type": "text_layer",
+      "text": "Our multi-task BERT models involve six different Arabic classification tasks"
+    }
+  },
+  {
+    "id": "qasper_online_harassment_01",
+    "pdf": "samples/public/qasper_online_harassment.pdf",
+    "question": "What language(s) is/are represented in the dataset?",
+    "reference_answer": "English",
+    "evidence": {
+      "pdf_page_index": 4,
+      "source_type": "text_layer",
+      "text": "tweets of the train set from english to german, french and greek"
+    }
+  },
+  {
+    "id": "qasper_online_harassment_03",
+    "pdf": "samples/public/qasper_online_harassment.pdf",
+    "question": "Which variation provides the best results on this dataset?",
+    "reference_answer": "The model with multi-attention mechanism and a projected layer",
+    "evidence": {
+      "pdf_page_index": 8,
+      "source_type": "text_layer",
+      "text": "particularly the one with the Projected Layer has the highest performance"
+    }
+  },
+  {
+    "id": "qasper_online_harassment_04",
+    "pdf": "samples/public/qasper_online_harassment.pdf",
+    "question": "What dataset is used for this work?",
+    "reference_answer": "The dataset from the SociaL Media And Harassment Competition of the ECML PKDD 2019 Conference",
+    "evidence": {
+      "pdf_page_index": 2,
+      "source_type": "text_layer",
+      "text": "Harassment Competition of the ECML PKDD 2019 Conference"
+    }
+  },
+  {
+    "id": "cuad_egain_hosting_01",
+    "pdf": "samples/public/cuad_egain_hosting.pdf",
+    "question": "Which two companies made this agreement?",
+    "reference_answer": "eGain Communications Corporation and Eliance Corporation",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "entered into by eGain Communications Corporation"
+    }
+  },
+  {
+    "id": "cuad_egain_hosting_02",
+    "pdf": "samples/public/cuad_egain_hosting.pdf",
+    "question": "Which state's laws govern this agreement?",
+    "reference_answer": "California",
+    "evidence": {
+      "pdf_page_index": 3,
+      "source_type": "text_layer",
+      "text": "in accordance with the laws of the State of California"
+    }
+  },
+  {
+    "id": "cuad_egain_hosting_04",
+    "pdf": "samples/public/cuad_egain_hosting.pdf",
+    "question": "How many days of written notice are needed to stop the renewal?",
+    "reference_answer": "30 days",
+    "evidence": {
+      "pdf_page_index": 3,
+      "source_type": "text_layer",
+      "text": "at least thirty (30) days prior written notice of its intent not to renew"
+    }
+  },
+  {
+    "id": "cuad_egain_hosting_05",
+    "pdf": "samples/public/cuad_egain_hosting.pdf",
+    "question": "What must eGain give the customer after the agreement ends?",
+    "reference_answer": "An electronic copy of the final Reports",
+    "evidence": {
+      "pdf_page_index": 3,
+      "source_type": "text_layer",
+      "text": "provide Customer with an electronic copy of the final Reports"
+    }
+  },
+  {
+    "id": "cuad_lucid_distributor_02",
+    "pdf": "samples/public/cuad_lucid_distributor.pdf",
+    "question": "After the first term, for how long does the agreement renew each time?",
+    "reference_answer": "One calendar year",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "automatically renew for periods of one (1) calendar year each"
+    }
+  },
+  {
+    "id": "cuad_lucid_distributor_03",
+    "pdf": "samples/public/cuad_lucid_distributor.pdf",
+    "question": "Which state's laws govern this agreement?",
+    "reference_answer": "New York",
+    "evidence": {
+      "pdf_page_index": 7,
+      "source_type": "text_layer",
+      "text": "in accordance with the laws of the State of New York"
+    }
+  },
+  {
+    "id": "cuad_lucid_distributor_05",
+    "pdf": "samples/public/cuad_lucid_distributor.pdf",
+    "question": "At least how many full-time Lucid product managers must the distributor employ?",
+    "reference_answer": "One",
+    "evidence": {
+      "pdf_page_index": 3,
+      "source_type": "text_layer",
+      "text": "as a minimum one full-time Lucid dedicated Product Manager"
+    }
+  },
+  {
+    "id": "cuad_torvec_sponsorship_01",
+    "pdf": "samples/public/cuad_torvec_sponsorship.pdf",
+    "question": "On what date was this agreement made?",
+    "reference_answer": "May 18, 2010",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "entered into as of May 18, 2010"
+    }
+  },
+  {
+    "id": "cuad_torvec_sponsorship_03",
+    "pdf": "samples/public/cuad_torvec_sponsorship.pdf",
+    "question": "Which state's laws govern this agreement?",
+    "reference_answer": "New York",
+    "evidence": {
+      "pdf_page_index": 3,
+      "source_type": "text_layer",
+      "text": "according to the laws of the State of New York"
+    }
+  },
+  {
+    "id": "cuad_torvec_sponsorship_04",
+    "pdf": "samples/public/cuad_torvec_sponsorship.pdf",
+    "question": "What is the minimum limit of the general liability insurance?",
+    "reference_answer": "$1 million each occurrence",
+    "evidence": {
+      "pdf_page_index": 2,
+      "source_type": "text_layer",
+      "text": "limit of not less than $1 million each occurrence"
+    }
+  },
+  {
+    "id": "qasper_seva_concepts_02",
+    "pdf": "samples/public/qasper_seva_concepts.pdf",
+    "question": "What is the performance of fine tuned model on this dataset?",
+    "reference_answer": "F1-score of 0.89",
+    "evidence": {
+      "pdf_page_index": 3,
+      "source_type": "text_layer",
+      "text": "an F1-score of 0.89 for the concept recognition task"
+    }
+  },
+  {
+    "id": "qasper_seva_concepts_03",
+    "pdf": "samples/public/qasper_seva_concepts.pdf",
+    "question": "What pretrained language model is used?",
+    "reference_answer": "BERT",
+    "evidence": {
+      "pdf_page_index": 3,
+      "source_type": "text_layer",
+      "text": "We choose to go with BERT"
+    }
+  },
+  {
+    "id": "qasper_word2vec_01",
+    "pdf": "samples/public/qasper_word2vec.pdf",
+    "question": "What hyperparameters are explored?",
+    "reference_answer": "Dimension size, window size, architecture, algorithm and epochs",
+    "evidence": {
+      "pdf_page_index": 3,
+      "source_type": "text_layer",
+      "text": "describes most hyper-parameters explored for each dataset"
+    }
+  },
+  {
+    "id": "qasper_word2vec_02",
+    "pdf": "samples/public/qasper_word2vec.pdf",
+    "question": "What Named Entity Recognition dataset is used?",
+    "reference_answer": "Groningen Meaning Bank (GMB)",
+    "evidence": {
+      "pdf_page_index": 2,
+      "source_type": "text_layer",
+      "text": "that for NER is the Groningen Meaning Bank (GMB)"
+    }
+  },
+  {
+    "id": "qasper_data_to_text_01",
+    "pdf": "samples/public/qasper_data_to_text.pdf",
+    "question": "How is faithfulness of the resulting text evaluated?",
+    "reference_answer": "Manually inspect samples",
+    "evidence": {
+      "pdf_page_index": 5,
+      "source_type": "text_layer",
+      "text": "We manually inspect 148 samples from the seen part of the test set"
+    }
+  },
+  {
+    "id": "qasper_data_to_text_02",
+    "pdf": "samples/public/qasper_data_to_text.pdf",
+    "question": "How are typing hints suggested?",
+    "reference_answer": "By concatenating to the embedding vector",
+    "evidence": {
+      "pdf_page_index": 3,
+      "source_type": "text_layer",
+      "text": "We incorporate typing information by concatenating to the embedding vector"
+    }
+  },
+  {
+    "id": "qasper_gender_translation_01",
+    "pdf": "samples/public/qasper_gender_translation.pdf",
+    "question": "Which neural machine translation system is used?",
+    "reference_answer": "Google's machine translation system (GMT)",
+    "evidence": {
+      "pdf_page_index": 2,
+      "source_type": "text_layer",
+      "text": "machine translation system (GMT)"
+    }
+  },
+  {
+    "id": "qasper_gender_translation_02",
+    "pdf": "samples/public/qasper_gender_translation.pdf",
+    "question": "How is it demonstrated that the correct gender and number information is injected using this system?",
+    "reference_answer": "Correct information substantially improves it, with an increase of up to 2.3 BLEU over the baseline",
+    "evidence": {
+      "pdf_page_index": 3,
+      "source_type": "text_layer",
+      "text": "an increase of up to 2.3 BLEU over the baseline"
+    }
+  },
+  {
+    "id": "qasper_german_change_01",
+    "pdf": "samples/public/qasper_german_change.pdf",
+    "question": "What is the corpus used for the task?",
+    "reference_answer": "DTA18 and DTA19",
+    "evidence": {
+      "pdf_page_index": 2,
+      "source_type": "text_layer",
+      "text": "DTA18 and DTA19"
+    }
+  },
+  {
+    "id": "qasper_german_change_02",
+    "pdf": "samples/public/qasper_german_change.pdf",
+    "question": "How is evaluation performed?",
+    "reference_answer": "Spearman's rank-order correlation",
+    "evidence": {
+      "pdf_page_index": 2,
+      "source_type": "text_layer",
+      "text": "rank-order correlation the better the system"
+    }
+  },
+  {
+    "id": "cuad_tickets_sponsorship_02",
+    "pdf": "samples/public/cuad_tickets_sponsorship.pdf",
+    "question": "Which state's laws govern this agreement?",
+    "reference_answer": "California",
+    "evidence": {
+      "pdf_page_index": 2,
+      "source_type": "text_layer",
+      "text": "in accordance with the laws of the State of California"
+    }
+  },
+  {
+    "id": "cuad_tickets_sponsorship_03",
+    "pdf": "samples/public/cuad_tickets_sponsorship.pdf",
+    "question": "What is the minimum number of impressions per month that MP3.com must deliver?",
+    "reference_answer": "3,000,000",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "guaranteed minimum of 3,000,000 Impressions per month"
+    }
+  },
+  {
+    "id": "cuad_tickets_sponsorship_05",
+    "pdf": "samples/public/cuad_tickets_sponsorship.pdf",
+    "question": "How many days of notice must Tickets give to end the agreement for any reason?",
+    "reference_answer": "30 days",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "may terminate this Agreement for any reason upon thirty (30) days' notice"
+    }
+  },
+  {
+    "id": "cuad_tickets_sponsorship_06",
+    "pdf": "samples/public/cuad_tickets_sponsorship.pdf",
+    "question": "When can Tickets assign the agreement without MP3.com's consent?",
+    "reference_answer": "If another entity acquires substantially all the assets of Tickets",
+    "evidence": {
+      "pdf_page_index": 2,
+      "source_type": "text_layer",
+      "text": "if another entity acquires substantially all the assets of Tickets"
+    }
+  },
+  {
+    "id": "cuad_gainsco_sponsorship_02",
+    "pdf": "samples/public/cuad_gainsco_sponsorship.pdf",
+    "question": "When does the term of the agreement end?",
+    "reference_answer": "December 31, 2010",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "January 1, 2010 and extend through December 31, 2010"
+    }
+  },
+  {
+    "id": "cuad_gainsco_sponsorship_03",
+    "pdf": "samples/public/cuad_gainsco_sponsorship.pdf",
+    "question": "Which state's laws govern this agreement?",
+    "reference_answer": "Texas",
+    "evidence": {
+      "pdf_page_index": 6,
+      "source_type": "text_layer",
+      "text": "in accordance with the internal laws of the State of Texas"
+    }
+  },
+  {
+    "id": "cuad_gainsco_sponsorship_05",
+    "pdf": "samples/public/cuad_gainsco_sponsorship.pdf",
+    "question": "How can the Sponsor end the agreement before December 31, 2010?",
+    "reference_answer": "By giving written notice to Racing",
+    "evidence": {
+      "pdf_page_index": 5,
+      "source_type": "text_layer",
+      "text": "to terminate this Agreement by giving written notice of such termination to Racing"
+    }
+  },
+  {
+    "id": "cuad_gainsco_sponsorship_06",
+    "pdf": "samples/public/cuad_gainsco_sponsorship.pdf",
+    "question": "What does a party need before it can assign its rights to someone else?",
+    "reference_answer": "Prior written consent of the other party",
+    "evidence": {
+      "pdf_page_index": 5,
+      "source_type": "text_layer",
+      "text": "Neither party shall assign any of its rights or obligations hereunder without the prior written consent of the other party"
+    }
+  },
+  {
+    "id": "cuad_purinix_service_02",
+    "pdf": "samples/public/cuad_purinix_service.pdf",
+    "question": "Which state's laws govern this agreement?",
+    "reference_answer": "Connecticut",
+    "evidence": {
+      "pdf_page_index": 5,
+      "source_type": "text_layer",
+      "text": "governed by the laws of the State of Connecticut"
+    }
+  },
+  {
+    "id": "cuad_purinix_service_03",
+    "pdf": "samples/public/cuad_purinix_service.pdf",
+    "question": "How many days of notice must the Client give to end the agreement without cause?",
+    "reference_answer": "30 days",
+    "evidence": {
+      "pdf_page_index": 2,
+      "source_type": "text_layer",
+      "text": "Client may terminate this Agreement on thirty (30) days written notice without cause"
+    }
+  },
+  {
+    "id": "cuad_purinix_service_05",
+    "pdf": "samples/public/cuad_purinix_service.pdf",
+    "question": "For how many years after the agreement must CRO still assign its inventions to the Client?",
+    "reference_answer": "Three years",
+    "evidence": {
+      "pdf_page_index": 3,
+      "source_type": "text_layer",
+      "text": "for a period of three years thereafter"
+    }
+  },
+  {
+    "id": "cuad_purinix_service_06",
+    "pdf": "samples/public/cuad_purinix_service.pdf",
+    "question": "What must CRO give back to the Client when the agreement ends?",
+    "reference_answer": "All materials which were provided to CRO",
+    "evidence": {
+      "pdf_page_index": 4,
+      "source_type": "text_layer",
+      "text": "all materials which were provided to CRO under the terms of this Agreement"
+    }
+  },
+  {
+    "id": "cuad_hertz_trademark_02",
+    "pdf": "samples/public/cuad_hertz_trademark.pdf",
+    "question": "How many days of written notice must a party give to end the agreement?",
+    "reference_answer": "30 days",
+    "evidence": {
+      "pdf_page_index": 3,
+      "source_type": "text_layer",
+      "text": "by giving the other Party thirty (30) days' prior written notice"
+    }
+  },
+  {
+    "id": "cuad_hertz_trademark_03",
+    "pdf": "samples/public/cuad_hertz_trademark.pdf",
+    "question": "Is the license exclusive or nonexclusive?",
+    "reference_answer": "Nonexclusive",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "hereby grants Licensed Users a nonexclusive"
+    }
+  },
+  {
+    "id": "cuad_hertz_trademark_05",
+    "pdf": "samples/public/cuad_hertz_trademark.pdf",
+    "question": "What must Licensed Users not challenge?",
+    "reference_answer": "The validity of the Licensed Mark, and Licensor's ownership of it",
+    "evidence": {
+      "pdf_page_index": 2,
+      "source_type": "text_layer",
+      "text": "Licensed Users shall not challenge the validity of the Licensed Mark"
+    }
+  },
+  {
+    "id": "cuad_hertz_trademark_06",
+    "pdf": "samples/public/cuad_hertz_trademark.pdf",
+    "question": "What happens to the agreement if a third party acquires the Licensee?",
+    "reference_answer": "The agreement and the licenses terminate",
+    "evidence": {
+      "pdf_page_index": 3,
+      "source_type": "text_layer",
+      "text": "Licensee is acquired by a third party"
+    }
+  },
+  {
+    "id": "cuad_comware_distributor_02",
+    "pdf": "samples/public/cuad_comware_distributor.pdf",
+    "question": "When does the initial distribution period end?",
+    "reference_answer": "October 15, 2000",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "April 15, 2000 through October 15, 2000"
+    }
+  },
+  {
+    "id": "cuad_comware_distributor_03",
+    "pdf": "samples/public/cuad_comware_distributor.pdf",
+    "question": "For how long does the agreement renew?",
+    "reference_answer": "6 months",
+    "evidence": {
+      "pdf_page_index": 2,
+      "source_type": "text_layer",
+      "text": "this Agreement will automatically renew for an additional 6 months"
+    }
+  },
+  {
+    "id": "cuad_comware_distributor_05",
+    "pdf": "samples/public/cuad_comware_distributor.pdf",
+    "question": "How much written notice is needed to end the agreement for any reason?",
+    "reference_answer": "30 days",
+    "evidence": {
+      "pdf_page_index": 2,
+      "source_type": "text_layer",
+      "text": "terminate this Agreement with 30 days written notice"
+    }
+  },
+  {
+    "id": "cuad_comware_distributor_06",
+    "pdf": "samples/public/cuad_comware_distributor.pdf",
+    "question": "Which state's laws govern this agreement?",
+    "reference_answer": "Texas",
+    "evidence": {
+      "pdf_page_index": 3,
+      "source_type": "text_layer",
+      "text": "governed by the laws of the State of Texas"
+    }
+  },
+  {
+    "id": "proposal_03",
+    "pdf": "samples/proposal_pages_7-11.pdf",
+    "question": "What exact URL will users visit to access the deployed app?",
+    "reference_answer": null,
+    "evidence": null
+  },
+  {
+    "id": "threads_12",
+    "pdf": "samples/threads_pages_3-7.pdf",
+    "question": "What is the maximum number of threads a process can create?",
+    "reference_answer": null,
+    "evidence": null
+  },
+  {
+    "id": "proposal_16",
+    "pdf": "samples/proposal_pages_7-11.pdf",
+    "question": "Which team member is responsible for summarization?",
+    "reference_answer": null,
+    "evidence": null
+  },
+  {
+    "id": "maya_14",
+    "pdf": "samples/riverbend_library_handbook.pdf",
+    "question": "What is the library's telephone number?",
+    "reference_answer": null,
+    "evidence": null
+  },
+  {
+    "id": "maya_16",
+    "pdf": "samples/riverbend_library_handbook.pdf",
+    "question": "Who became head librarian after Edith Hollis?",
+    "reference_answer": null,
+    "evidence": null
+  },
+  {
+    "id": "maya_24",
+    "pdf": "samples/document_question_answering_guide.pdf",
+    "question": "Which embedding model does the guide recommend by name?",
+    "reference_answer": null,
+    "evidence": null
+  },
+  {
+    "id": "qasper_sentence_bert_04",
+    "pdf": "samples/public/qasper_sentence_bert.pdf",
+    "question": "How many GPUs are used for the training of SBERT?",
+    "reference_answer": null,
+    "evidence": null
+  },
+  {
+    "id": "cuad_egain_hosting_06",
+    "pdf": "samples/public/cuad_egain_hosting.pdf",
+    "question": "What insurance must the customer have?",
+    "reference_answer": null,
+    "evidence": null
+  },
+  {
+    "id": "cuad_torvec_sponsorship_05",
+    "pdf": "samples/public/cuad_torvec_sponsorship.pdf",
+    "question": "What percentage of its revenue must Torvec share with the vendor?",
+    "reference_answer": null,
+    "evidence": null
+  },
+  {
+    "id": "cuad_tickets_sponsorship_07",
+    "pdf": "samples/public/cuad_tickets_sponsorship.pdf",
+    "question": "What insurance must Tickets have?",
+    "reference_answer": null,
+    "evidence": null
+  },
+  {
+    "id": "cuad_purinix_service_07",
+    "pdf": "samples/public/cuad_purinix_service.pdf",
+    "question": "For how long does the agreement renew automatically?",
+    "reference_answer": null,
+    "evidence": null
+  },
+  {
+    "id": "cuad_hertz_trademark_07",
+    "pdf": "samples/public/cuad_hertz_trademark.pdf",
+    "question": "What minimum amount must the Licensee buy each year?",
+    "reference_answer": null,
+    "evidence": null
+  }
+]
