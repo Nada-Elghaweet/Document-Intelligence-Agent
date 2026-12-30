@@ -24,6 +24,7 @@ from metrics import (
     read_jsonl,
     summarize_answers,
 )
+from mlflow_log import LoggedLLM
 
 DEMO, QWEN = "Demo (no AI)", "Qwen (Ollama)"
 VIEWS = {"Summary": summarize.show, "Study": study.show, "Read": explain.show}
@@ -142,7 +143,9 @@ def show_stats() -> None:
     if stats["errors_by_type"]:
         st.write("**Errors by type**")
         st.table({"Error": list(stats["errors_by_type"]), "Count": list(stats["errors_by_type"].values())})
-    st.caption("Saved on this computer in the monitoring folder. No questions, answers or PDF text are saved.")
+    st.caption("Saved on this computer in the monitoring folder. These numbers hold no "
+               "questions, answers or PDF text. With Qwen, each question and answer is also saved in MLflow "
+               "on this computer, in the runs folder.")
 
 
 def main() -> None:
@@ -176,7 +179,8 @@ def main() -> None:
         if mode == DEMO:
             st.warning("Choose Qwen (Ollama) in the sidebar to use this page.")
             return
-        VIEWS[view](document, pipeline.ollama_llm(config), get_retriever(str(config.chroma_dir)))
+        llm = LoggedLLM(pipeline.ollama_llm(config), view.lower())
+        VIEWS[view](document, llm, get_retriever(str(config.chroma_dir)))
         return
 
     for number, (answer_id, question, result, answer_mode) in enumerate(st.session_state.chat):
@@ -191,7 +195,7 @@ def main() -> None:
         # Failed, not-found and other-mode answers would only confuse the follow-up rewrite.
         history = [Turn(q, r.answer) for _, q, r, m in st.session_state.chat
                    if m == mode and not r.errors and not r.not_found]
-        llm = pipeline.demo_llm() if mode == DEMO else pipeline.ollama_llm(config)
+        llm = pipeline.demo_llm() if mode == DEMO else LoggedLLM(pipeline.ollama_llm(config), "chat", question)
         with st.spinner("Searching the document..."):
             result = pipeline.ask(question, document, get_retriever(str(config.chroma_dir)),
                                   llm, config, history)

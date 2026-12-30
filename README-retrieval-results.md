@@ -34,7 +34,7 @@ MiniLM scored higher than BM25 on all three scores.
 ```
 python evaluate_retrieval.py --run-dir runs/compare --search minilm
 python evaluate_retrieval.py --run-dir runs/compare --search bm25
-python -m mlflow ui --backend-store-uri sqlite:///runs/compare/mlflow.db
+python -m mlflow ui --backend-store-uri sqlite:///runs/mlflow.db
 ```
 
 Then open `http://127.0.0.1:5000` and choose `pdf-retrieval`.
