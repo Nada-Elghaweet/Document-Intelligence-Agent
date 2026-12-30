@@ -1,0 +1,257 @@
+[
+  {
+    "id": "maya_01",
+    "pdf": "samples/riverbend_library_handbook.pdf",
+    "question": "When did the library first open its doors?",
+    "reference_answer": "14 March 1987.",
+    "evidence": {
+      "pdf_page_index": 2,
+      "source_type": "text_layer",
+      "text": "opened on 14 March 1987"
+    }
+  },
+  {
+    "id": "maya_02",
+    "pdf": "samples/riverbend_library_handbook.pdf",
+    "question": "How long can one person stay on the board of trustees without a break?",
+    "reference_answer": "Two terms of three years in a row.",
+    "evidence": {
+      "pdf_page_index": 2,
+      "source_type": "text_layer",
+      "text": "no more than two terms in a row"
+    }
+  },
+  {
+    "id": "maya_03",
+    "pdf": "samples/riverbend_library_handbook.pdf",
+    "question": "How many items can a brand-new member take home on their first day?",
+    "reference_answer": "3 items.",
+    "evidence": {
+      "pdf_page_index": 3,
+      "source_type": "text_layer",
+      "text": "borrow up to 3 items on the first day"
+    }
+  },
+  {
+    "id": "maya_04",
+    "pdf": "samples/riverbend_library_handbook.pdf",
+    "question": "I have already replaced my card once. What will a new one cost?",
+    "reference_answer": "5 crowns.",
+    "evidence": {
+      "pdf_page_index": 3,
+      "source_type": "text_layer",
+      "text": "each later one costs 5 crowns"
+    }
+  },
+  {
+    "id": "maya_05",
+    "pdf": "samples/riverbend_library_handbook.pdf",
+    "question": "If I renew a book, when does the new loan period start?",
+    "reference_answer": "On the day of renewal.",
+    "evidence": {
+      "pdf_page_index": 4,
+      "source_type": "text_layer",
+      "text": "begins on the day of renewal"
+    }
+  },
+  {
+    "id": "maya_06",
+    "pdf": "samples/riverbend_library_handbook.pdf",
+    "question": "How long does the library hold a reserved item before passing it on?",
+    "reference_answer": "6 days.",
+    "evidence": {
+      "pdf_page_index": 4,
+      "source_type": "text_layer",
+      "text": "on the collection shelf for 6 days"
+    }
+  },
+  {
+    "id": "maya_07",
+    "pdf": "samples/riverbend_library_handbook.pdf",
+    "question": "What happens to the late charges once an item is declared lost?",
+    "reference_answer": "They are cancelled.",
+    "evidence": {
+      "pdf_page_index": 5,
+      "source_type": "text_layer",
+      "text": "Late charges are then cancelled"
+    }
+  },
+  {
+    "id": "maya_08",
+    "pdf": "samples/riverbend_library_handbook.pdf",
+    "question": "How much does it cost to fix a damaged item?",
+    "reference_answer": "A fixed 4 crowns.",
+    "evidence": {
+      "pdf_page_index": 5,
+      "source_type": "text_layer",
+      "text": "A repair costs a fixed 4 crowns"
+    }
+  },
+  {
+    "id": "maya_09",
+    "pdf": "samples/riverbend_library_handbook.pdf",
+    "question": "What is the youngest age at which a child may enter the workshop?",
+    "reference_answer": "10 years old, with a certified adult.",
+    "evidence": {
+      "pdf_page_index": 7,
+      "source_type": "text_layer",
+      "text": "Children under 10 are not admitted"
+    }
+  },
+  {
+    "id": "maya_10",
+    "pdf": "samples/riverbend_library_handbook.pdf",
+    "question": "What share of the children in the last summer reading challenge completed it?",
+    "reference_answer": "About 70 percent (287 of 412).",
+    "evidence": {
+      "pdf_page_index": 8,
+      "source_type": "text_layer",
+      "text": "which is about 70 percent"
+    }
+  },
+  {
+    "id": "maya_11",
+    "pdf": "samples/riverbend_library_handbook.pdf",
+    "question": "How long is security camera footage stored?",
+    "reference_answer": "14 days.",
+    "evidence": {
+      "pdf_page_index": 10,
+      "source_type": "text_layer",
+      "text": "Security camera recordings are kept for 14 days"
+    }
+  },
+  {
+    "id": "maya_12",
+    "pdf": "samples/riverbend_library_handbook.pdf",
+    "question": "Who decides whether donated letters and photographs go into the archive?",
+    "reference_answer": "The archivist, Dr Lena Okafor.",
+    "evidence": {
+      "pdf_page_index": 9,
+      "source_type": "text_layer",
+      "text": "The archivist, Dr Lena Okafor, considers offers"
+    }
+  },
+  {
+    "id": "maya_13",
+    "pdf": "samples/riverbend_library_handbook.pdf",
+    "question": "How much money does the library spend on new items each year?",
+    "reference_answer": "173,600 crowns.",
+    "evidence": {
+      "pdf_page_index": 11,
+      "source_type": "text_layer",
+      "text": "items is therefore 173,600 crowns"
+    }
+  },
+  {
+    "id": "maya_14",
+    "pdf": "samples/riverbend_library_handbook.pdf",
+    "question": "What is the library's telephone number?",
+    "reference_answer": null,
+    "evidence": null
+  },
+  {
+    "id": "maya_15",
+    "pdf": "samples/riverbend_library_handbook.pdf",
+    "question": "How much does a cup of coffee cost in the lounge?",
+    "reference_answer": null,
+    "evidence": null
+  },
+  {
+    "id": "maya_16",
+    "pdf": "samples/riverbend_library_handbook.pdf",
+    "question": "Who became head librarian after Edith Hollis?",
+    "reference_answer": null,
+    "evidence": null
+  },
+  {
+    "id": "maya_17",
+    "pdf": "samples/document_question_answering_guide.pdf",
+    "question": "Which character does OCR often mix up with the digit zero?",
+    "reference_answer": "The letter O.",
+    "evidence": {
+      "pdf_page_index": 3,
+      "source_type": "text_layer",
+      "text": "the letter O and the digit zero"
+    }
+  },
+  {
+    "id": "maya_18",
+    "pdf": "samples/document_question_answering_guide.pdf",
+    "question": "Below how many characters should a page be treated as possibly scanned?",
+    "reference_answer": "About 50 characters.",
+    "evidence": {
+      "pdf_page_index": 3,
+      "source_type": "text_layer",
+      "text": "fewer than about 50"
+    }
+  },
+  {
+    "id": "maya_19",
+    "pdf": "samples/document_question_answering_guide.pdf",
+    "question": "With 500-token chunks and a 50-token overlap, how many chunks does a 4,550-token text need?",
+    "reference_answer": "10 chunks.",
+    "evidence": {
+      "pdf_page_index": 4,
+      "source_type": "text_layer",
+      "text": "needs exactly 10 chunks"
+    }
+  },
+  {
+    "id": "maya_20",
+    "pdf": "samples/document_question_answering_guide.pdf",
+    "question": "What value is usually chosen for the constant k in reciprocal rank fusion?",
+    "reference_answer": "60.",
+    "evidence": {
+      "pdf_page_index": 6,
+      "source_type": "text_layer",
+      "text": "often set to 60"
+    }
+  },
+  {
+    "id": "maya_21",
+    "pdf": "samples/document_question_answering_guide.pdf",
+    "question": "How much memory do the weights of a 7-billion-weight model need at 4 bits?",
+    "reference_answer": "About 3.5 gigabytes.",
+    "evidence": {
+      "pdf_page_index": 7,
+      "source_type": "text_layer",
+      "text": "about 3.5 gigabytes"
+    }
+  },
+  {
+    "id": "maya_22",
+    "pdf": "samples/document_question_answering_guide.pdf",
+    "question": "How many model calls does map-reduce make for a 120-page file split into 15-page sections?",
+    "reference_answer": "9 calls (8 map + 1 reduce).",
+    "evidence": {
+      "pdf_page_index": 8,
+      "source_type": "text_layer",
+      "text": "for a total of 9"
+    }
+  },
+  {
+    "id": "maya_23",
+    "pdf": "samples/document_question_answering_guide.pdf",
+    "question": "What is the MRR in the guide's four-question example?",
+    "reference_answer": "0.4375.",
+    "evidence": {
+      "pdf_page_index": 9,
+      "source_type": "text_layer",
+      "text": "0.4375"
+    }
+  },
+  {
+    "id": "maya_24",
+    "pdf": "samples/document_question_answering_guide.pdf",
+    "question": "Which embedding model does the guide recommend by name?",
+    "reference_answer": null,
+    "evidence": null
+  },
+  {
+    "id": "maya_25",
+    "pdf": "samples/document_question_answering_guide.pdf",
+    "question": "In which year was the BM25 method first published?",
+    "reference_answer": null,
+    "evidence": null
+  }
+]
