@@ -10,6 +10,7 @@ from uuid import uuid4
 import streamlit as st
 
 import explain
+import highlight
 import pipeline
 import study
 import summarize
@@ -94,6 +95,7 @@ def show_result(result: AgentResult, document=None, number=0) -> None:
             st.caption("Try a specific question using words from the document.")
     if result.citation_check_failed:
         st.warning("Some citations are missing or were removed. Check the evidence below.")
+    highlight.show(result, document, number)
     if result.retrieved:
         with st.expander(f"Evidence ({len(result.retrieved)} excerpts)"):
             for chunk in result.retrieved:
