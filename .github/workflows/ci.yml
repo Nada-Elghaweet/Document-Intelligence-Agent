@@ -62,3 +62,12 @@ jobs:
 
       - name: Check it does not run as root
         run: test "$(docker exec app id -u)" != "0"
+
+      - name: Check the app can save MLflow runs
+        run: |
+          docker exec app python -c "
+          import mlflow, mlflow_log
+          with mlflow.start_run(experiment_id=mlflow_log.open_experiment('ci-check')):
+              mlflow.log_metric('ok', 1)
+          print('MLflow saved in', mlflow_log.RUNS_DIR)
+          "
