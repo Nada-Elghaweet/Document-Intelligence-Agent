@@ -33,6 +33,7 @@ from agent import AgentConfig, AgentResult, ChatAgent
 
 EXPERIMENT_NAME = "pdf-answers"
 DEFAULT_THRESHOLDS = (0.15, 0.20, 0.25, 0.30, 0.35, 0.40, 0.45, 0.50)
+SYSTEM_METRICS_INTERVAL_S = 1
 CORRECT_RECALL = 0.5  # an answer is "correct" if it has >= half the reference words
 
 _STOPWORDS = {
@@ -175,9 +176,10 @@ def pick_best(sweep: dict[float, dict]) -> float:
 # ---------- real run: index PDFs, run Qwen, log to MLflow ----------
 
 def evaluate(question_file: Path, run_dir: Path, thresholds: Sequence[float],
-             model: str | None, qa_prompt: str) -> None:
+             model: str | None, qa_prompt: str, search: str = "minilm") -> None:
     import mlflow
 
+    from bm25 import BM25Retriever
     from llm import DEFAULT_MODEL, OllamaLLM
     from prepare_chunks import CHUNK_OVERLAP, CHUNK_SIZE, prepare_chunks
     from prompts import PROMPTS_DIR
@@ -191,7 +193,7 @@ def evaluate(question_file: Path, run_dir: Path, thresholds: Sequence[float],
 
     run_dir = run_dir.resolve()
     run_dir.mkdir(parents=True, exist_ok=True)
-    retriever = Retriever(run_dir / "chroma")
+    retriever = BM25Retriever() if search == "bm25" else Retriever(run_dir / "chroma")
     llm = OllamaLLM(model or DEFAULT_MODEL)
 
     documents: dict[str, tuple[str, str]] = {}
@@ -208,13 +210,17 @@ def evaluate(question_file: Path, run_dir: Path, thresholds: Sequence[float],
     if mlflow.get_experiment_by_name(EXPERIMENT_NAME) is None:
         mlflow.create_experiment(EXPERIMENT_NAME, artifact_location=(run_dir / "artifacts").as_uri())
     mlflow.set_experiment(EXPERIMENT_NAME)
+    # Save CPU, memory and GPU use of the whole computer during each run.
+    mlflow.set_system_metrics_sampling_interval(SYSTEM_METRICS_INTERVAL_S)
+    mlflow.enable_system_metrics_logging()
 
     common_params = {
         "llm_model": llm.model,
+        "search": search,
         "qa_prompt": qa_prompt,
         "qa_prompt_sha256_12": prompt_hash,
-        "embedding_model": EMBEDDING_MODEL,
-        "embedding_revision": MODEL_REVISION,
+        "embedding_model": EMBEDDING_MODEL if search == "minilm" else "none",
+        "embedding_revision": MODEL_REVISION if search == "minilm" else "none",
         "chunk_size_tokens": CHUNK_SIZE,
         "chunk_overlap_tokens": CHUNK_OVERLAP,
         "top_k": base.top_k,
@@ -233,10 +239,10 @@ def evaluate(question_file: Path, run_dir: Path, thresholds: Sequence[float],
                 doc_id, index_id = documents[case["pdf"]]
                 return ChatAgent(llm, retriever, doc_id=doc_id, index_id=index_id, config=config)
 
-            rows = run_cases(cases, make_agent)
-            metrics = summarize(rows)
-            sweep[threshold] = metrics
             with mlflow.start_run(run_name=f"threshold={threshold}", nested=True):
+                rows = run_cases(cases, make_agent)
+                metrics = summarize(rows)
+                sweep[threshold] = metrics
                 mlflow.log_params({**common_params, "threshold": threshold})
                 mlflow.log_metrics(metrics)
                 mlflow.log_dict({"metrics": metrics, "questions": rows}, "answer_results.json")
@@ -258,14 +264,18 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Evaluate agent answers and tune the not-found threshold.")
     parser.add_argument("--questions", type=Path, default=Path("samples/retrieval_questions.json"))
     parser.add_argument("--run-dir", required=True, type=Path, help="Folder for Chroma and MLflow data.")
-    parser.add_argument("--thresholds", default=",".join(map(str, DEFAULT_THRESHOLDS)),
-                        help="Comma-separated similarity thresholds to try.")
+    parser.add_argument("--thresholds", default=None,
+                        help="Comma-separated similarity thresholds to try (BM25 default: only 0).")
     parser.add_argument("--model", default=None, help="Ollama model tag (default: llm.DEFAULT_MODEL).")
     parser.add_argument("--qa-prompt", default="qa_v2", help="Prompt version in prompts/.")
+    parser.add_argument("--search", choices=["minilm", "bm25"], default="minilm")
     args = parser.parse_args()
-    thresholds = [float(t) for t in args.thresholds.split(",") if t.strip()]
+    # BM25 scores are not between 0 and 1, so the MiniLM thresholds make no sense for it.
+    default = (0.0,) if args.search == "bm25" else DEFAULT_THRESHOLDS
+    thresholds = ([float(t) for t in args.thresholds.split(",") if t.strip()]
+                  if args.thresholds else list(default))
     try:
-        evaluate(args.questions, args.run_dir, thresholds, args.model, args.qa_prompt)
+        evaluate(args.questions, args.run_dir, thresholds, args.model, args.qa_prompt, args.search)
     except (OSError, KeyError, ValueError) as exc:
         parser.exit(1, f"{exc}\n")
 
