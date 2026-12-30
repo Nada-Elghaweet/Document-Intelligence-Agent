@@ -64,6 +64,8 @@ docker compose logs tunnel        # look for https://....trycloudflare.com
 - [ ] Open the link on a phone using mobile data, upload a small PDF and ask a question
 - [ ] Stop the link after the demo: `docker compose stop tunnel`
 
+If the link does not open after 2 or 3 minutes, get a new one: `docker compose restart tunnel`, then `docker compose logs tunnel` again.
+
 The link changes every time the tunnel starts. Anyone with it can use the app, and Qwen questions are saved in MLflow
 on this laptop, so share it only during the discussion and use non-private PDFs.
 Grafana and Prometheus are never on the public link.

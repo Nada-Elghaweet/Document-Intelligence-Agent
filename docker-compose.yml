@@ -136,7 +136,7 @@ services:
     image: cloudflare/cloudflared:2026.12.2
     profiles: [tunnel]
     restart: unless-stopped
-    command: ["tunnel", "--no-autoupdate", "--url", "http://app:8501"]
+    command: ["tunnel", "--no-autoupdate", "--protocol", "http2", "--url", "http://app:8501"]  # http2 works on more networks than the default (UDP)
     depends_on:
       - app
 
