@@ -15,7 +15,14 @@ import study
 import summarize
 from agent import AgentResult, Turn
 from config import AppConfig, index_settings, load_config
-from feedback import feedback_record, save_feedback
+from feedback import FEEDBACK_FILE, feedback_record, load_feedback, save_feedback
+from metrics import (
+    ANSWERS_FILE,
+    answer_record,
+    append_jsonl,
+    read_jsonl,
+    summarize_answers,
+)
 
 DEMO, QWEN = "Demo (no AI)", "Qwen (Ollama)"
 VIEWS = {"Summary": summarize.show, "Study": study.show, "Read": explain.show}
@@ -107,6 +114,35 @@ def show_feedback(answer_id: str, result: AgentResult, mode: str, config: AppCon
     st.feedback("thumbs", key=key, on_change=save)
 
 
+def show_stats() -> None:
+    """Speed, not found, errors and ratings, from the saved metadata."""
+    st.subheader("Stats")
+    answers = read_jsonl(ANSWERS_FILE)
+    mode = st.radio("Answers", ["All", "Qwen", "Demo"], horizontal=True)
+    if mode != "All":
+        answers = [a for a in answers if a["mode"] == mode.lower()]
+    ids = {a["answer_id"] for a in answers}
+    stats = summarize_answers(answers, [r for r in load_feedback(FEEDBACK_FILE) if r["answer_id"] in ids])
+    if not stats["answers"]:
+        st.info("No answers yet. Ask a question in Chat, then come back.")
+        return
+
+    def show(value, unit=""):
+        return "–" if value is None else f"{value:.1f}{unit}" if isinstance(value, float) else f"{value}{unit}"
+
+    row1, row2 = st.columns(3), st.columns(3)
+    row1[0].metric("Answers", stats["answers"])
+    row1[1].metric("Typical time", show(stats["median_s"], " s"), help="Median answer time")
+    row1[2].metric("Slowest 5%", show(stats["p95_s"], " s"), help="95th percentile answer time")
+    row2[0].metric("Not found", show(stats["not_found_pct"], "%"))
+    row2[1].metric("Errors", show(stats["error_pct"], "%"))
+    row2[2].metric("👍", show(stats["thumbs_up_pct"], "%"), help=f"Out of {stats['rated']} rated answers")
+    if stats["errors_by_type"]:
+        st.write("**Errors by type**")
+        st.table({"Error": list(stats["errors_by_type"]), "Count": list(stats["errors_by_type"].values())})
+    st.caption("Saved on this computer in the monitoring folder. No questions, answers or PDF text are saved.")
+
+
 def main() -> None:
     st.set_page_config(page_title="Document Intelligence Agent", page_icon="📄")
     config = load_config()
@@ -115,7 +151,7 @@ def main() -> None:
     with st.sidebar:
         load_document(config)
         mode = st.radio("Answers from", [DEMO, QWEN])
-        view = st.radio("Page", ["Chat", *VIEWS])
+        view = st.radio("Page", ["Chat", *VIEWS, "Stats"])
         show_settings(config)
         if st.button("Clear chat"):
             st.session_state.chat = []
@@ -124,6 +160,10 @@ def main() -> None:
     st.caption("Ask questions about your PDF and get answers with page citations.")
     if mode == DEMO:
         st.info("Demo mode: answers quote the closest text. They are not real AI answers.")
+
+    if view == "Stats":
+        show_stats()
+        return
 
     document = st.session_state.get("document")
     if not document:
@@ -153,8 +193,12 @@ def main() -> None:
         with st.spinner("Searching the document..."):
             result = pipeline.ask(question, document, get_retriever(str(config.chroma_dir)),
                                   llm, config, history)
+        answer_id = uuid4().hex
+        append_jsonl(answer_record(answer_id, result, mode="demo" if mode == DEMO else "qwen",
+                                   model="demo" if mode == DEMO else config.model,
+                                   qa_prompt=config.agent.qa_prompt), ANSWERS_FILE)
         # Redraw so the new answer is shown by the loop above, with its feedback buttons.
-        st.session_state.chat.append((uuid4().hex, question, result, mode))
+        st.session_state.chat.append((answer_id, question, result, mode))
         st.rerun()
 
 

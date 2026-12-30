@@ -72,7 +72,7 @@ services:
       QWEN_MODEL: ${QWEN_MODEL:-qwen3:4b-instruct}
     volumes:
       - chroma_db:/app/chroma_db          # search index survives restarts
-      - feedback:/app/feedback            # 👍/👎 ratings survive restarts
+      - monitoring:/app/monitoring        # stats and 👍/👎 ratings survive restarts
     ports:
       - "127.0.0.1:${APP_PORT:-8501}:8501"
     depends_on:
@@ -82,4 +82,4 @@ services:
 volumes:
   ollama_models:
   chroma_db:
-  feedback:
+  monitoring:

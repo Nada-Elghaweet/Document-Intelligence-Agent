@@ -1,7 +1,7 @@
 """Save 👍/👎 ratings for answers.
 
 Metadata only, like the agent's monitoring log: never the question, the answer or PDF text.
-Each click adds one line to feedback/feedback.jsonl. If a user changes their rating,
+Each click adds one line to monitoring/feedback.jsonl. If a user changes their rating,
 the newest line for that answer wins.
 """
 
@@ -14,7 +14,7 @@ from pathlib import Path
 from agent import AgentResult
 from config import ROOT
 
-FEEDBACK_FILE = ROOT / "feedback" / "feedback.jsonl"
+FEEDBACK_FILE = ROOT / "monitoring" / "feedback.jsonl"
 
 
 def feedback_record(answer_id: str, thumbs_up: bool, result: AgentResult, *,
