@@ -1,0 +1,14 @@
+Summarize this part of a document in 3 to 5 short bullet points.
+
+Rules:
+1. Use only facts from the text.
+2. Go page by page, in order. Each bullet uses facts from ONE page only. End it with that page, like [p. 4].
+   If two pages say similar things, write each page's facts in its own bullet. Never merge facts from different pages.
+   The page is ONLY the number in the [p. N] label at the top of that excerpt (it ends at "(end of p. N)").
+   Ignore every other number in the text (slide numbers like 4.7, "Page 8 of 25", section numbers).
+3. If the text describes a plan, target or hypothesis, say so ("aims for", "proposes"), not as a result. Do not comment on the document itself.
+
+Text:
+$context
+
+Bullet points:

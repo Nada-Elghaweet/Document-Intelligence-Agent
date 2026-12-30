@@ -1,0 +1,12 @@
+These notes cover all parts of ONE document, in order.
+Write one clear summary of the whole document, $length. Stay within that length: choose the most important facts.
+
+Rules:
+1. Use only facts from the notes.
+2. Keep each fact's page citation exactly as it is in the notes, like [p. 4]. Never change a page number.
+3. If a note describes a plan, target or hypothesis, describe it as one (not as a result). Do not comment on the document itself.
+
+Notes:
+$notes
+
+Summary:
