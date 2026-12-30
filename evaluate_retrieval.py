@@ -6,6 +6,8 @@ from hashlib import sha256
 from pathlib import Path
 from time import perf_counter
 
+from mlflow_log import open_experiment, tracking_uri
+
 TOP_K = 5
 EXPERIMENT_NAME = "pdf-retrieval"
 RUN_NAME = "minilm-chroma-baseline"
@@ -59,15 +61,7 @@ def evaluate(question_file: Path, run_dir: Path, search: str = "minilm") -> None
 
     run_dir = run_dir.resolve()
     run_dir.mkdir(parents=True, exist_ok=True)
-    tracking_uri = f"sqlite:///{(run_dir / 'mlflow.db').as_posix()}"
-    mlflow.set_tracking_uri(tracking_uri)
-    experiment = mlflow.get_experiment_by_name(EXPERIMENT_NAME)
-    if experiment is None:
-        experiment_id = mlflow.create_experiment(
-            EXPERIMENT_NAME, artifact_location=(run_dir / "artifacts").as_uri(),
-        )
-    else:
-        experiment_id = experiment.experiment_id
+    experiment_id = open_experiment(EXPERIMENT_NAME)
 
     # Save CPU, memory and GPU use. The default (every 10 s) is too slow for this short test.
     mlflow.set_system_metrics_sampling_interval(SYSTEM_METRICS_INTERVAL_S)
@@ -121,13 +115,13 @@ def evaluate(question_file: Path, run_dir: Path, search: str = "minilm") -> None
         })
         mlflow.log_metrics(metrics)
         mlflow.log_dict({"metrics": metrics, "questions": results}, "retrieval_results.json")
-        print(json.dumps({"run_id": run.info.run_id, "tracking_uri": tracking_uri, **metrics}, indent=2))
+        print(json.dumps({"run_id": run.info.run_id, "tracking_uri": tracking_uri(), **metrics}, indent=2))
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Log a retrieval baseline in local MLflow.")
     parser.add_argument("--questions", type=Path, default=Path("samples/retrieval_questions.json"))
-    parser.add_argument("--run-dir", required=True, type=Path, help="Folder for Chroma and MLflow data.")
+    parser.add_argument("--run-dir", required=True, type=Path, help="Folder for Chroma data.")
     parser.add_argument("--search", choices=["minilm", "bm25"], default="minilm")
     args = parser.parse_args()
     try:

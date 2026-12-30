@@ -30,6 +30,7 @@ from pathlib import Path
 from statistics import mean
 
 from agent import AgentConfig, AgentResult, ChatAgent
+from mlflow_log import LoggedLLM, open_experiment, tracking_uri, wait_until_saved
 
 EXPERIMENT_NAME = "pdf-answers"
 DEFAULT_THRESHOLDS = (0.15, 0.20, 0.25, 0.30, 0.35, 0.40, 0.45, 0.50)
@@ -205,11 +206,7 @@ def evaluate(question_file: Path, run_dir: Path, thresholds: Sequence[float],
     base = AgentConfig(qa_prompt=qa_prompt)
     prompt_hash = sha256((PROMPTS_DIR / f"{qa_prompt}.txt").read_bytes()).hexdigest()[:12]
 
-    tracking_uri = f"sqlite:///{(run_dir / 'mlflow.db').as_posix()}"
-    mlflow.set_tracking_uri(tracking_uri)
-    if mlflow.get_experiment_by_name(EXPERIMENT_NAME) is None:
-        mlflow.create_experiment(EXPERIMENT_NAME, artifact_location=(run_dir / "artifacts").as_uri())
-    mlflow.set_experiment(EXPERIMENT_NAME)
+    mlflow.set_experiment(experiment_id=open_experiment(EXPERIMENT_NAME))
     # Save CPU, memory and GPU use of the whole computer during each run.
     mlflow.set_system_metrics_sampling_interval(SYSTEM_METRICS_INTERVAL_S)
     mlflow.enable_system_metrics_logging()
@@ -235,12 +232,15 @@ def evaluate(question_file: Path, run_dir: Path, thresholds: Sequence[float],
         for threshold in thresholds:
             config = AgentConfig(**{**base.__dict__, "threshold": threshold})
 
-            def make_agent(case: dict, config: AgentConfig = config) -> ChatAgent:
-                doc_id, index_id = documents[case["pdf"]]
-                return ChatAgent(llm, retriever, doc_id=doc_id, index_id=index_id, config=config)
+            with mlflow.start_run(run_name=f"threshold={threshold}", nested=True) as run:
+                def make_agent(case: dict, config: AgentConfig = config,
+                               run_id: str = run.info.run_id) -> ChatAgent:
+                    doc_id, index_id = documents[case["pdf"]]
+                    logged = LoggedLLM(llm, "test", case["question"], experiment=EXPERIMENT_NAME, run_id=run_id)
+                    return ChatAgent(logged, retriever, doc_id=doc_id, index_id=index_id, config=config)
 
-            with mlflow.start_run(run_name=f"threshold={threshold}", nested=True):
                 rows = run_cases(cases, make_agent)
+                wait_until_saved()
                 metrics = summarize(rows)
                 sweep[threshold] = metrics
                 mlflow.log_params({**common_params, "threshold": threshold})
@@ -256,14 +256,14 @@ def evaluate(question_file: Path, run_dir: Path, thresholds: Sequence[float],
         mlflow.log_param("best_threshold", best)
         mlflow.log_metrics({f"best_{k}": v for k, v in sweep[best].items()})
         mlflow.log_dict({str(t): m for t, m in sweep.items()}, "sweep.json")
-        print(json.dumps({"run_id": parent.info.run_id, "tracking_uri": tracking_uri,
+        print(json.dumps({"run_id": parent.info.run_id, "tracking_uri": tracking_uri(),
                           "best_threshold": best, **sweep[best]}, indent=2))
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Evaluate agent answers and tune the not-found threshold.")
     parser.add_argument("--questions", type=Path, default=Path("samples/retrieval_questions.json"))
-    parser.add_argument("--run-dir", required=True, type=Path, help="Folder for Chroma and MLflow data.")
+    parser.add_argument("--run-dir", required=True, type=Path, help="Folder for Chroma data.")
     parser.add_argument("--thresholds", default=None,
                         help="Comma-separated similarity thresholds to try (BM25 default: only 0).")
     parser.add_argument("--model", default=None, help="Ollama model tag (default: llm.DEFAULT_MODEL).")

@@ -42,6 +42,7 @@ def show(document, llm, retriever):
     st.text(page_text(document.chunks, page) or "This page has no text.")
     selection = st.text_area("Copy the text you don't understand and paste it here", max_chars=1000)
     if st.button("Explain") and selection.strip():
+        llm.question = selection.strip()  # shown next to this call in MLflow
         with st.spinner("Thinking..."):
             try:
                 st.markdown(explain(selection.strip(), page, document, llm, retriever))
