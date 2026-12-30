@@ -5,6 +5,8 @@ The only thing that goes online is the optional public link (step 5).
 
 You need Docker Desktop with NVIDIA GPU support, and Git. Run the commands in PowerShell, in the project folder.
 
+Tested on: 31 Dec 2026, NVIDIA GeForce RTX 3060 Laptop GPU (6 GB), Qwen 100% on the GPU, 0.3–1.7 s per answer after the model loaded (the first answer took about 2 minutes while Qwen loaded). Results: [deploy-results.md](deploy-results.md).
+
 ## 1. Get the latest version
 
 ```powershell
@@ -26,8 +28,11 @@ The first time, this downloads Qwen (about 2.5 GB). Then open http://localhost:8
 
 - [ ] In the sidebar, choose **Qwen (Ollama)**
 - [ ] Upload `samples/threads_pages_3-7.pdf`
-- [ ] "What does each thread have of its own?" gives an answer with `[p. N]` and a highlighted page
+- [ ] "What are the benefits of multithreaded programming?" gives an answer with `[p. N]` and a highlighted page
 - [ ] "What do they share?" works as a follow-up
+
+Don't use "What does each thread have of its own?" here. Its answer is only in the diagram on page 3, which has no text.
+The evaluation scripts read `samples/threads_pages_3-7.captions.json` for it, but an upload in the app does not, so the app correctly says it is not in the document.
 - [ ] "Who won the World Cup in 2018?" says it is not in the document
 - [ ] Summary, Study and Read pages each work once
 
@@ -65,6 +70,18 @@ docker compose logs tunnel        # look for https://....trycloudflare.com
 - [ ] Stop the link after the demo: `docker compose stop tunnel`
 
 If the link does not open after 2 or 3 minutes, get a new one: `docker compose restart tunnel`, then `docker compose logs tunnel` again.
+Check it with `curl.exe <link>/_stcore/health` (it prints `ok`). A new name can take a few minutes to reach your DNS: `curl.exe --doh-url https://1.1.1.1/dns-query <link>/_stcore/health` skips the wait.
+
+If new links keep failing (the name never resolves, or Cloudflare answers 530), switch the tunnel to QUIC.
+Make a `docker-compose.override.yml` next to `docker-compose.yml` (not committed):
+
+```yaml
+services:
+  tunnel:
+    command: ["tunnel", "--no-autoupdate", "--protocol", "quic", "--url", "http://app:8501"]
+```
+
+Then `docker compose --profile tunnel up -d` again.
 
 The link changes every time the tunnel starts. Anyone with it can use the app, and Qwen questions are saved in MLflow
 on this laptop, so share it only during the discussion and use non-private PDFs.
