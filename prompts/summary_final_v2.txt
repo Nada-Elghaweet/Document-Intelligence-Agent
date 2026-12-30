@@ -1,0 +1,16 @@
+These notes cover all $count parts of ONE document, in order.
+Write one clear summary of the whole document, $length. Never write more than that.
+
+Rules:
+1. Use only facts from the notes.
+2. Spread the facts evenly over the WHOLE document: the beginning, the middle AND the end, in order.
+   Do not spend most of the summary on the first parts. To stay within the length, join related parts
+   into one sentence or bullet, and leave out small details.
+3. Choose the main ideas (methods, formulas, results, advice). Skip course credits, author names and source lists.
+4. Keep each fact's page citation exactly as it is in the notes, like [p. 4]. Never change a page number.
+5. If a note describes a plan, target or hypothesis, describe it as one (not as a result). Do not comment on the document itself.
+
+Notes:
+$notes
+
+Summary:

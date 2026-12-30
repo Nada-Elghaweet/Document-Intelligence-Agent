@@ -31,6 +31,15 @@ def test_long_notes_are_joined_in_groups_first():
     assert all(len(call) < 9000 for call in llm.calls)  # no prompt gets too long
 
 
+def test_final_call_sees_every_part_labelled():
+    chunks = [chunk(page, 0, f"text {page}") for page in range(1, 3 * PART_SIZE + 1)]
+    llm = FakeLLM(lambda prompt: "Note [p. 1].")
+    summarize(chunks, llm)
+    final = llm.calls[-1]
+    for i in (1, 2, 3):
+        assert f"Part {i} of 3:" in final  # so Qwen can cover the end too
+
+
 def test_empty_document_does_not_call_qwen():
     llm = FakeLLM([])
     assert summarize([], llm) == ""

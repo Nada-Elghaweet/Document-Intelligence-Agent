@@ -21,12 +21,15 @@ def join_notes(notes, llm, length):
             size += len(note)
         if len(groups) >= len(notes):
             break  # cannot get shorter
-        notes = [_final(group, llm, "in 5 to 8 sentences") for group in groups]
+        # keep one main fact per note, so the later parts are not squeezed out
+        notes = [_final(group, llm, f"as {len(group)} bullet points, one per part") for group in groups]
     return _final(notes, llm, length)
 
 
 def _final(notes, llm, length):
-    prompt = render_prompt("summary_final_v1", notes="\n\n".join(notes), length=length)
+    """One Qwen call. Each note is labelled "Part i of n" so Qwen covers all of them."""
+    labelled = "\n\n".join(f"Part {i} of {len(notes)}:\n{note}" for i, note in enumerate(notes, start=1))
+    prompt = render_prompt("summary_final_v2", notes=labelled, length=length, count=str(len(notes)))
     return llm.generate(prompt, max_tokens=600).text
 
 
