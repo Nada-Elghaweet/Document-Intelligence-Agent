@@ -55,9 +55,52 @@ Laptop: Intel Core 7 240H, NVIDIA RTX 3050.
 
 ## Bigger test: 500 questions
 
-`samples/questions_500.json` has 500 questions on 108 PDFs (2 to 64 pages). 443 have an answer in the PDF and 57 do not. It includes the 80 questions of test 2. The results will be added after the test is run.
+`samples/questions_500.json` has 500 questions on 108 PDFs (2 to 64 pages). 443 have an answer in the PDF and 57 do not. It includes the 80 questions of test 2.
+
+| Score (top 5 results, 443 questions) | MiniLM | BM25 |
+|---|---|---|
+| Page Recall@5 | 0.86 (382 of 443) | 0.92 (407 of 443) |
+| Evidence Recall@5 | 0.78 (346 of 443) | 0.86 (382 of 443) |
+| Evidence MRR@5 | 0.63 | 0.71 |
+
+BM25 scored higher than MiniLM on all three scores.
 
 Where the questions and PDFs come from: `samples/public/SOURCES.md`.
+
+## Final answer test (Task 5)
+
+`qwen3:4b-instruct` with MiniLM search.
+
+**Step 1: choose the threshold.** We tried 8 thresholds on the 45 questions in `samples/questions_dev.json`.
+
+| Threshold | Correct answers | Correct "not found" | Wrong "not found" |
+|---|---|---|---|
+| 0.15 | 76% | 100% | 18% |
+| **0.20** | **76%** | **100%** | **18%** |
+| 0.25 | 76% | 100% | 18% |
+| 0.30 | 71% | 100% | 24% |
+| 0.35 | 71% | 100% | 26% |
+| 0.40 | 74% | 100% | 24% |
+| 0.45 | 55% | 100% | 45% |
+| 0.50 | 39% | 100% | 61% |
+
+0.15, 0.20 and 0.25 have the same scores, so we took the middle one: **0.20**. The app already uses it.
+
+**Step 2: the final test.** We ran the 88 questions in `samples/questions_test.json` once with 0.20.
+
+| Score | Result |
+|---|---|
+| Correct answers | 79% (60 of 76) |
+| Correct "not found" | 100% (12 of 12) |
+| Wrong "not found" | 11% (8 of 76) |
+| Right page cited | 87% (59 of 68) |
+| Time per answer (median) | 1.2 s |
+| Time per answer (p95) | 3.6 s |
+| Speed | 45 tokens/s |
+
+**Limit:** the two sets have different questions but use mostly the same PDFs. The answers are marked automatically.
+
+**Step 3: check by hand.** `review/answers_manar.xlsx` and `review/answers_maya.xlsx` have the same 30 answers from the final test, picked at random (26 with an answer in the PDF, 4 without). Each person scores alone: 1 = correct, 0 = wrong. The scores are not filled in yet.
 
 ## Settings
 
