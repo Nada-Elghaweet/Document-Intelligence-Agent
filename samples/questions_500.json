@@ -1,0 +1,5274 @@
+[
+  {
+    "id": "qasper_sentence_bert_01",
+    "pdf": "samples/public/qasper_sentence_bert.pdf",
+    "question": "What metrics are used for the STS tasks?",
+    "reference_answer": "Spearman's rank correlation",
+    "evidence": {
+      "pdf_page_index": 4,
+      "source_type": "text_layer",
+      "text": "rank correlation between the cosine-similarity of the sentence embeddings and the gold labels"
+    }
+  },
+  {
+    "id": "qasper_sentence_bert_02",
+    "pdf": "samples/public/qasper_sentence_bert.pdf",
+    "question": "How much time takes its training?",
+    "reference_answer": "20 minutes",
+    "evidence": {
+      "pdf_page_index": 3,
+      "source_type": "text_layer",
+      "text": "SBERT can be tuned in less than 20 minutes"
+    }
+  },
+  {
+    "id": "qasper_sentence_bert_03",
+    "pdf": "samples/public/qasper_sentence_bert.pdf",
+    "question": "What transfer learning tasks are evaluated?",
+    "reference_answer": "MR, CR, SUBJ, MPQA, SST, TREC, MRPC",
+    "evidence": {
+      "pdf_page_index": 6,
+      "source_type": "text_layer",
+      "text": "MR: Sentiment prediction for movie reviews"
+    }
+  },
+  {
+    "id": "qasper_sentence_bert_04",
+    "pdf": "samples/public/qasper_sentence_bert.pdf",
+    "question": "How many GPUs are used for the training of SBERT?",
+    "reference_answer": null,
+    "evidence": null
+  },
+  {
+    "id": "qasper_irony_detection_01",
+    "pdf": "samples/public/qasper_irony_detection.pdf",
+    "question": "Where did this model place in the final evaluation of the shared task?",
+    "reference_answer": "4th",
+    "evidence": {
+      "pdf_page_index": 7,
+      "source_type": "text_layer",
+      "text": "ranks 4th on this shared task"
+    }
+  },
+  {
+    "id": "qasper_irony_detection_02",
+    "pdf": "samples/public/qasper_irony_detection.pdf",
+    "question": "What in-domain data is used to continue pre-training?",
+    "reference_answer": "Dialectal tweet data",
+    "evidence": {
+      "pdf_page_index": 2,
+      "source_type": "text_layer",
+      "text": "it involves dialectal tweet data"
+    }
+  },
+  {
+    "id": "qasper_irony_detection_03",
+    "pdf": "samples/public/qasper_irony_detection.pdf",
+    "question": "What dialect is used in the Google BERT model and what is used in the task data?",
+    "reference_answer": "Modern Standard Arabic (MSA) in the Google BERT model; MSA as well as dialects such as Egyptian, Gulf, and Levantine in the task data",
+    "evidence": {
+      "pdf_page_index": 2,
+      "source_type": "text_layer",
+      "text": "almost exclusively Modern Standard Arabic (MSA)"
+    }
+  },
+  {
+    "id": "qasper_irony_detection_04",
+    "pdf": "samples/public/qasper_irony_detection.pdf",
+    "question": "What are the tasks used in the mulit-task learning setup?",
+    "reference_answer": "Author profiling and deception detection in Arabic, LAMA+DINA emotion detection, and sentiment analysis in Arabic tweets",
+    "evidence": {
+      "pdf_page_index": 4,
+      "source_type": "text_layer",
+      "text": "Our multi-task BERT models involve six different Arabic classification tasks"
+    }
+  },
+  {
+    "id": "qasper_online_harassment_01",
+    "pdf": "samples/public/qasper_online_harassment.pdf",
+    "question": "What language(s) is/are represented in the dataset?",
+    "reference_answer": "English",
+    "evidence": {
+      "pdf_page_index": 4,
+      "source_type": "text_layer",
+      "text": "tweets of the train set from english to german, french and greek"
+    }
+  },
+  {
+    "id": "qasper_online_harassment_02",
+    "pdf": "samples/public/qasper_online_harassment.pdf",
+    "question": "What baseline model is used?",
+    "reference_answer": "LastStateRNN, AvgRNN, AttentionRNN",
+    "evidence": {
+      "pdf_page_index": 8,
+      "source_type": "text_layer",
+      "text": "LastStateRNN is the classic RNN model"
+    }
+  },
+  {
+    "id": "qasper_online_harassment_03",
+    "pdf": "samples/public/qasper_online_harassment.pdf",
+    "question": "Which variation provides the best results on this dataset?",
+    "reference_answer": "The model with multi-attention mechanism and a projected layer",
+    "evidence": {
+      "pdf_page_index": 8,
+      "source_type": "text_layer",
+      "text": "particularly the one with the Projected Layer has the highest performance"
+    }
+  },
+  {
+    "id": "qasper_online_harassment_04",
+    "pdf": "samples/public/qasper_online_harassment.pdf",
+    "question": "What dataset is used for this work?",
+    "reference_answer": "The dataset from the SociaL Media And Harassment Competition of the ECML PKDD 2019 Conference",
+    "evidence": {
+      "pdf_page_index": 2,
+      "source_type": "text_layer",
+      "text": "Harassment Competition of the ECML PKDD 2019 Conference"
+    }
+  },
+  {
+    "id": "qasper_online_harassment_05",
+    "pdf": "samples/public/qasper_online_harassment.pdf",
+    "question": "What types of online harassment are studied?",
+    "reference_answer": "Indirect harassment, sexual and physical harassment",
+    "evidence": {
+      "pdf_page_index": 3,
+      "source_type": "text_layer",
+      "text": "three sub-categories which are indirect harassment, sexual and physical harassment"
+    }
+  },
+  {
+    "id": "cuad_egain_hosting_01",
+    "pdf": "samples/public/cuad_egain_hosting.pdf",
+    "question": "Which two companies made this agreement?",
+    "reference_answer": "eGain Communications Corporation and Eliance Corporation",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "entered into by eGain Communications Corporation"
+    }
+  },
+  {
+    "id": "cuad_egain_hosting_02",
+    "pdf": "samples/public/cuad_egain_hosting.pdf",
+    "question": "Which state's laws govern this agreement?",
+    "reference_answer": "California",
+    "evidence": {
+      "pdf_page_index": 3,
+      "source_type": "text_layer",
+      "text": "in accordance with the laws of the State of California"
+    }
+  },
+  {
+    "id": "cuad_egain_hosting_03",
+    "pdf": "samples/public/cuad_egain_hosting.pdf",
+    "question": "For how long does the agreement renew each time?",
+    "reference_answer": "One (1)",
+    "evidence": {
+      "pdf_page_index": 3,
+      "source_type": "text_layer",
+      "text": "renew automatically for successive one (1) year periods"
+    }
+  },
+  {
+    "id": "cuad_egain_hosting_04",
+    "pdf": "samples/public/cuad_egain_hosting.pdf",
+    "question": "How many days of written notice are needed to stop the renewal?",
+    "reference_answer": "Thirty (30)",
+    "evidence": {
+      "pdf_page_index": 3,
+      "source_type": "text_layer",
+      "text": "at least thirty (30) days prior written notice of its intent not to renew"
+    }
+  },
+  {
+    "id": "cuad_egain_hosting_05",
+    "pdf": "samples/public/cuad_egain_hosting.pdf",
+    "question": "What must eGain give the customer after the agreement ends?",
+    "reference_answer": "An electronic copy of the final Reports",
+    "evidence": {
+      "pdf_page_index": 3,
+      "source_type": "text_layer",
+      "text": "provide Customer with an electronic copy of the final Reports"
+    }
+  },
+  {
+    "id": "cuad_egain_hosting_06",
+    "pdf": "samples/public/cuad_egain_hosting.pdf",
+    "question": "What insurance must the customer have?",
+    "reference_answer": null,
+    "evidence": null
+  },
+  {
+    "id": "cuad_lucid_distributor_01",
+    "pdf": "samples/public/cuad_lucid_distributor.pdf",
+    "question": "How long is the first term of the agreement?",
+    "reference_answer": "Three (3)",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "shall be three (3) calendar years from the Agreement date"
+    }
+  },
+  {
+    "id": "cuad_lucid_distributor_02",
+    "pdf": "samples/public/cuad_lucid_distributor.pdf",
+    "question": "After the first term, for how long does the agreement renew each time?",
+    "reference_answer": "One (1)",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "automatically renew for periods of one (1) calendar year each"
+    }
+  },
+  {
+    "id": "cuad_lucid_distributor_03",
+    "pdf": "samples/public/cuad_lucid_distributor.pdf",
+    "question": "Which state's laws govern this agreement?",
+    "reference_answer": "New York",
+    "evidence": {
+      "pdf_page_index": 7,
+      "source_type": "text_layer",
+      "text": "in accordance with the laws of the State of New York"
+    }
+  },
+  {
+    "id": "cuad_lucid_distributor_04",
+    "pdf": "samples/public/cuad_lucid_distributor.pdf",
+    "question": "How much written notice does a party need to give to end the agreement for any reason?",
+    "reference_answer": "Ninety (90)",
+    "evidence": {
+      "pdf_page_index": 6,
+      "source_type": "text_layer",
+      "text": "terminate this agreement by providing Ninety days Written Notice"
+    }
+  },
+  {
+    "id": "cuad_lucid_distributor_05",
+    "pdf": "samples/public/cuad_lucid_distributor.pdf",
+    "question": "At least how many full-time Lucid product managers must the distributor employ?",
+    "reference_answer": "One (1)",
+    "evidence": {
+      "pdf_page_index": 3,
+      "source_type": "text_layer",
+      "text": "as a minimum one full-time Lucid dedicated Product Manager"
+    }
+  },
+  {
+    "id": "cuad_lucid_distributor_06",
+    "pdf": "samples/public/cuad_lucid_distributor.pdf",
+    "question": "How long is the warranty on the products?",
+    "reference_answer": null,
+    "evidence": null
+  },
+  {
+    "id": "cuad_torvec_sponsorship_01",
+    "pdf": "samples/public/cuad_torvec_sponsorship.pdf",
+    "question": "On what date was this agreement made?",
+    "reference_answer": "May 18, 2010",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "entered into as of May 18, 2010"
+    }
+  },
+  {
+    "id": "cuad_torvec_sponsorship_02",
+    "pdf": "samples/public/cuad_torvec_sponsorship.pdf",
+    "question": "When does the term of the agreement end?",
+    "reference_answer": "October 31, 2010",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "conclude on October 31, 2010"
+    }
+  },
+  {
+    "id": "cuad_torvec_sponsorship_03",
+    "pdf": "samples/public/cuad_torvec_sponsorship.pdf",
+    "question": "Which state's laws govern this agreement?",
+    "reference_answer": "New York",
+    "evidence": {
+      "pdf_page_index": 3,
+      "source_type": "text_layer",
+      "text": "according to the laws of the State of New York"
+    }
+  },
+  {
+    "id": "cuad_torvec_sponsorship_04",
+    "pdf": "samples/public/cuad_torvec_sponsorship.pdf",
+    "question": "What is the minimum limit of the general liability insurance?",
+    "reference_answer": "$1 million each occurrence",
+    "evidence": {
+      "pdf_page_index": 2,
+      "source_type": "text_layer",
+      "text": "limit of not less than $1 million each occurrence"
+    }
+  },
+  {
+    "id": "cuad_torvec_sponsorship_05",
+    "pdf": "samples/public/cuad_torvec_sponsorship.pdf",
+    "question": "What percentage of its revenue must Torvec share with the vendor?",
+    "reference_answer": null,
+    "evidence": null
+  },
+  {
+    "id": "qasper_seva_concepts_01",
+    "pdf": "samples/public/qasper_seva_concepts.pdf",
+    "question": "What metrics are used for evaluation?",
+    "reference_answer": "F1-score",
+    "evidence": {
+      "pdf_page_index": 3,
+      "source_type": "text_layer",
+      "text": "The model gives an F1-score"
+    }
+  },
+  {
+    "id": "qasper_seva_concepts_02",
+    "pdf": "samples/public/qasper_seva_concepts.pdf",
+    "question": "What is the performance of fine tuned model on this dataset?",
+    "reference_answer": "F1-score of 0.89",
+    "evidence": {
+      "pdf_page_index": 3,
+      "source_type": "text_layer",
+      "text": "an F1-score of 0.89 for the concept recognition task"
+    }
+  },
+  {
+    "id": "qasper_seva_concepts_03",
+    "pdf": "samples/public/qasper_seva_concepts.pdf",
+    "question": "What pretrained language model is used?",
+    "reference_answer": "BERT",
+    "evidence": {
+      "pdf_page_index": 3,
+      "source_type": "text_layer",
+      "text": "We choose to go with BERT"
+    }
+  },
+  {
+    "id": "qasper_seva_concepts_04",
+    "pdf": "samples/public/qasper_seva_concepts.pdf",
+    "question": "How big is constructed dataset?",
+    "reference_answer": "3700 sentences",
+    "evidence": {
+      "pdf_page_index": 3,
+      "source_type": "text_layer",
+      "text": "we annotate roughly 3700 sentences"
+    }
+  },
+  {
+    "id": "qasper_word2vec_01",
+    "pdf": "samples/public/qasper_word2vec.pdf",
+    "question": "What hyperparameters are explored?",
+    "reference_answer": "Dimension size, window size, architecture, algorithm and epochs",
+    "evidence": {
+      "pdf_page_index": 3,
+      "source_type": "text_layer",
+      "text": "describes most hyper-parameters explored for each dataset"
+    }
+  },
+  {
+    "id": "qasper_word2vec_02",
+    "pdf": "samples/public/qasper_word2vec.pdf",
+    "question": "What Named Entity Recognition dataset is used?",
+    "reference_answer": "Groningen Meaning Bank (GMB)",
+    "evidence": {
+      "pdf_page_index": 2,
+      "source_type": "text_layer",
+      "text": "that for NER is the Groningen Meaning Bank (GMB)"
+    }
+  },
+  {
+    "id": "qasper_word2vec_03",
+    "pdf": "samples/public/qasper_word2vec.pdf",
+    "question": "What sentiment analysis dataset is used?",
+    "reference_answer": "IMDb dataset of movie reviews",
+    "evidence": {
+      "pdf_page_index": 2,
+      "source_type": "text_layer",
+      "text": "The corpus used for sentiment analysis is the internet movie database (IMDb) of movie reviews"
+    }
+  },
+  {
+    "id": "qasper_data_to_text_01",
+    "pdf": "samples/public/qasper_data_to_text.pdf",
+    "question": "How is faithfulness of the resulting text evaluated?",
+    "reference_answer": "Manually inspect samples",
+    "evidence": {
+      "pdf_page_index": 5,
+      "source_type": "text_layer",
+      "text": "We manually inspect 148 samples from the seen part of the test set"
+    }
+  },
+  {
+    "id": "qasper_data_to_text_02",
+    "pdf": "samples/public/qasper_data_to_text.pdf",
+    "question": "How are typing hints suggested?",
+    "reference_answer": "By concatenating to the embedding vector",
+    "evidence": {
+      "pdf_page_index": 3,
+      "source_type": "text_layer",
+      "text": "We incorporate typing information by concatenating to the embedding vector"
+    }
+  },
+  {
+    "id": "qasper_data_to_text_03",
+    "pdf": "samples/public/qasper_data_to_text.pdf",
+    "question": "How is neural planning component trained?",
+    "reference_answer": "Plan-to-DFS mapping to perform the correct sequence of traversals, and train a neural classifier to act as a controller",
+    "evidence": {
+      "pdf_page_index": 2,
+      "source_type": "text_layer",
+      "text": "we use the plan-to-DFS mapping to perform the correct sequence of traversals"
+    }
+  },
+  {
+    "id": "qasper_gender_translation_01",
+    "pdf": "samples/public/qasper_gender_translation.pdf",
+    "question": "Which neural machine translation system is used?",
+    "reference_answer": "Google's machine translation system (GMT)",
+    "evidence": {
+      "pdf_page_index": 2,
+      "source_type": "text_layer",
+      "text": "machine translation system (GMT)"
+    }
+  },
+  {
+    "id": "qasper_gender_translation_02",
+    "pdf": "samples/public/qasper_gender_translation.pdf",
+    "question": "How is it demonstrated that the correct gender and number information is injected using this system?",
+    "reference_answer": "Correct information substantially improves it, with an increase of up to 2.3 BLEU over the baseline",
+    "evidence": {
+      "pdf_page_index": 3,
+      "source_type": "text_layer",
+      "text": "an increase of up to 2.3 BLEU over the baseline"
+    }
+  },
+  {
+    "id": "qasper_gender_translation_03",
+    "pdf": "samples/public/qasper_gender_translation.pdf",
+    "question": "What conclusions are drawn from the syntactic analysis?",
+    "reference_answer": "The method enables to control the morphological realization of first and second-person pronouns, together with verbs and adjectives related to them",
+    "evidence": {
+      "pdf_page_index": 6,
+      "source_type": "text_layer",
+      "text": "enables to control the morphological realization of first and second-person pronouns"
+    }
+  },
+  {
+    "id": "qasper_german_change_01",
+    "pdf": "samples/public/qasper_german_change.pdf",
+    "question": "What is the corpus used for the task?",
+    "reference_answer": "DTA18 and DTA19",
+    "evidence": {
+      "pdf_page_index": 2,
+      "source_type": "text_layer",
+      "text": "DTA18 and DTA19"
+    }
+  },
+  {
+    "id": "qasper_german_change_02",
+    "pdf": "samples/public/qasper_german_change.pdf",
+    "question": "How is evaluation performed?",
+    "reference_answer": "Spearman's rank-order correlation",
+    "evidence": {
+      "pdf_page_index": 2,
+      "source_type": "text_layer",
+      "text": "rank-order correlation the better the system"
+    }
+  },
+  {
+    "id": "cuad_tickets_sponsorship_01",
+    "pdf": "samples/public/cuad_tickets_sponsorship.pdf",
+    "question": "On what date was this agreement made?",
+    "reference_answer": "February 17, 1999",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "entered into on February 17, 1999"
+    }
+  },
+  {
+    "id": "cuad_tickets_sponsorship_02",
+    "pdf": "samples/public/cuad_tickets_sponsorship.pdf",
+    "question": "Which state's laws govern this agreement?",
+    "reference_answer": "California",
+    "evidence": {
+      "pdf_page_index": 2,
+      "source_type": "text_layer",
+      "text": "in accordance with the laws of the State of California"
+    }
+  },
+  {
+    "id": "cuad_tickets_sponsorship_03",
+    "pdf": "samples/public/cuad_tickets_sponsorship.pdf",
+    "question": "What is the minimum number of impressions per month that MP3.com must deliver?",
+    "reference_answer": "3,000,000",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "guaranteed minimum of 3,000,000 Impressions per month"
+    }
+  },
+  {
+    "id": "cuad_tickets_sponsorship_04",
+    "pdf": "samples/public/cuad_tickets_sponsorship.pdf",
+    "question": "How long does the agreement last?",
+    "reference_answer": "One (1)",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "until one (1) year subsequent to the Effective Date"
+    }
+  },
+  {
+    "id": "cuad_tickets_sponsorship_05",
+    "pdf": "samples/public/cuad_tickets_sponsorship.pdf",
+    "question": "How many days of notice must Tickets give to end the agreement for any reason?",
+    "reference_answer": "Thirty (30)",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "may terminate this Agreement for any reason upon thirty (30) days' notice"
+    }
+  },
+  {
+    "id": "cuad_tickets_sponsorship_06",
+    "pdf": "samples/public/cuad_tickets_sponsorship.pdf",
+    "question": "When can Tickets assign the agreement without MP3.com's consent?",
+    "reference_answer": "If another entity acquires substantially all the assets of Tickets",
+    "evidence": {
+      "pdf_page_index": 2,
+      "source_type": "text_layer",
+      "text": "if another entity acquires substantially all the assets of Tickets"
+    }
+  },
+  {
+    "id": "cuad_tickets_sponsorship_07",
+    "pdf": "samples/public/cuad_tickets_sponsorship.pdf",
+    "question": "What insurance must Tickets have?",
+    "reference_answer": null,
+    "evidence": null
+  },
+  {
+    "id": "cuad_gainsco_sponsorship_01",
+    "pdf": "samples/public/cuad_gainsco_sponsorship.pdf",
+    "question": "Which two companies made this agreement?",
+    "reference_answer": "Stallings Capital Group Consultants, Ltd. and GAINSCO, INC.",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "by and between Stallings Capital Group Consultants, Ltd."
+    }
+  },
+  {
+    "id": "cuad_gainsco_sponsorship_02",
+    "pdf": "samples/public/cuad_gainsco_sponsorship.pdf",
+    "question": "When does the term of the agreement end?",
+    "reference_answer": "December 31, 2010",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "January 1, 2010 and extend through December 31, 2010"
+    }
+  },
+  {
+    "id": "cuad_gainsco_sponsorship_03",
+    "pdf": "samples/public/cuad_gainsco_sponsorship.pdf",
+    "question": "Which state's laws govern this agreement?",
+    "reference_answer": "Texas",
+    "evidence": {
+      "pdf_page_index": 6,
+      "source_type": "text_layer",
+      "text": "in accordance with the internal laws of the State of Texas"
+    }
+  },
+  {
+    "id": "cuad_gainsco_sponsorship_04",
+    "pdf": "samples/public/cuad_gainsco_sponsorship.pdf",
+    "question": "What is the minimum limit of the automobile liability insurance?",
+    "reference_answer": "$5,000,000 per occurrence",
+    "evidence": {
+      "pdf_page_index": 3,
+      "source_type": "text_layer",
+      "text": "not less than $5,000,000 per occurrence"
+    }
+  },
+  {
+    "id": "cuad_gainsco_sponsorship_05",
+    "pdf": "samples/public/cuad_gainsco_sponsorship.pdf",
+    "question": "How can the Sponsor end the agreement before December 31, 2010?",
+    "reference_answer": "By giving written notice to Racing",
+    "evidence": {
+      "pdf_page_index": 5,
+      "source_type": "text_layer",
+      "text": "to terminate this Agreement by giving written notice of such termination to Racing"
+    }
+  },
+  {
+    "id": "cuad_gainsco_sponsorship_06",
+    "pdf": "samples/public/cuad_gainsco_sponsorship.pdf",
+    "question": "What does a party need before it can assign its rights to someone else?",
+    "reference_answer": "Prior written consent of the other party",
+    "evidence": {
+      "pdf_page_index": 5,
+      "source_type": "text_layer",
+      "text": "Neither party shall assign any of its rights or obligations hereunder without the prior written consent of the other party"
+    }
+  },
+  {
+    "id": "cuad_gainsco_sponsorship_07",
+    "pdf": "samples/public/cuad_gainsco_sponsorship.pdf",
+    "question": "Who has the right to audit Racing's financial records?",
+    "reference_answer": null,
+    "evidence": null
+  },
+  {
+    "id": "cuad_purinix_service_01",
+    "pdf": "samples/public/cuad_purinix_service.pdf",
+    "question": "Which two companies made this agreement?",
+    "reference_answer": "CRO Consulting (Pty) Limited and Purinix Pharmaceuticals LLC",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "by and between CRO Consulting (Pty) Limited"
+    }
+  },
+  {
+    "id": "cuad_purinix_service_02",
+    "pdf": "samples/public/cuad_purinix_service.pdf",
+    "question": "Which state's laws govern this agreement?",
+    "reference_answer": "Connecticut",
+    "evidence": {
+      "pdf_page_index": 5,
+      "source_type": "text_layer",
+      "text": "governed by the laws of the State of Connecticut"
+    }
+  },
+  {
+    "id": "cuad_purinix_service_03",
+    "pdf": "samples/public/cuad_purinix_service.pdf",
+    "question": "How many days of notice must the Client give to end the agreement without cause?",
+    "reference_answer": "Thirty (30)",
+    "evidence": {
+      "pdf_page_index": 2,
+      "source_type": "text_layer",
+      "text": "Client may terminate this Agreement on thirty (30) days written notice without cause"
+    }
+  },
+  {
+    "id": "cuad_purinix_service_04",
+    "pdf": "samples/public/cuad_purinix_service.pdf",
+    "question": "Within how many years must a legal action about the agreement be started?",
+    "reference_answer": "Five (5)",
+    "evidence": {
+      "pdf_page_index": 5,
+      "source_type": "text_layer",
+      "text": "must be commenced within five (5) years"
+    }
+  },
+  {
+    "id": "cuad_purinix_service_05",
+    "pdf": "samples/public/cuad_purinix_service.pdf",
+    "question": "For how many years after the agreement must CRO still assign its inventions to the Client?",
+    "reference_answer": "Three (3)",
+    "evidence": {
+      "pdf_page_index": 3,
+      "source_type": "text_layer",
+      "text": "for a period of three years thereafter"
+    }
+  },
+  {
+    "id": "cuad_purinix_service_06",
+    "pdf": "samples/public/cuad_purinix_service.pdf",
+    "question": "What must CRO give back to the Client when the agreement ends?",
+    "reference_answer": "All materials which were provided to CRO",
+    "evidence": {
+      "pdf_page_index": 4,
+      "source_type": "text_layer",
+      "text": "all materials which were provided to CRO under the terms of this Agreement"
+    }
+  },
+  {
+    "id": "cuad_purinix_service_07",
+    "pdf": "samples/public/cuad_purinix_service.pdf",
+    "question": "For how long does the agreement renew automatically?",
+    "reference_answer": null,
+    "evidence": null
+  },
+  {
+    "id": "cuad_hertz_trademark_01",
+    "pdf": "samples/public/cuad_hertz_trademark.pdf",
+    "question": "Which state's laws govern this agreement?",
+    "reference_answer": "California",
+    "evidence": {
+      "pdf_page_index": 4,
+      "source_type": "text_layer",
+      "text": "in accordance with the laws of the State of California"
+    }
+  },
+  {
+    "id": "cuad_hertz_trademark_02",
+    "pdf": "samples/public/cuad_hertz_trademark.pdf",
+    "question": "How many days of written notice must a party give to end the agreement?",
+    "reference_answer": "Thirty (30)",
+    "evidence": {
+      "pdf_page_index": 3,
+      "source_type": "text_layer",
+      "text": "by giving the other Party thirty (30) days' prior written notice"
+    }
+  },
+  {
+    "id": "cuad_hertz_trademark_03",
+    "pdf": "samples/public/cuad_hertz_trademark.pdf",
+    "question": "Is the license exclusive or nonexclusive?",
+    "reference_answer": "Nonexclusive",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "hereby grants Licensed Users a nonexclusive"
+    }
+  },
+  {
+    "id": "cuad_hertz_trademark_04",
+    "pdf": "samples/public/cuad_hertz_trademark.pdf",
+    "question": "In which country can the Licensed Mark be used under this license?",
+    "reference_answer": "United States",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "the Licensed Mark in the United States solely in connection with"
+    }
+  },
+  {
+    "id": "cuad_hertz_trademark_05",
+    "pdf": "samples/public/cuad_hertz_trademark.pdf",
+    "question": "What must Licensed Users not challenge?",
+    "reference_answer": "The validity of the Licensed Mark, and Licensor's ownership of it",
+    "evidence": {
+      "pdf_page_index": 2,
+      "source_type": "text_layer",
+      "text": "Licensed Users shall not challenge the validity of the Licensed Mark"
+    }
+  },
+  {
+    "id": "cuad_hertz_trademark_06",
+    "pdf": "samples/public/cuad_hertz_trademark.pdf",
+    "question": "What happens to the agreement if a third party acquires the Licensee?",
+    "reference_answer": "The agreement and the licenses terminate",
+    "evidence": {
+      "pdf_page_index": 3,
+      "source_type": "text_layer",
+      "text": "Licensee is acquired by a third party"
+    }
+  },
+  {
+    "id": "cuad_hertz_trademark_07",
+    "pdf": "samples/public/cuad_hertz_trademark.pdf",
+    "question": "What minimum amount must the Licensee buy each year?",
+    "reference_answer": null,
+    "evidence": null
+  },
+  {
+    "id": "cuad_comware_distributor_01",
+    "pdf": "samples/public/cuad_comware_distributor.pdf",
+    "question": "What is the minimum value of products that COMWARE must buy by April 15, 2000?",
+    "reference_answer": "$22,710.00",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "must purchase no less than $22,710.00 worth of Products"
+    }
+  },
+  {
+    "id": "cuad_comware_distributor_02",
+    "pdf": "samples/public/cuad_comware_distributor.pdf",
+    "question": "When does the initial distribution period end?",
+    "reference_answer": "October 15, 2000",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "April 15, 2000 through October 15, 2000"
+    }
+  },
+  {
+    "id": "cuad_comware_distributor_03",
+    "pdf": "samples/public/cuad_comware_distributor.pdf",
+    "question": "For how long does the agreement renew?",
+    "reference_answer": "Six (6)",
+    "evidence": {
+      "pdf_page_index": 2,
+      "source_type": "text_layer",
+      "text": "this Agreement will automatically renew for an additional 6 months"
+    }
+  },
+  {
+    "id": "cuad_comware_distributor_04",
+    "pdf": "samples/public/cuad_comware_distributor.pdf",
+    "question": "How long is the warranty on the products?",
+    "reference_answer": "Three (3)",
+    "evidence": {
+      "pdf_page_index": 2,
+      "source_type": "text_layer",
+      "text": "for 3 years after shipment from the manufacturer"
+    }
+  },
+  {
+    "id": "cuad_comware_distributor_05",
+    "pdf": "samples/public/cuad_comware_distributor.pdf",
+    "question": "How much written notice is needed to end the agreement for any reason?",
+    "reference_answer": "Thirty (30)",
+    "evidence": {
+      "pdf_page_index": 2,
+      "source_type": "text_layer",
+      "text": "terminate this Agreement with 30 days written notice"
+    }
+  },
+  {
+    "id": "cuad_comware_distributor_06",
+    "pdf": "samples/public/cuad_comware_distributor.pdf",
+    "question": "Which state's laws govern this agreement?",
+    "reference_answer": "Texas",
+    "evidence": {
+      "pdf_page_index": 3,
+      "source_type": "text_layer",
+      "text": "governed by the laws of the State of Texas"
+    }
+  },
+  {
+    "id": "cuad_comware_distributor_07",
+    "pdf": "samples/public/cuad_comware_distributor.pdf",
+    "question": "What insurance must COMWARE have?",
+    "reference_answer": null,
+    "evidence": null
+  },
+  {
+    "id": "cuad_2themartcominc_01",
+    "pdf": "samples/public/cuad_2themartcominc.pdf",
+    "question": "How long does the agreement continue after the launch date?",
+    "reference_answer": "One (1)",
+    "evidence": {
+      "pdf_page_index": 5,
+      "source_type": "text_layer",
+      "text": "continue for one (1) year following the launch"
+    }
+  },
+  {
+    "id": "cuad_2themartcominc_02",
+    "pdf": "samples/public/cuad_2themartcominc.pdf",
+    "question": "What are the advertising fees paid by i-Escrow based on?",
+    "reference_answer": "The number of transaction inquiries",
+    "evidence": {
+      "pdf_page_index": 3,
+      "source_type": "text_layer",
+      "text": "fees based on the number of transaction inquiries."
+    }
+  },
+  {
+    "id": "cuad_2themartcominc_03",
+    "pdf": "samples/public/cuad_2themartcominc.pdf",
+    "question": "How large must the overdue payments be for i-Escrow to pay the cost of the audit?",
+    "reference_answer": "Ten (10)",
+    "evidence": {
+      "pdf_page_index": 3,
+      "source_type": "text_layer",
+      "text": "excess of ten percent (10%) of the payments"
+    }
+  },
+  {
+    "id": "cuad_2themartcominc_04",
+    "pdf": "samples/public/cuad_2themartcominc.pdf",
+    "question": "Whose advertisements must i-Escrow not run on the co-branded site?",
+    "reference_answer": "2TheMart's competitors",
+    "evidence": {
+      "pdf_page_index": 2,
+      "source_type": "text_layer",
+      "text": "the co-branded site for any of 2themart's competitors."
+    }
+  },
+  {
+    "id": "cuad_2themartcominc_05",
+    "pdf": "samples/public/cuad_2themartcominc.pdf",
+    "question": "On what date was this agreement made?",
+    "reference_answer": "June 21, 1999",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "(the \"agreement\") is made as of june 21, 1999"
+    }
+  },
+  {
+    "id": "cuad_2themartcominc_06",
+    "pdf": "samples/public/cuad_2themartcominc.pdf",
+    "question": "In which city does arbitration take place?",
+    "reference_answer": null,
+    "evidence": null
+  },
+  {
+    "id": "cuad_adamsgolfinc_01",
+    "pdf": "samples/public/cuad_adamsgolfinc.pdf",
+    "question": "In which month and year does the term commence?",
+    "reference_answer": "September 2004",
+    "evidence": {
+      "pdf_page_index": 2,
+      "source_type": "text_layer",
+      "text": "1st day of september 2004 and terminating the"
+    }
+  },
+  {
+    "id": "cuad_adamsgolfinc_02",
+    "pdf": "samples/public/cuad_adamsgolfinc.pdf",
+    "question": "What insurance does this agreement require?",
+    "reference_answer": null,
+    "evidence": null
+  },
+  {
+    "id": "cuad_adianutrition_01",
+    "pdf": "samples/public/cuad_adianutrition.pdf",
+    "question": "How long does the reseller agreement continue?",
+    "reference_answer": "Six (6)",
+    "evidence": {
+      "pdf_page_index": 4,
+      "source_type": "text_layer",
+      "text": "effective date and continue for six (6) months."
+    }
+  },
+  {
+    "id": "cuad_adianutrition_02",
+    "pdf": "samples/public/cuad_adianutrition.pdf",
+    "question": "How long is the warranty on the Qwik-Fix Pro CD-ROM media?",
+    "reference_answer": "Thirty (30)",
+    "evidence": {
+      "pdf_page_index": 3,
+      "source_type": "text_layer",
+      "text": "period of thirty (30) days following delivery to"
+    }
+  },
+  {
+    "id": "cuad_adianutrition_03",
+    "pdf": "samples/public/cuad_adianutrition.pdf",
+    "question": "How many days of notice must PivX give to end the agreement for convenience?",
+    "reference_answer": "Thirty (30)",
+    "evidence": {
+      "pdf_page_index": 4,
+      "source_type": "text_layer",
+      "text": "at least thirty (30) days written notice of"
+    }
+  },
+  {
+    "id": "cuad_adianutrition_04",
+    "pdf": "samples/public/cuad_adianutrition.pdf",
+    "question": "In which city does arbitration take place?",
+    "reference_answer": null,
+    "evidence": null
+  },
+  {
+    "id": "cuad_agapeatpcorp_01",
+    "pdf": "samples/public/cuad_agapeatpcorp.pdf",
+    "question": "How long is the term of the supply agreement?",
+    "reference_answer": "Ten (10)",
+    "evidence": {
+      "pdf_page_index": 2,
+      "source_type": "text_layer",
+      "text": "is for a term of ten (10) years."
+    }
+  },
+  {
+    "id": "cuad_agapeatpcorp_02",
+    "pdf": "samples/public/cuad_agapeatpcorp.pdf",
+    "question": "Within how many days must the customer report a defective product?",
+    "reference_answer": "Seven (7)",
+    "evidence": {
+      "pdf_page_index": 5,
+      "source_type": "text_layer",
+      "text": "shall within seven (7) days after receipt of"
+    }
+  },
+  {
+    "id": "cuad_agapeatpcorp_03",
+    "pdf": "samples/public/cuad_agapeatpcorp.pdf",
+    "question": "What type of insurance must the customer keep during the agreement?",
+    "reference_answer": "Product liability insurance",
+    "evidence": {
+      "pdf_page_index": 6,
+      "source_type": "text_layer",
+      "text": "agreement maintain product liability insurance, covering all products"
+    }
+  },
+  {
+    "id": "cuad_agapeatpcorp_04",
+    "pdf": "samples/public/cuad_agapeatpcorp.pdf",
+    "question": "Which country's laws govern this agreement?",
+    "reference_answer": "England",
+    "evidence": {
+      "pdf_page_index": 7,
+      "source_type": "text_layer",
+      "text": "shall be governed by the laws of england"
+    }
+  },
+  {
+    "id": "cuad_agapeatpcorp_05",
+    "pdf": "samples/public/cuad_agapeatpcorp.pdf",
+    "question": "On what date was this agreement made?",
+    "reference_answer": "January 15, 2018",
+    "evidence": {
+      "pdf_page_index": 2,
+      "source_type": "text_layer",
+      "text": "agreement is made on the 15th day of january 2018"
+    }
+  },
+  {
+    "id": "cuad_agapeatpcorp_06",
+    "pdf": "samples/public/cuad_agapeatpcorp.pdf",
+    "question": "Which company holds the source code in escrow?",
+    "reference_answer": null,
+    "evidence": null
+  },
+  {
+    "id": "cuad_alliedesportsentertain_01",
+    "pdf": "samples/public/cuad_alliedesportsentertain.pdf",
+    "question": "How long is the initial term of the agreement?",
+    "reference_answer": "Three (3)",
+    "evidence": {
+      "pdf_page_index": 2,
+      "source_type": "text_layer",
+      "text": "effect for three (3) years from the effective"
+    }
+  },
+  {
+    "id": "cuad_alliedesportsentertain_02",
+    "pdf": "samples/public/cuad_alliedesportsentertain.pdf",
+    "question": "For how long is the agreement extended if WPT receives enough payments?",
+    "reference_answer": "Two (2)",
+    "evidence": {
+      "pdf_page_index": 2,
+      "source_type": "text_layer",
+      "text": "an additional two (2) years on the same"
+    }
+  },
+  {
+    "id": "cuad_alliedesportsentertain_03",
+    "pdf": "samples/public/cuad_alliedesportsentertain.pdf",
+    "question": "How much must WPT receive in the initial term for the agreement to extend automatically?",
+    "reference_answer": "$12,000,000",
+    "evidence": {
+      "pdf_page_index": 2,
+      "source_type": "text_layer",
+      "text": "than twelve million u.s. dollars ($12,000,000) within the"
+    }
+  },
+  {
+    "id": "cuad_alliedesportsentertain_04",
+    "pdf": "samples/public/cuad_alliedesportsentertain.pdf",
+    "question": "What annual minimum guarantee will Zynga pay WPT?",
+    "reference_answer": "$3,000,000 per year",
+    "evidence": {
+      "pdf_page_index": 2,
+      "source_type": "text_layer",
+      "text": "million u.s. dollars ($3,000,000) per year according to"
+    }
+  },
+  {
+    "id": "cuad_alliedesportsentertain_05",
+    "pdf": "samples/public/cuad_alliedesportsentertain.pdf",
+    "question": "On what date was this agreement made?",
+    "reference_answer": "February 1, 2018",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "content license agreement (the “agreement”), dated february 1, 2018"
+    }
+  },
+  {
+    "id": "cuad_americanphysicianscapi_01",
+    "pdf": "samples/public/cuad_americanphysicianscapi.pdf",
+    "question": "How many days of written notice must a party give to terminate the agency agreement?",
+    "reference_answer": "120",
+    "evidence": {
+      "pdf_page_index": 2,
+      "source_type": "text_layer",
+      "text": "one hundred twenty (120) days advance written notice"
+    }
+  },
+  {
+    "id": "cuad_americanphysicianscapi_02",
+    "pdf": "samples/public/cuad_americanphysicianscapi.pdf",
+    "question": "By how much will the commission decrease on 10/1/99?",
+    "reference_answer": ".5%",
+    "evidence": {
+      "pdf_page_index": 5,
+      "source_type": "text_layer",
+      "text": "decrease by .5% effective 10/1/99 as part of"
+    }
+  },
+  {
+    "id": "cuad_americanphysicianscapi_03",
+    "pdf": "samples/public/cuad_americanphysicianscapi.pdf",
+    "question": "What is the minimum errors and omissions insurance limit per incident?",
+    "reference_answer": "$1,000,000",
+    "evidence": {
+      "pdf_page_index": 2,
+      "source_type": "text_layer",
+      "text": "with minimum limits of $1,000,000 per incident, and"
+    }
+  },
+  {
+    "id": "cuad_americasshoppingmallin_01",
+    "pdf": "samples/public/cuad_americasshoppingmallin.pdf",
+    "question": "How long does the agreement continue from the effective date?",
+    "reference_answer": "One (1)",
+    "evidence": {
+      "pdf_page_index": 2,
+      "source_type": "text_layer",
+      "text": "a period of one (1) year from the"
+    }
+  },
+  {
+    "id": "cuad_americasshoppingmallin_02",
+    "pdf": "samples/public/cuad_americasshoppingmallin.pdf",
+    "question": "How much written notice is needed to stop the yearly renewal?",
+    "reference_answer": "Ninety (90)",
+    "evidence": {
+      "pdf_page_index": 2,
+      "source_type": "text_layer",
+      "text": "hereto upon ninety (90) days written notice to"
+    }
+  },
+  {
+    "id": "cuad_americasshoppingmallin_03",
+    "pdf": "samples/public/cuad_americasshoppingmallin.pdf",
+    "question": "Within how many days must HDI have the site fully operational?",
+    "reference_answer": "Seventy (70)",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "fully operational within seventy (70) days from the"
+    }
+  },
+  {
+    "id": "cuad_americasshoppingmallin_04",
+    "pdf": "samples/public/cuad_americasshoppingmallin.pdf",
+    "question": "What percentage of net sales does the company pay HDI?",
+    "reference_answer": "Thirty (30)",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "shall pay hdi thirty percent (3016) of the"
+    }
+  },
+  {
+    "id": "cuad_americasshoppingmallin_05",
+    "pdf": "samples/public/cuad_americasshoppingmallin.pdf",
+    "question": "Above what monthly net sales does HDI receive its percentage?",
+    "reference_answer": "$11,000",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "excess of eleven thousand dollars ($11,000) per calendar"
+    }
+  },
+  {
+    "id": "cuad_americasshoppingmallin_06",
+    "pdf": "samples/public/cuad_americasshoppingmallin.pdf",
+    "question": "How much notice must HDI's general manager give before inspecting the records?",
+    "reference_answer": "Thirty (30)",
+    "evidence": {
+      "pdf_page_index": 2,
+      "source_type": "text_layer",
+      "text": "less than thirty (30) days prior written notice"
+    }
+  },
+  {
+    "id": "cuad_americasshoppingmallin_07",
+    "pdf": "samples/public/cuad_americasshoppingmallin.pdf",
+    "question": "On what date was this agreement made?",
+    "reference_answer": "August 9, 1999",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "agreement (the \"agreement\") dated as of august 9, 1999"
+    }
+  },
+  {
+    "id": "cuad_americasshoppingmallin_08",
+    "pdf": "samples/public/cuad_americasshoppingmallin.pdf",
+    "question": "What insurance does this agreement require?",
+    "reference_answer": null,
+    "evidence": null
+  },
+  {
+    "id": "cuad_arconicrolledproductsc_01",
+    "pdf": "samples/public/cuad_arconicrolledproductsc.pdf",
+    "question": "Which state's laws govern this agreement?",
+    "reference_answer": "Delaware",
+    "evidence": {
+      "pdf_page_index": 4,
+      "source_type": "text_layer",
+      "text": "with the laws of the state of delaware"
+    }
+  },
+  {
+    "id": "cuad_ashworthinc_01",
+    "pdf": "samples/public/cuad_ashworthinc.pdf",
+    "question": "When does the agreement with Nantz expire?",
+    "reference_answer": "May 31, 2001",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "three (3) years expiring may 31, 2001 (the"
+    }
+  },
+  {
+    "id": "cuad_ashworthinc_02",
+    "pdf": "samples/public/cuad_ashworthinc.pdf",
+    "question": "What is the par value of the company's common stock?",
+    "reference_answer": "$.001 per share",
+    "evidence": {
+      "pdf_page_index": 3,
+      "source_type": "text_layer",
+      "text": "company par value $.001 per share (the \"share\"),"
+    }
+  },
+  {
+    "id": "cuad_ashworthinc_03",
+    "pdf": "samples/public/cuad_ashworthinc.pdf",
+    "question": "What is the minimum limit of the insurance the company must maintain?",
+    "reference_answer": "$5,000,000",
+    "evidence": {
+      "pdf_page_index": 2,
+      "source_type": "text_layer",
+      "text": "limits no less than $5,000,000 and within thirty"
+    }
+  },
+  {
+    "id": "cuad_ashworthinc_04",
+    "pdf": "samples/public/cuad_ashworthinc.pdf",
+    "question": "How many photography sessions must Nantz be available for each contract year?",
+    "reference_answer": "Four (4)",
+    "evidence": {
+      "pdf_page_index": 2,
+      "source_type": "text_layer",
+      "text": "available for up to four photography sessions (2"
+    }
+  },
+  {
+    "id": "cuad_ashworthinc_05",
+    "pdf": "samples/public/cuad_ashworthinc.pdf",
+    "question": "How many store appearances must Nantz make each contract year?",
+    "reference_answer": "Three (3)",
+    "evidence": {
+      "pdf_page_index": 2,
+      "source_type": "text_layer",
+      "text": "two speaking engagements, and three store appearances each"
+    }
+  },
+  {
+    "id": "cuad_ashworthinc_06",
+    "pdf": "samples/public/cuad_ashworthinc.pdf",
+    "question": "On what date was this agreement made?",
+    "reference_answer": "June 1, 1998",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "inc. (\"nantz communications\"), effective as of june 1, 1998"
+    }
+  },
+  {
+    "id": "cuad_berkshirehillsbancorpi_01",
+    "pdf": "samples/public/cuad_berkshirehillsbancorpi.pdf",
+    "question": "On what date does the contract period terminate?",
+    "reference_answer": "May 31, 2016",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "and terminating on may 31, 2016 unless sooner"
+    }
+  },
+  {
+    "id": "cuad_berkshirehillsbancorpi_02",
+    "pdf": "samples/public/cuad_berkshirehillsbancorpi.pdf",
+    "question": "For how long can Berkshire use printed material after the agreement ends?",
+    "reference_answer": "Thirty (30)",
+    "evidence": {
+      "pdf_page_index": 6,
+      "source_type": "text_layer",
+      "text": "then for thirty (30) days following such termination,"
+    }
+  },
+  {
+    "id": "cuad_berkshirehillsbancorpi_03",
+    "pdf": "samples/public/cuad_berkshirehillsbancorpi.pdf",
+    "question": "How many hours at most is the yearly radio recording session?",
+    "reference_answer": "Two (2)",
+    "evidence": {
+      "pdf_page_index": 12,
+      "source_type": "text_layer",
+      "text": "more than two (2) hours, not including travel"
+    }
+  },
+  {
+    "id": "cuad_bizzingoinc_01",
+    "pdf": "samples/public/cuad_bizzingoinc.pdf",
+    "question": "How long does the endorsement agreement continue?",
+    "reference_answer": "One (1)",
+    "evidence": {
+      "pdf_page_index": 2,
+      "source_type": "text_layer",
+      "text": "period of one (1) year (“term”). provided however,"
+    }
+  },
+  {
+    "id": "cuad_bizzingoinc_02",
+    "pdf": "samples/public/cuad_bizzingoinc.pdf",
+    "question": "What does Bizzingo give as the royalty for each activated user?",
+    "reference_answer": "One common stock purchase warrant",
+    "evidence": {
+      "pdf_page_index": 9,
+      "source_type": "text_layer",
+      "text": "of one (1) common stock purchase warrant of"
+    }
+  },
+  {
+    "id": "cuad_bizzingoinc_03",
+    "pdf": "samples/public/cuad_bizzingoinc.pdf",
+    "question": "What is the insurance limit per event?",
+    "reference_answer": "$5,000,000",
+    "evidence": {
+      "pdf_page_index": 5,
+      "source_type": "text_layer",
+      "text": "policy with limits of $5,000,000 per event and"
+    }
+  },
+  {
+    "id": "cuad_bizzingoinc_04",
+    "pdf": "samples/public/cuad_bizzingoinc.pdf",
+    "question": "For how long after termination must Bizzingo keep its records available for inspection?",
+    "reference_answer": "One (1)",
+    "evidence": {
+      "pdf_page_index": 4,
+      "source_type": "text_layer",
+      "text": "for at least one year after termination of"
+    }
+  },
+  {
+    "id": "cuad_bizzingoinc_05",
+    "pdf": "samples/public/cuad_bizzingoinc.pdf",
+    "question": "How many public appearances must Theismann make to promote the network?",
+    "reference_answer": "Four (4)",
+    "evidence": {
+      "pdf_page_index": 3,
+      "source_type": "text_layer",
+      "text": "four (4) public appearance for the purpose of"
+    }
+  },
+  {
+    "id": "cuad_bizzingoinc_06",
+    "pdf": "samples/public/cuad_bizzingoinc.pdf",
+    "question": "What is the maximum length of each public appearance?",
+    "reference_answer": "Two (2)",
+    "evidence": {
+      "pdf_page_index": 3,
+      "source_type": "text_layer",
+      "text": "such session not exceeding two (2) hours. to"
+    }
+  },
+  {
+    "id": "cuad_bizzingoinc_07",
+    "pdf": "samples/public/cuad_bizzingoinc.pdf",
+    "question": "On what date was this agreement made?",
+    "reference_answer": "March 14, 2012",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "agreement is made as of this march 14, 2012"
+    }
+  },
+  {
+    "id": "cuad_bizzingoinc_08",
+    "pdf": "samples/public/cuad_bizzingoinc.pdf",
+    "question": "Which company holds the source code in escrow?",
+    "reference_answer": null,
+    "evidence": null
+  },
+  {
+    "id": "cuad_blackboxstocksinc_01",
+    "pdf": "samples/public/cuad_blackboxstocksinc.pdf",
+    "question": "On what date does the distributor agreement terminate?",
+    "reference_answer": "May 31, 2015",
+    "evidence": {
+      "pdf_page_index": 3,
+      "source_type": "text_layer",
+      "text": "shall terminate on may 31, 2015, unless sooner"
+    }
+  },
+  {
+    "id": "cuad_blackboxstocksinc_02",
+    "pdf": "samples/public/cuad_blackboxstocksinc.pdf",
+    "question": "For how long can the agreement be extended with written consent?",
+    "reference_answer": "Two (2)",
+    "evidence": {
+      "pdf_page_index": 3,
+      "source_type": "text_layer",
+      "text": "for an additional two year period with the"
+    }
+  },
+  {
+    "id": "cuad_blackboxstocksinc_03",
+    "pdf": "samples/public/cuad_blackboxstocksinc.pdf",
+    "question": "How long is the company's warranty on its products?",
+    "reference_answer": "Ninety (90)",
+    "evidence": {
+      "pdf_page_index": 2,
+      "source_type": "text_layer",
+      "text": "period of ninety (90) days from the date"
+    }
+  },
+  {
+    "id": "cuad_blackboxstocksinc_04",
+    "pdf": "samples/public/cuad_blackboxstocksinc.pdf",
+    "question": "Within how many days must the company replace defects?",
+    "reference_answer": "Sixty (60)",
+    "evidence": {
+      "pdf_page_index": 2,
+      "source_type": "text_layer",
+      "text": "company within sixty (60) days within this scope"
+    }
+  },
+  {
+    "id": "cuad_blackboxstocksinc_05",
+    "pdf": "samples/public/cuad_blackboxstocksinc.pdf",
+    "question": "What is the minimum order?",
+    "reference_answer": "1,000 units",
+    "evidence": {
+      "pdf_page_index": 6,
+      "source_type": "text_layer",
+      "text": "*minimum order of 1,000 units"
+    }
+  },
+  {
+    "id": "cuad_blackboxstocksinc_06",
+    "pdf": "samples/public/cuad_blackboxstocksinc.pdf",
+    "question": "What is the name of the nasal aspirator?",
+    "reference_answer": "Snotarator",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "the company, including the snotarator™ nasal aspirator, (\"products\")"
+    }
+  },
+  {
+    "id": "cuad_blackboxstocksinc_07",
+    "pdf": "samples/public/cuad_blackboxstocksinc.pdf",
+    "question": "Which state's laws govern this agreement?",
+    "reference_answer": "Texas",
+    "evidence": {
+      "pdf_page_index": 5,
+      "source_type": "text_layer",
+      "text": "by the laws of the state of texas"
+    }
+  },
+  {
+    "id": "cuad_blackboxstocksinc_08",
+    "pdf": "samples/public/cuad_blackboxstocksinc.pdf",
+    "question": "On what date was this agreement made?",
+    "reference_answer": "August 1, 2013",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "this agreement is made this 1st day of august, 2013"
+    }
+  },
+  {
+    "id": "cuad_bncmortgageinc_01",
+    "pdf": "samples/public/cuad_bncmortgageinc.pdf",
+    "question": "How long does the agreement stay in effect from the effective date?",
+    "reference_answer": "One (1)",
+    "evidence": {
+      "pdf_page_index": 5,
+      "source_type": "text_layer",
+      "text": "effect for a period of 1 year; provided,"
+    }
+  },
+  {
+    "id": "cuad_bncmortgageinc_02",
+    "pdf": "samples/public/cuad_bncmortgageinc.pdf",
+    "question": "How many days of notice are needed to stop the renewal?",
+    "reference_answer": "Thirty (30)",
+    "evidence": {
+      "pdf_page_index": 5,
+      "source_type": "text_layer",
+      "text": "later than thirty (30) days prior to the"
+    }
+  },
+  {
+    "id": "cuad_bncmortgageinc_03",
+    "pdf": "samples/public/cuad_bncmortgageinc.pdf",
+    "question": "On what date was this agreement made?",
+    "reference_answer": "February 26, 1999",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "this agreement is entered into on february 26, 1999"
+    }
+  },
+  {
+    "id": "cuad_bncmortgageinc_04",
+    "pdf": "samples/public/cuad_bncmortgageinc.pdf",
+    "question": "Which company holds the source code in escrow?",
+    "reference_answer": null,
+    "evidence": null
+  },
+  {
+    "id": "cuad_buffalowildwingsinc_01",
+    "pdf": "samples/public/cuad_buffalowildwingsinc.pdf",
+    "question": "How long is the term of the franchise agreement?",
+    "reference_answer": "Ten (10)",
+    "evidence": {
+      "pdf_page_index": 3,
+      "source_type": "text_layer",
+      "text": "is for ten (10) years commencing on the"
+    }
+  },
+  {
+    "id": "cuad_buffalowildwingsinc_02",
+    "pdf": "samples/public/cuad_buffalowildwingsinc.pdf",
+    "question": "How many times can the franchise be renewed?",
+    "reference_answer": "Two (2)",
+    "evidence": {
+      "pdf_page_index": 3,
+      "source_type": "text_layer",
+      "text": "franchise for two (2) successive terms equal to"
+    }
+  },
+  {
+    "id": "cuad_buffalowildwingsinc_03",
+    "pdf": "samples/public/cuad_buffalowildwingsinc.pdf",
+    "question": "How much notice is given if the franchise will not be renewed?",
+    "reference_answer": "Three (3)",
+    "evidence": {
+      "pdf_page_index": 3,
+      "source_type": "text_layer",
+      "text": "at least three (3) months prior to the"
+    }
+  },
+  {
+    "id": "cuad_buffalowildwingsinc_04",
+    "pdf": "samples/public/cuad_buffalowildwingsinc.pdf",
+    "question": "In what share of the promotional programs must the franchisee take part each year?",
+    "reference_answer": "Fifty (50)",
+    "evidence": {
+      "pdf_page_index": 8,
+      "source_type": "text_layer",
+      "text": "a minimum of fifty percent (50%) of the"
+    }
+  },
+  {
+    "id": "cuad_buffalowildwingsinc_05",
+    "pdf": "samples/public/cuad_buffalowildwingsinc.pdf",
+    "question": "What percentage of gross sales goes to the advertising and development fund?",
+    "reference_answer": "Three (3)",
+    "evidence": {
+      "pdf_page_index": 7,
+      "source_type": "text_layer",
+      "text": "equal to three percent (3%) of your gross"
+    }
+  },
+  {
+    "id": "cuad_buffalowildwingsinc_06",
+    "pdf": "samples/public/cuad_buffalowildwingsinc.pdf",
+    "question": "In which city does arbitration take place?",
+    "reference_answer": null,
+    "evidence": null
+  },
+  {
+    "id": "cuad_cardlyticsinc_01",
+    "pdf": "samples/public/cuad_cardlyticsinc.pdf",
+    "question": "What is the minimum limit for technology errors and omissions insurance?",
+    "reference_answer": "$5,000,000",
+    "evidence": {
+      "pdf_page_index": 22,
+      "source_type": "text_layer",
+      "text": "of not less than $5,000,000, covering liabilities arising"
+    }
+  },
+  {
+    "id": "cuad_cardlyticsinc_02",
+    "pdf": "samples/public/cuad_cardlyticsinc.pdf",
+    "question": "What is the maximum length of the transition after termination?",
+    "reference_answer": "180",
+    "evidence": {
+      "pdf_page_index": 10,
+      "source_type": "text_layer",
+      "text": "one hundred eighty [180] calendar days from the"
+    }
+  },
+  {
+    "id": "cuad_cardlyticsinc_03",
+    "pdf": "samples/public/cuad_cardlyticsinc.pdf",
+    "question": "How many major code releases of OPS can the supplier provide in a year without consent?",
+    "reference_answer": "Two (2)",
+    "evidence": {
+      "pdf_page_index": 40,
+      "source_type": "text_layer",
+      "text": "provide no more than two major code releases"
+    }
+  },
+  {
+    "id": "cuad_cardlyticsinc_04",
+    "pdf": "samples/public/cuad_cardlyticsinc.pdf",
+    "question": "Which company holds the source code in escrow?",
+    "reference_answer": null,
+    "evidence": null
+  },
+  {
+    "id": "cuad_ccaindustriesinc_01",
+    "pdf": "samples/public/cuad_ccaindustriesinc.pdf",
+    "question": "On what date does the outsourcing agreement start?",
+    "reference_answer": "January 20, 2014",
+    "evidence": {
+      "pdf_page_index": 4,
+      "source_type": "text_layer",
+      "text": "shall commence on january 20, 2014 (the “effective"
+    }
+  },
+  {
+    "id": "cuad_ccaindustriesinc_02",
+    "pdf": "samples/public/cuad_ccaindustriesinc.pdf",
+    "question": "For how long does the agreement renew each time?",
+    "reference_answer": "Six (6)",
+    "evidence": {
+      "pdf_page_index": 4,
+      "source_type": "text_layer",
+      "text": "for successive six (6) month periods unless written"
+    }
+  },
+  {
+    "id": "cuad_ccaindustriesinc_03",
+    "pdf": "samples/public/cuad_ccaindustriesinc.pdf",
+    "question": "How much notice is needed to end the agreement after the initial period?",
+    "reference_answer": "Six (6)",
+    "evidence": {
+      "pdf_page_index": 9,
+      "source_type": "text_layer",
+      "text": "at least six (6) months’ prior written notice"
+    }
+  },
+  {
+    "id": "cuad_ccaindustriesinc_04",
+    "pdf": "samples/public/cuad_ccaindustriesinc.pdf",
+    "question": "On what date was this agreement made?",
+    "reference_answer": "January 20, 2014",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "healthcare, llc (“contractor”) dated as of january 20, 2014"
+    }
+  },
+  {
+    "id": "cuad_clickstreamcorp_01",
+    "pdf": "samples/public/cuad_clickstreamcorp.pdf",
+    "question": "How long is the developer's warranty for fixing bugs?",
+    "reference_answer": "Ninety (90)",
+    "evidence": {
+      "pdf_page_index": 4,
+      "source_type": "text_layer",
+      "text": "the original contract after the 90 days warranty"
+    }
+  },
+  {
+    "id": "cuad_clickstreamcorp_02",
+    "pdf": "samples/public/cuad_clickstreamcorp.pdf",
+    "question": "What notice period applies when the client cancels the agreement?",
+    "reference_answer": "Seven (7)",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "agreement at any time within a 7-day notice"
+    }
+  },
+  {
+    "id": "cuad_clickstreamcorp_03",
+    "pdf": "samples/public/cuad_clickstreamcorp.pdf",
+    "question": "In what area must the developer not compete with the client?",
+    "reference_answer": "Worldwide",
+    "evidence": {
+      "pdf_page_index": 3,
+      "source_type": "text_layer",
+      "text": "compete with the client directly or indirectly worldwide."
+    }
+  },
+  {
+    "id": "cuad_clickstreamcorp_04",
+    "pdf": "samples/public/cuad_clickstreamcorp.pdf",
+    "question": "Which state's laws govern this agreement?",
+    "reference_answer": "Florida",
+    "evidence": {
+      "pdf_page_index": 7,
+      "source_type": "text_layer",
+      "text": "by the laws of the state of florida"
+    }
+  },
+  {
+    "id": "cuad_clickstreamcorp_05",
+    "pdf": "samples/public/cuad_clickstreamcorp.pdf",
+    "question": "On what date was this agreement made?",
+    "reference_answer": "March 20, 2020",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "“agreement”) is entered into as of march 20, 2020"
+    }
+  },
+  {
+    "id": "cuad_clickstreamcorp_06",
+    "pdf": "samples/public/cuad_clickstreamcorp.pdf",
+    "question": "Which company holds the source code in escrow?",
+    "reference_answer": null,
+    "evidence": null
+  },
+  {
+    "id": "cuad_coralgoldresources_01",
+    "pdf": "samples/public/cuad_coralgoldresources.pdf",
+    "question": "On what date does the consulting agreement end?",
+    "reference_answer": "January 31, 2025",
+    "evidence": {
+      "pdf_page_index": 2,
+      "source_type": "text_layer",
+      "text": "this agreement, ending on january 31, 2025. 5."
+    }
+  },
+  {
+    "id": "cuad_coralgoldresources_02",
+    "pdf": "samples/public/cuad_coralgoldresources.pdf",
+    "question": "How much notice must the consultant give to end the agreement?",
+    "reference_answer": "Three (3)",
+    "evidence": {
+      "pdf_page_index": 2,
+      "source_type": "text_layer",
+      "text": "not less than 3 months prior notice of"
+    }
+  },
+  {
+    "id": "cuad_coralgoldresources_03",
+    "pdf": "samples/public/cuad_coralgoldresources.pdf",
+    "question": "Which province's laws govern this agreement?",
+    "reference_answer": "British Columbia",
+    "evidence": {
+      "pdf_page_index": 8,
+      "source_type": "text_layer",
+      "text": "with the laws of the province of british columbia"
+    }
+  },
+  {
+    "id": "cuad_coralgoldresources_04",
+    "pdf": "samples/public/cuad_coralgoldresources.pdf",
+    "question": "On what date was this agreement made?",
+    "reference_answer": "February 1, 2020",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "is dated for reference the 1st day of february, 2020"
+    }
+  },
+  {
+    "id": "cuad_cybergyholdingsinc_01",
+    "pdf": "samples/public/cuad_cybergyholdingsinc.pdf",
+    "question": "How much notice is needed to end the agreement at the end of its term?",
+    "reference_answer": "Thirty (30)",
+    "evidence": {
+      "pdf_page_index": 10,
+      "source_type": "text_layer",
+      "text": "term upon thirty (30) days written notice to"
+    }
+  },
+  {
+    "id": "cuad_cybergyholdingsinc_02",
+    "pdf": "samples/public/cuad_cybergyholdingsinc.pdf",
+    "question": "How many units must MA buy in the first six months?",
+    "reference_answer": "100",
+    "evidence": {
+      "pdf_page_index": 15,
+      "source_type": "text_layer",
+      "text": "a minimum of 100 units in aggregate within"
+    }
+  },
+  {
+    "id": "cuad_cybergyholdingsinc_03",
+    "pdf": "samples/public/cuad_cybergyholdingsinc.pdf",
+    "question": "Within how many business days after each month must the sales records be available?",
+    "reference_answer": "Ten (10)",
+    "evidence": {
+      "pdf_page_index": 4,
+      "source_type": "text_layer",
+      "text": "company within ten (10) business days following the"
+    }
+  },
+  {
+    "id": "cuad_cybergyholdingsinc_04",
+    "pdf": "samples/public/cuad_cybergyholdingsinc.pdf",
+    "question": "What is the limit on the company's liability?",
+    "reference_answer": "The fees that MA has paid",
+    "evidence": {
+      "pdf_page_index": 7,
+      "source_type": "text_layer",
+      "text": "exceed the fees that ma has paid under"
+    }
+  },
+  {
+    "id": "cuad_cybergyholdingsinc_05",
+    "pdf": "samples/public/cuad_cybergyholdingsinc.pdf",
+    "question": "On what date was this agreement made?",
+    "reference_answer": "May 8, 2014",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "and mount knowledge holdings inc. dated: may 8, 2014"
+    }
+  },
+  {
+    "id": "cuad_cybergyholdingsinc_06",
+    "pdf": "samples/public/cuad_cybergyholdingsinc.pdf",
+    "question": "What insurance does this agreement require?",
+    "reference_answer": null,
+    "evidence": null
+  },
+  {
+    "id": "cuad_cyberianoutpostinc_01",
+    "pdf": "samples/public/cuad_cyberianoutpostinc.pdf",
+    "question": "On what date does the term begin?",
+    "reference_answer": "February 1, 1998",
+    "evidence": {
+      "pdf_page_index": 3,
+      "source_type": "text_layer",
+      "text": "will begin on february 1, 1998 and end"
+    }
+  },
+  {
+    "id": "cuad_cyberianoutpostinc_02",
+    "pdf": "samples/public/cuad_cyberianoutpostinc.pdf",
+    "question": "How many days of written notice end the agreement after the first three months?",
+    "reference_answer": "Thirty (30)",
+    "evidence": {
+      "pdf_page_index": 3,
+      "source_type": "text_layer",
+      "text": "term, by giving 30 days' written notice of"
+    }
+  },
+  {
+    "id": "cuad_cyberianoutpostinc_03",
+    "pdf": "samples/public/cuad_cyberianoutpostinc.pdf",
+    "question": "How many other agreements with competing computer products retailers can CNET enter at most?",
+    "reference_answer": "Two (2)",
+    "evidence": {
+      "pdf_page_index": 3,
+      "source_type": "text_layer",
+      "text": "enter into more than two other agreements under"
+    }
+  },
+  {
+    "id": "cuad_cyberianoutpostinc_04",
+    "pdf": "samples/public/cuad_cyberianoutpostinc.pdf",
+    "question": "On what date was this agreement made?",
+    "reference_answer": "January 26, 1998",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "(the \"agreement\") is dated as of january 26, 1998"
+    }
+  },
+  {
+    "id": "cuad_cyberianoutpostinc_05",
+    "pdf": "samples/public/cuad_cyberianoutpostinc.pdf",
+    "question": "Which company holds the source code in escrow?",
+    "reference_answer": null,
+    "evidence": null
+  },
+  {
+    "id": "cuad_datacalltechnologies_01",
+    "pdf": "samples/public/cuad_datacalltechnologies.pdf",
+    "question": "How long is the initial term?",
+    "reference_answer": "Twenty-four (24)",
+    "evidence": {
+      "pdf_page_index": 3,
+      "source_type": "text_layer",
+      "text": "shall continue for twenty-four (24) months with the"
+    }
+  },
+  {
+    "id": "cuad_datacalltechnologies_02",
+    "pdf": "samples/public/cuad_datacalltechnologies.pdf",
+    "question": "By how long is the initial term automatically extended?",
+    "reference_answer": "Half a year",
+    "evidence": {
+      "pdf_page_index": 3,
+      "source_type": "text_layer",
+      "text": "additional period of half a year unless either"
+    }
+  },
+  {
+    "id": "cuad_datacalltechnologies_03",
+    "pdf": "samples/public/cuad_datacalltechnologies.pdf",
+    "question": "How many days of notice stop the automatic extension?",
+    "reference_answer": "Sixty (60)",
+    "evidence": {
+      "pdf_page_index": 3,
+      "source_type": "text_layer",
+      "text": "agreement at least 60 days prior to end"
+    }
+  },
+  {
+    "id": "cuad_datacalltechnologies_04",
+    "pdf": "samples/public/cuad_datacalltechnologies.pdf",
+    "question": "In which city does arbitration take place?",
+    "reference_answer": null,
+    "evidence": null
+  },
+  {
+    "id": "cuad_digitalcinemadestinati_01",
+    "pdf": "samples/public/cuad_digitalcinemadestinati.pdf",
+    "question": "How long is the initial term of the agreement?",
+    "reference_answer": "Five (5)",
+    "evidence": {
+      "pdf_page_index": 20,
+      "source_type": "text_layer",
+      "text": "period of five (5) years from the effective"
+    }
+  },
+  {
+    "id": "cuad_digitalcinemadestinati_02",
+    "pdf": "samples/public/cuad_digitalcinemadestinati.pdf",
+    "question": "What percentage of net advertising revenue does each party receive?",
+    "reference_answer": "Fifty (50)",
+    "evidence": {
+      "pdf_page_index": 19,
+      "source_type": "text_layer",
+      "text": "shall receive 50% of all net revenue derived"
+    }
+  },
+  {
+    "id": "cuad_digitalcinemadestinati_03",
+    "pdf": "samples/public/cuad_digitalcinemadestinati.pdf",
+    "question": "Which state's laws govern this agreement?",
+    "reference_answer": "Delaware",
+    "evidence": {
+      "pdf_page_index": 30,
+      "source_type": "text_layer",
+      "text": "the internal laws of the state of delaware"
+    }
+  },
+  {
+    "id": "cuad_digitalcinemadestinati_04",
+    "pdf": "samples/public/cuad_digitalcinemadestinati.pdf",
+    "question": "On what date was this agreement made?",
+    "reference_answer": "March 14, 2011",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "is made as of this 14th day of march, 2011"
+    }
+  },
+  {
+    "id": "cuad_digitalcinemadestinati_05",
+    "pdf": "samples/public/cuad_digitalcinemadestinati.pdf",
+    "question": "Which company holds the source code in escrow?",
+    "reference_answer": null,
+    "evidence": null
+  },
+  {
+    "id": "cuad_drivendeliveries_01",
+    "pdf": "samples/public/cuad_drivendeliveries.pdf",
+    "question": "What is the longest length of the initial term?",
+    "reference_answer": "Six (6)",
+    "evidence": {
+      "pdf_page_index": 5,
+      "source_type": "text_layer",
+      "text": "sooner of six (6) months from the effective"
+    }
+  },
+  {
+    "id": "cuad_drivendeliveries_02",
+    "pdf": "samples/public/cuad_drivendeliveries.pdf",
+    "question": "How much notice must a party give to end the agreement with or without cause?",
+    "reference_answer": "Thirty (30)",
+    "evidence": {
+      "pdf_page_index": 5,
+      "source_type": "text_layer",
+      "text": "other party thirty (30) days prior written notice"
+    }
+  },
+  {
+    "id": "cuad_drivendeliveries_03",
+    "pdf": "samples/public/cuad_drivendeliveries.pdf",
+    "question": "For how long after the agreement must the consultant keep records of inventions?",
+    "reference_answer": "Three (3)",
+    "evidence": {
+      "pdf_page_index": 3,
+      "source_type": "text_layer",
+      "text": "for a period of three (3) years thereafter."
+    }
+  },
+  {
+    "id": "cuad_drivendeliveries_04",
+    "pdf": "samples/public/cuad_drivendeliveries.pdf",
+    "question": "On what date was this agreement made?",
+    "reference_answer": "May 1, 2019",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "made and entered into as of may 1, 2019"
+    }
+  },
+  {
+    "id": "cuad_ecosciencesolutionsinc_01",
+    "pdf": "samples/public/cuad_ecosciencesolutionsinc.pdf",
+    "question": "How long is the term of the agreement?",
+    "reference_answer": "One (1)",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "be for one (1) year commencing on the"
+    }
+  },
+  {
+    "id": "cuad_ecosciencesolutionsinc_02",
+    "pdf": "samples/public/cuad_ecosciencesolutionsinc.pdf",
+    "question": "How many shares of restricted common stock does the talent receive?",
+    "reference_answer": "One-million (1,000,000) shares",
+    "evidence": {
+      "pdf_page_index": 2,
+      "source_type": "text_layer",
+      "text": "provide talent with one-million (1,000,000) shares of restricted"
+    }
+  },
+  {
+    "id": "cuad_ecosciencesolutionsinc_03",
+    "pdf": "samples/public/cuad_ecosciencesolutionsinc.pdf",
+    "question": "After how many hours in a production session is extra pay negotiated?",
+    "reference_answer": "Eight (8)",
+    "evidence": {
+      "pdf_page_index": 2,
+      "source_type": "text_layer",
+      "text": "session exceeds eight (8) hours in duration essi"
+    }
+  },
+  {
+    "id": "cuad_ecosciencesolutionsinc_04",
+    "pdf": "samples/public/cuad_ecosciencesolutionsinc.pdf",
+    "question": "Which state's laws govern this agreement?",
+    "reference_answer": "Michigan",
+    "evidence": {
+      "pdf_page_index": 5,
+      "source_type": "text_layer",
+      "text": "laws and decisions of the state of michigan"
+    }
+  },
+  {
+    "id": "cuad_ecosciencesolutionsinc_05",
+    "pdf": "samples/public/cuad_ecosciencesolutionsinc.pdf",
+    "question": "On what date was this agreement made?",
+    "reference_answer": "November 14, 2017",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "is dated as of this 14th day of november 2017"
+    }
+  },
+  {
+    "id": "cuad_embarkcominc_01",
+    "pdf": "samples/public/cuad_embarkcominc.pdf",
+    "question": "On what date does the term end?",
+    "reference_answer": "December 31, 2000",
+    "evidence": {
+      "pdf_page_index": 4,
+      "source_type": "text_layer",
+      "text": "below, shall end as of december 31, 2000."
+    }
+  },
+  {
+    "id": "cuad_embarkcominc_02",
+    "pdf": "samples/public/cuad_embarkcominc.pdf",
+    "question": "On what date was this agreement made?",
+    "reference_answer": "June 8, 1999",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "agreement (this \"agreement\"), dated as of june 8, 1999"
+    }
+  },
+  {
+    "id": "cuad_embarkcominc_03",
+    "pdf": "samples/public/cuad_embarkcominc.pdf",
+    "question": "What insurance does this agreement require?",
+    "reference_answer": null,
+    "evidence": null
+  },
+  {
+    "id": "cuad_emeraldhealthbioceutic_01",
+    "pdf": "samples/public/cuad_emeraldhealthbioceutic.pdf",
+    "question": "For how many years does the agreement remain in effect?",
+    "reference_answer": "Ten (10)",
+    "evidence": {
+      "pdf_page_index": 3,
+      "source_type": "text_layer",
+      "text": "in effect for ten years, unless terminated in"
+    }
+  },
+  {
+    "id": "cuad_emeraldhealthbioceutic_02",
+    "pdf": "samples/public/cuad_emeraldhealthbioceutic.pdf",
+    "question": "How long is each renewal of the services term?",
+    "reference_answer": "Two (2)",
+    "evidence": {
+      "pdf_page_index": 3,
+      "source_type": "text_layer",
+      "text": "automatically renewed for successive two-year terms thereafter unless"
+    }
+  },
+  {
+    "id": "cuad_emeraldhealthbioceutic_03",
+    "pdf": "samples/public/cuad_emeraldhealthbioceutic.pdf",
+    "question": "How many days of notice end a services term?",
+    "reference_answer": "Sixty (60)",
+    "evidence": {
+      "pdf_page_index": 3,
+      "source_type": "text_layer",
+      "text": "agreement by delivering 60 days written notice to"
+    }
+  },
+  {
+    "id": "cuad_emeraldhealthbioceutic_04",
+    "pdf": "samples/public/cuad_emeraldhealthbioceutic.pdf",
+    "question": "Which state's laws govern this agreement?",
+    "reference_answer": "Arizona",
+    "evidence": {
+      "pdf_page_index": 4,
+      "source_type": "text_layer",
+      "text": "with the laws of the state of arizona"
+    }
+  },
+  {
+    "id": "cuad_emeraldhealthbioceutic_05",
+    "pdf": "samples/public/cuad_emeraldhealthbioceutic.pdf",
+    "question": "On what date was this agreement made?",
+    "reference_answer": "September 1, 2016",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "(\"agreement\") is entered into this 1st day of september 2016"
+    }
+  },
+  {
+    "id": "cuad_etelos_01",
+    "pdf": "samples/public/cuad_etelos.pdf",
+    "question": "How long is each renewal term of the distributor agreement?",
+    "reference_answer": "One (1)",
+    "evidence": {
+      "pdf_page_index": 6,
+      "source_type": "text_layer",
+      "text": "agreement shall be one year from the effective"
+    }
+  },
+  {
+    "id": "cuad_etelos_02",
+    "pdf": "samples/public/cuad_etelos.pdf",
+    "question": "How long is Tripath's limited warranty for OEM products?",
+    "reference_answer": "One (1)",
+    "evidence": {
+      "pdf_page_index": 4,
+      "source_type": "text_layer",
+      "text": "for retail products, and one-year limited warranty for"
+    }
+  },
+  {
+    "id": "cuad_etelos_03",
+    "pdf": "samples/public/cuad_etelos.pdf",
+    "question": "How much notice is needed to end the agreement for any reason?",
+    "reference_answer": "Thirty (30)",
+    "evidence": {
+      "pdf_page_index": 6,
+      "source_type": "text_layer",
+      "text": "agreement for any reason with thirty days written"
+    }
+  },
+  {
+    "id": "cuad_etelos_04",
+    "pdf": "samples/public/cuad_etelos.pdf",
+    "question": "Whose consent does the distributor need before carrying competitive products?",
+    "reference_answer": "Tripath",
+    "evidence": {
+      "pdf_page_index": 2,
+      "source_type": "text_layer",
+      "text": "any competitive products without tripath’s consent, which shall"
+    }
+  },
+  {
+    "id": "cuad_euromediaholdingscorp_01",
+    "pdf": "samples/public/cuad_euromediaholdingscorp.pdf",
+    "question": "On what date does the agreement terminate if it is not ended earlier?",
+    "reference_answer": "June 30, 2010",
+    "evidence": {
+      "pdf_page_index": 3,
+      "source_type": "text_layer",
+      "text": "shall terminate on june 30, 2010. at rogers’"
+    }
+  },
+  {
+    "id": "cuad_euromediaholdingscorp_02",
+    "pdf": "samples/public/cuad_euromediaholdingscorp.pdf",
+    "question": "How long is the renewal term?",
+    "reference_answer": "Two (2)",
+    "evidence": {
+      "pdf_page_index": 3,
+      "source_type": "text_layer",
+      "text": "term of two (2) years on the terms"
+    }
+  },
+  {
+    "id": "cuad_euromediaholdingscorp_03",
+    "pdf": "samples/public/cuad_euromediaholdingscorp.pdf",
+    "question": "At least how many licensed programs must be available to Rogers on a free trial basis?",
+    "reference_answer": "Ten (10)",
+    "evidence": {
+      "pdf_page_index": 5,
+      "source_type": "text_layer",
+      "text": "not less than ten (10) licensed programs at"
+    }
+  },
+  {
+    "id": "cuad_euromediaholdingscorp_04",
+    "pdf": "samples/public/cuad_euromediaholdingscorp.pdf",
+    "question": "What percentage of license fees does the licensor pay to Rogers for its services?",
+    "reference_answer": "Ten (10)",
+    "evidence": {
+      "pdf_page_index": 5,
+      "source_type": "text_layer",
+      "text": "which shall be equal to ten (10)% of license fees"
+    }
+  },
+  {
+    "id": "cuad_euromediaholdingscorp_05",
+    "pdf": "samples/public/cuad_euromediaholdingscorp.pdf",
+    "question": "For how long after the term can Rogers audit the licensor's books?",
+    "reference_answer": "Twelve (12)",
+    "evidence": {
+      "pdf_page_index": 8,
+      "source_type": "text_layer",
+      "text": "period of twelve (12) months thereafter, rogers (and"
+    }
+  },
+  {
+    "id": "cuad_euromediaholdingscorp_06",
+    "pdf": "samples/public/cuad_euromediaholdingscorp.pdf",
+    "question": "How many days of notice must Rogers give to end the agreement at any time?",
+    "reference_answer": "Sixty (60)",
+    "evidence": {
+      "pdf_page_index": 7,
+      "source_type": "text_layer",
+      "text": "time, upon sixty (60) days’ prior written notice"
+    }
+  },
+  {
+    "id": "cuad_euromediaholdingscorp_07",
+    "pdf": "samples/public/cuad_euromediaholdingscorp.pdf",
+    "question": "In which city does arbitration take place?",
+    "reference_answer": null,
+    "evidence": null
+  },
+  {
+    "id": "cuad_exactsciencescorp_01",
+    "pdf": "samples/public/cuad_exactsciencescorp.pdf",
+    "question": "Through what date does the promotion agreement continue?",
+    "reference_answer": "December 31, 2021",
+    "evidence": {
+      "pdf_page_index": 52,
+      "source_type": "text_layer",
+      "text": "in effect through december 31, 2021 and any"
+    }
+  },
+  {
+    "id": "cuad_exactsciencescorp_02",
+    "pdf": "samples/public/cuad_exactsciencescorp.pdf",
+    "question": "How much must Exact spend each quarter in baseline M&P expense?",
+    "reference_answer": "$12,000,000",
+    "evidence": {
+      "pdf_page_index": 32,
+      "source_type": "text_layer",
+      "text": "least twelve million dollars ($12,000,000) in baseline m&p"
+    }
+  },
+  {
+    "id": "cuad_exactsciencescorp_03",
+    "pdf": "samples/public/cuad_exactsciencescorp.pdf",
+    "question": "How many days of written notice are needed before an audit?",
+    "reference_answer": "Thirty (30)",
+    "evidence": {
+      "pdf_page_index": 39,
+      "source_type": "text_layer",
+      "text": "thirty (30) days prior written notice from a"
+    }
+  },
+  {
+    "id": "cuad_exactsciencescorp_04",
+    "pdf": "samples/public/cuad_exactsciencescorp.pdf",
+    "question": "How many months after the effective date can a party first terminate the agreement?",
+    "reference_answer": "Eighteen (18)",
+    "evidence": {
+      "pdf_page_index": 53,
+      "source_type": "text_layer",
+      "text": "that is eighteen (18) months after the effective"
+    }
+  },
+  {
+    "id": "cuad_exactsciencescorp_05",
+    "pdf": "samples/public/cuad_exactsciencescorp.pdf",
+    "question": "On what date was this agreement made?",
+    "reference_answer": "August 21, 2018",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "exact sciences corporation and pfizer inc. august 21, 2018"
+    }
+  },
+  {
+    "id": "cuad_fibrogeninc_01",
+    "pdf": "samples/public/cuad_fibrogeninc.pdf",
+    "question": "For how many years after the agreement must insurance be kept?",
+    "reference_answer": "Five (5)",
+    "evidence": {
+      "pdf_page_index": 42,
+      "source_type": "text_layer",
+      "text": "period of five (5) years thereafter insurance policy(ies)"
+    }
+  },
+  {
+    "id": "cuad_fibrogeninc_02",
+    "pdf": "samples/public/cuad_fibrogeninc.pdf",
+    "question": "How much notice must Astellas give to terminate for any reason?",
+    "reference_answer": "Six (6)",
+    "evidence": {
+      "pdf_page_index": 45,
+      "source_type": "text_layer",
+      "text": "agreement upon six (6) months notice to fg"
+    }
+  },
+  {
+    "id": "cuad_fibrogeninc_03",
+    "pdf": "samples/public/cuad_fibrogeninc.pdf",
+    "question": "On what date was this agreement made?",
+    "reference_answer": "June 1, 2005",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "astellas pharma inc. and fibrogen, inc. june 1, 2005"
+    }
+  },
+  {
+    "id": "cuad_freezetaginc_01",
+    "pdf": "samples/public/cuad_freezetaginc.pdf",
+    "question": "On what date will the sponsorship agreement expire?",
+    "reference_answer": "March 14, 2020",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "will expire on march 14, 2020 unless terminated"
+    }
+  },
+  {
+    "id": "cuad_freezetaginc_02",
+    "pdf": "samples/public/cuad_freezetaginc.pdf",
+    "question": "How many days of notice must be given before the insurance policy is cancelled?",
+    "reference_answer": "Thirty (30)",
+    "evidence": {
+      "pdf_page_index": 3,
+      "source_type": "text_layer",
+      "text": "provided at least 30 days’ notice for cancellation"
+    }
+  },
+  {
+    "id": "cuad_freezetaginc_03",
+    "pdf": "samples/public/cuad_freezetaginc.pdf",
+    "question": "How many social media posts will the association share?",
+    "reference_answer": "Three (3)",
+    "evidence": {
+      "pdf_page_index": 7,
+      "source_type": "text_layer",
+      "text": "share/retweet up to three (3) social media posts"
+    }
+  },
+  {
+    "id": "cuad_freezetaginc_04",
+    "pdf": "samples/public/cuad_freezetaginc.pdf",
+    "question": "Which state's laws govern this agreement?",
+    "reference_answer": "Virginia",
+    "evidence": {
+      "pdf_page_index": 5,
+      "source_type": "text_layer",
+      "text": "with the laws of the commonwealth of virginia"
+    }
+  },
+  {
+    "id": "cuad_freezetaginc_05",
+    "pdf": "samples/public/cuad_freezetaginc.pdf",
+    "question": "On what date was this agreement made?",
+    "reference_answer": "March 22, 2018",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "this agreement (\"agreement\") is made effective march 22, 2018"
+    }
+  },
+  {
+    "id": "cuad_freezetaginc_06",
+    "pdf": "samples/public/cuad_freezetaginc.pdf",
+    "question": "In which city does arbitration take place?",
+    "reference_answer": null,
+    "evidence": null
+  },
+  {
+    "id": "cuad_fuelcellenergyinc_01",
+    "pdf": "samples/public/cuad_fuelcellenergyinc.pdf",
+    "question": "How long does the agreement last from the effective date?",
+    "reference_answer": "Two (2)",
+    "evidence": {
+      "pdf_page_index": 16,
+      "source_type": "text_layer",
+      "text": "effective date and ending two (2) years thereafter"
+    }
+  },
+  {
+    "id": "cuad_fuelcellenergyinc_02",
+    "pdf": "samples/public/cuad_fuelcellenergyinc.pdf",
+    "question": "How much written notice must a party give to terminate the agreement or a project?",
+    "reference_answer": "Sixty (60)",
+    "evidence": {
+      "pdf_page_index": 16,
+      "source_type": "text_layer",
+      "text": "the other party sixty (60) days prior written"
+    }
+  },
+  {
+    "id": "cuad_fuelcellenergyinc_03",
+    "pdf": "samples/public/cuad_fuelcellenergyinc.pdf",
+    "question": "For how long after termination must the books and records be maintained?",
+    "reference_answer": "Three (3)",
+    "evidence": {
+      "pdf_page_index": 22,
+      "source_type": "text_layer",
+      "text": "at least three (3) years following the termination"
+    }
+  },
+  {
+    "id": "cuad_fuelcellenergyinc_04",
+    "pdf": "samples/public/cuad_fuelcellenergyinc.pdf",
+    "question": "What insurance does this agreement require?",
+    "reference_answer": null,
+    "evidence": null
+  },
+  {
+    "id": "cuad_fusemedicalinc_01",
+    "pdf": "samples/public/cuad_fusemedicalinc.pdf",
+    "question": "How long is the initial term of the distribution agreement?",
+    "reference_answer": "One (1)",
+    "evidence": {
+      "pdf_page_index": 10,
+      "source_type": "text_layer",
+      "text": "term of one (1) years (initial term) and"
+    }
+  },
+  {
+    "id": "cuad_fusemedicalinc_02",
+    "pdf": "samples/public/cuad_fusemedicalinc.pdf",
+    "question": "How many months of notice end the agreement after the initial term?",
+    "reference_answer": "Twelve (12)",
+    "evidence": {
+      "pdf_page_index": 10,
+      "source_type": "text_layer",
+      "text": "at least twelve (12) months' prior written notice"
+    }
+  },
+  {
+    "id": "cuad_fusemedicalinc_03",
+    "pdf": "samples/public/cuad_fusemedicalinc.pdf",
+    "question": "How much product liability insurance must the supplier maintain?",
+    "reference_answer": "AU$10 million",
+    "evidence": {
+      "pdf_page_index": 9,
+      "source_type": "text_layer",
+      "text": "no less than au$10 million for any one"
+    }
+  },
+  {
+    "id": "cuad_fusemedicalinc_04",
+    "pdf": "samples/public/cuad_fusemedicalinc.pdf",
+    "question": "How often can the supplier inspect the distributor's accounts?",
+    "reference_answer": "Once in each year",
+    "evidence": {
+      "pdf_page_index": 5,
+      "source_type": "text_layer",
+      "text": "but not more than once in each year."
+    }
+  },
+  {
+    "id": "cuad_fusemedicalinc_05",
+    "pdf": "samples/public/cuad_fusemedicalinc.pdf",
+    "question": "Within how many days must the distributor deliver the products it sells back?",
+    "reference_answer": "14",
+    "evidence": {
+      "pdf_page_index": 12,
+      "source_type": "text_layer",
+      "text": "the supplier within 14 days of receiving the"
+    }
+  },
+  {
+    "id": "cuad_fusemedicalinc_06",
+    "pdf": "samples/public/cuad_fusemedicalinc.pdf",
+    "question": "Which state's laws govern this agreement?",
+    "reference_answer": "Ohio",
+    "evidence": {
+      "pdf_page_index": 15,
+      "source_type": "text_layer",
+      "text": "parties irrevocably agree that the courts of ohio"
+    }
+  },
+  {
+    "id": "cuad_fusemedicalinc_07",
+    "pdf": "samples/public/cuad_fusemedicalinc.pdf",
+    "question": "In which city does arbitration take place?",
+    "reference_answer": null,
+    "evidence": null
+  },
+  {
+    "id": "cuad_gentechholdingsinc_01",
+    "pdf": "samples/public/cuad_gentechholdingsinc.pdf",
+    "question": "How long does the distributor agreement continue?",
+    "reference_answer": "Three (3)",
+    "evidence": {
+      "pdf_page_index": 8,
+      "source_type": "text_layer",
+      "text": "effect for a period of three (3) years."
+    }
+  },
+  {
+    "id": "cuad_gentechholdingsinc_02",
+    "pdf": "samples/public/cuad_gentechholdingsinc.pdf",
+    "question": "For how long can the distributor renew the agreement?",
+    "reference_answer": "Three (3)",
+    "evidence": {
+      "pdf_page_index": 8,
+      "source_type": "text_layer",
+      "text": "an additional three (3) year period by providing"
+    }
+  },
+  {
+    "id": "cuad_gentechholdingsinc_03",
+    "pdf": "samples/public/cuad_gentechholdingsinc.pdf",
+    "question": "How soon must the distributor tell the company about missing or defective products?",
+    "reference_answer": "Seven (7)",
+    "evidence": {
+      "pdf_page_index": 4,
+      "source_type": "text_layer",
+      "text": "seven (7) days of receipt of such products,"
+    }
+  },
+  {
+    "id": "cuad_gentechholdingsinc_04",
+    "pdf": "samples/public/cuad_gentechholdingsinc.pdf",
+    "question": "How many hours of free training must the company give at the distributor's request?",
+    "reference_answer": "Ten (10)",
+    "evidence": {
+      "pdf_page_index": 5,
+      "source_type": "text_layer",
+      "text": "charge, up to 10 hours of training with"
+    }
+  },
+  {
+    "id": "cuad_gentechholdingsinc_05",
+    "pdf": "samples/public/cuad_gentechholdingsinc.pdf",
+    "question": "Which state's laws govern this agreement?",
+    "reference_answer": "Florida",
+    "evidence": {
+      "pdf_page_index": 10,
+      "source_type": "text_layer",
+      "text": "under the laws of the state of florida"
+    }
+  },
+  {
+    "id": "cuad_gocallinc_01",
+    "pdf": "samples/public/cuad_gocallinc.pdf",
+    "question": "When does the promotion terminate?",
+    "reference_answer": "June 1, 2000",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "1,1999 and shall terminate june 1, 2000 (herein"
+    }
+  },
+  {
+    "id": "cuad_gocallinc_02",
+    "pdf": "samples/public/cuad_gocallinc.pdf",
+    "question": "How many pagers per month must be distributed for the term to be extended?",
+    "reference_answer": "3000",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "year period provided 3000 pagers per month are"
+    }
+  },
+  {
+    "id": "cuad_gocallinc_03",
+    "pdf": "samples/public/cuad_gocallinc.pdf",
+    "question": "What is the minimum number of pagers Pagemaster must provide?",
+    "reference_answer": "100,000",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "provide a minimum of 100,000 up to 500,000"
+    }
+  },
+  {
+    "id": "cuad_gocallinc_04",
+    "pdf": "samples/public/cuad_gocallinc.pdf",
+    "question": "How much does Pagemaster pay Go Call per pager?",
+    "reference_answer": "$3.00",
+    "evidence": {
+      "pdf_page_index": 2,
+      "source_type": "text_layer",
+      "text": "pay go call $3.00 per pager (beginning with"
+    }
+  },
+  {
+    "id": "cuad_gocallinc_05",
+    "pdf": "samples/public/cuad_gocallinc.pdf",
+    "question": "What percentage of airtime renewal revenue does Pagemaster pay Go Call?",
+    "reference_answer": "Five (5)",
+    "evidence": {
+      "pdf_page_index": 2,
+      "source_type": "text_layer",
+      "text": "pager # 1) and 5% of all airtime"
+    }
+  },
+  {
+    "id": "cuad_gocallinc_06",
+    "pdf": "samples/public/cuad_gocallinc.pdf",
+    "question": "With which type of business must Pagemaster not run a similar promotion?",
+    "reference_answer": "On-line casinos",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "with any other on-line casinos from june 1,"
+    }
+  },
+  {
+    "id": "cuad_gridironbionutrientsin_01",
+    "pdf": "samples/public/cuad_gridironbionutrientsin.pdf",
+    "question": "When does the agreement expire?",
+    "reference_answer": "November 2nd, 2020",
+    "evidence": {
+      "pdf_page_index": 8,
+      "source_type": "text_layer",
+      "text": "1st, 2017, and expire on november 2nd, 2020."
+    }
+  },
+  {
+    "id": "cuad_gridironbionutrientsin_02",
+    "pdf": "samples/public/cuad_gridironbionutrientsin.pdf",
+    "question": "At least how many times per year must NFLA feature the company on social media?",
+    "reference_answer": "Four (4)",
+    "evidence": {
+      "pdf_page_index": 12,
+      "source_type": "text_layer",
+      "text": "media channels a minimum of four (4) times"
+    }
+  },
+  {
+    "id": "cuad_gridironbionutrientsin_03",
+    "pdf": "samples/public/cuad_gridironbionutrientsin.pdf",
+    "question": "How much is donated for each licensed product sold?",
+    "reference_answer": "$0.05 per unit",
+    "evidence": {
+      "pdf_page_index": 4,
+      "source_type": "text_layer",
+      "text": "*donation of $0.05 per unit sold of licensed"
+    }
+  },
+  {
+    "id": "cuad_gridironbionutrientsin_04",
+    "pdf": "samples/public/cuad_gridironbionutrientsin.pdf",
+    "question": "For how many days after termination can the company sell its remaining licensed products?",
+    "reference_answer": "Ninety (90)",
+    "evidence": {
+      "pdf_page_index": 7,
+      "source_type": "text_layer",
+      "text": "period of ninety (90) days after the termination"
+    }
+  },
+  {
+    "id": "cuad_gridironbionutrientsin_05",
+    "pdf": "samples/public/cuad_gridironbionutrientsin.pdf",
+    "question": "On what date was this agreement made?",
+    "reference_answer": "October 30, 2017",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "agreement this endorsement agreement (“agreement”) made october 30, 2017"
+    }
+  },
+  {
+    "id": "cuad_halitron_01",
+    "pdf": "samples/public/cuad_halitron.pdf",
+    "question": "How long is the exclusivity period?",
+    "reference_answer": "Three (3)",
+    "evidence": {
+      "pdf_page_index": 3,
+      "source_type": "text_layer",
+      "text": "(i.e., a three (3) year period commencing on"
+    }
+  },
+  {
+    "id": "cuad_halitron_02",
+    "pdf": "samples/public/cuad_halitron.pdf",
+    "question": "At what price per share has the company sold stock?",
+    "reference_answer": "$2.50/share",
+    "evidence": {
+      "pdf_page_index": 2,
+      "source_type": "text_layer",
+      "text": "has sold stock at $2.50/share. b. par value"
+    }
+  },
+  {
+    "id": "cuad_halitron_03",
+    "pdf": "samples/public/cuad_halitron.pdf",
+    "question": "For how long after the agreement ends must the licensee keep its books of account?",
+    "reference_answer": "Two (2)",
+    "evidence": {
+      "pdf_page_index": 3,
+      "source_type": "text_layer",
+      "text": "at least two (2) years after the expiration"
+    }
+  },
+  {
+    "id": "cuad_halitron_04",
+    "pdf": "samples/public/cuad_halitron.pdf",
+    "question": "Which state's laws govern this agreement?",
+    "reference_answer": "Arizona",
+    "evidence": {
+      "pdf_page_index": 5,
+      "source_type": "text_layer",
+      "text": "internal substantive laws of the state of arizona"
+    }
+  },
+  {
+    "id": "cuad_halitron_05",
+    "pdf": "samples/public/cuad_halitron.pdf",
+    "question": "On what date was this agreement made?",
+    "reference_answer": "August 6, 2004",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "this agreement is made as of august 6, 2004"
+    }
+  },
+  {
+    "id": "cuad_halitron_06",
+    "pdf": "samples/public/cuad_halitron.pdf",
+    "question": "Which company holds the source code in escrow?",
+    "reference_answer": null,
+    "evidence": null
+  },
+  {
+    "id": "cuad_healthcareintegratedte_01",
+    "pdf": "samples/public/cuad_healthcareintegratedte.pdf",
+    "question": "How long is the initial period of the agreement?",
+    "reference_answer": "One (1)",
+    "evidence": {
+      "pdf_page_index": 3,
+      "source_type": "text_layer",
+      "text": "for an initial period of 1 year (“initial"
+    }
+  },
+  {
+    "id": "cuad_healthcareintegratedte_02",
+    "pdf": "samples/public/cuad_healthcareintegratedte.pdf",
+    "question": "How much notice must a party give to end the agreement without cause?",
+    "reference_answer": "Three (3)",
+    "evidence": {
+      "pdf_page_index": 3,
+      "source_type": "text_layer",
+      "text": "the other party of at least 3 months."
+    }
+  },
+  {
+    "id": "cuad_healthcareintegratedte_03",
+    "pdf": "samples/public/cuad_healthcareintegratedte.pdf",
+    "question": "On what date was this agreement made?",
+    "reference_answer": "July 31, 2019",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "entered into as of this 31 day of july 2019"
+    }
+  },
+  {
+    "id": "cuad_healthgatedatacorp_01",
+    "pdf": "samples/public/cuad_healthgatedatacorp.pdf",
+    "question": "Until what date does the initial term of the services continue?",
+    "reference_answer": "28 February 2000",
+    "evidence": {
+      "pdf_page_index": 2,
+      "source_type": "text_layer",
+      "text": "up to and including 28 february 2000 (\"the"
+    }
+  },
+  {
+    "id": "cuad_healthgatedatacorp_02",
+    "pdf": "samples/public/cuad_healthgatedatacorp.pdf",
+    "question": "Until what date are the services extended if the publishers renew?",
+    "reference_answer": "28 February 2001",
+    "evidence": {
+      "pdf_page_index": 6,
+      "source_type": "text_layer",
+      "text": "year, up to and including 28 february 2001."
+    }
+  },
+  {
+    "id": "cuad_healthgatedatacorp_03",
+    "pdf": "samples/public/cuad_healthgatedatacorp.pdf",
+    "question": "What percentage of advertising sales does each party receive?",
+    "reference_answer": "Thirty (30)",
+    "evidence": {
+      "pdf_page_index": 7,
+      "source_type": "text_layer",
+      "text": "shall receive 30% of all advertising sales for"
+    }
+  },
+  {
+    "id": "cuad_healthgatedatacorp_04",
+    "pdf": "samples/public/cuad_healthgatedatacorp.pdf",
+    "question": "How many business days of notice are needed for the disaster recovery audit?",
+    "reference_answer": "Twenty (20)",
+    "evidence": {
+      "pdf_page_index": 9,
+      "source_type": "text_layer",
+      "text": "and upon twenty (20)business days' written notice to"
+    }
+  },
+  {
+    "id": "cuad_hfenterprisesinc_01",
+    "pdf": "samples/public/cuad_hfenterprisesinc.pdf",
+    "question": "How long is the initial term?",
+    "reference_answer": "Twelve (12)",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "a period of twelve (12) months (the “initial"
+    }
+  },
+  {
+    "id": "cuad_hfenterprisesinc_02",
+    "pdf": "samples/public/cuad_hfenterprisesinc.pdf",
+    "question": "For how long does the term renew each time?",
+    "reference_answer": "One (1)",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "shall automatically renew for one-month periods thereafter unless"
+    }
+  },
+  {
+    "id": "cuad_hfenterprisesinc_03",
+    "pdf": "samples/public/cuad_hfenterprisesinc.pdf",
+    "question": "On what date was this agreement made?",
+    "reference_answer": "March 1, 2018",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "and effective as of this 1st day of march, 2018"
+    }
+  },
+  {
+    "id": "cuad_hfenterprisesinc_04",
+    "pdf": "samples/public/cuad_hfenterprisesinc.pdf",
+    "question": "What insurance does this agreement require?",
+    "reference_answer": null,
+    "evidence": null
+  },
+  {
+    "id": "cuad_icoreconnectinc_01",
+    "pdf": "samples/public/cuad_icoreconnectinc.pdf",
+    "question": "How long is the initial term of the alliance?",
+    "reference_answer": "Five (5)",
+    "evidence": {
+      "pdf_page_index": 3,
+      "source_type": "text_layer",
+      "text": "effect for a period of 5 years (“initial"
+    }
+  },
+  {
+    "id": "cuad_icoreconnectinc_02",
+    "pdf": "samples/public/cuad_icoreconnectinc.pdf",
+    "question": "How many shares does the warrant for USA MCO cover?",
+    "reference_answer": "2 million shares",
+    "evidence": {
+      "pdf_page_index": 3,
+      "source_type": "text_layer",
+      "text": "warrant to purchase 2 million shares of common"
+    }
+  },
+  {
+    "id": "cuad_icoreconnectinc_03",
+    "pdf": "samples/public/cuad_icoreconnectinc.pdf",
+    "question": "How many days of written notice end the agreement?",
+    "reference_answer": "Ninety (90)",
+    "evidence": {
+      "pdf_page_index": 4,
+      "source_type": "text_layer",
+      "text": "agreement upon ninety (“90”) days written notice to"
+    }
+  },
+  {
+    "id": "cuad_icoreconnectinc_04",
+    "pdf": "samples/public/cuad_icoreconnectinc.pdf",
+    "question": "For how many years does compensation continue after termination?",
+    "reference_answer": "Five (5)",
+    "evidence": {
+      "pdf_page_index": 3,
+      "source_type": "text_layer",
+      "text": "extended period of five years from the date"
+    }
+  },
+  {
+    "id": "cuad_icoreconnectinc_05",
+    "pdf": "samples/public/cuad_icoreconnectinc.pdf",
+    "question": "On what date was this agreement made?",
+    "reference_answer": "July 15, 2010",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "this agreement is made this 15th day of july, 2010"
+    }
+  },
+  {
+    "id": "cuad_icoreconnectinc_06",
+    "pdf": "samples/public/cuad_icoreconnectinc.pdf",
+    "question": "What insurance does this agreement require?",
+    "reference_answer": null,
+    "evidence": null
+  },
+  {
+    "id": "cuad_ideanomicsinc_01",
+    "pdf": "samples/public/cuad_ideanomicsinc.pdf",
+    "question": "For how many years does the content license continue?",
+    "reference_answer": "Twenty (20)",
+    "evidence": {
+      "pdf_page_index": 5,
+      "source_type": "text_layer",
+      "text": "continue for twenty (20) years, unless sooner terminated"
+    }
+  },
+  {
+    "id": "cuad_ideanomicsinc_02",
+    "pdf": "samples/public/cuad_ideanomicsinc.pdf",
+    "question": "What insurance does this agreement require?",
+    "reference_answer": null,
+    "evidence": null
+  },
+  {
+    "id": "cuad_iminecorp_01",
+    "pdf": "samples/public/cuad_iminecorp.pdf",
+    "question": "How long does the distributor agreement remain in force?",
+    "reference_answer": "Two (2)",
+    "evidence": {
+      "pdf_page_index": 6,
+      "source_type": "text_layer",
+      "text": "a period of two years (2), unless earlier"
+    }
+  },
+  {
+    "id": "cuad_iminecorp_02",
+    "pdf": "samples/public/cuad_iminecorp.pdf",
+    "question": "How many days is the inspection period after each shipment?",
+    "reference_answer": "Thirty (30)",
+    "evidence": {
+      "pdf_page_index": 4,
+      "source_type": "text_layer",
+      "text": "shall have thirty (30) days (the “inspection period”)"
+    }
+  },
+  {
+    "id": "cuad_iminecorp_03",
+    "pdf": "samples/public/cuad_iminecorp.pdf",
+    "question": "What is the minimum number of units in a purchase order?",
+    "reference_answer": "Five (5)",
+    "evidence": {
+      "pdf_page_index": 3,
+      "source_type": "text_layer",
+      "text": "be a minimum of five units. non-standard products"
+    }
+  },
+  {
+    "id": "cuad_iminecorp_04",
+    "pdf": "samples/public/cuad_iminecorp.pdf",
+    "question": "How soon after its fiscal year must the distributor give its audited financial statements?",
+    "reference_answer": "Three (3)",
+    "evidence": {
+      "pdf_page_index": 2,
+      "source_type": "text_layer",
+      "text": "statements within three (3) months of the end"
+    }
+  },
+  {
+    "id": "cuad_iminecorp_05",
+    "pdf": "samples/public/cuad_iminecorp.pdf",
+    "question": "How much notice must a party give to end the agreement for any reason?",
+    "reference_answer": "Ninety (90)",
+    "evidence": {
+      "pdf_page_index": 6,
+      "source_type": "text_layer",
+      "text": "other party written notice ninety (90) days in"
+    }
+  },
+  {
+    "id": "cuad_iminecorp_06",
+    "pdf": "samples/public/cuad_iminecorp.pdf",
+    "question": "Which state's laws govern this agreement?",
+    "reference_answer": "Indiana",
+    "evidence": {
+      "pdf_page_index": 8,
+      "source_type": "text_layer",
+      "text": "to the laws of the state of indiana"
+    }
+  },
+  {
+    "id": "cuad_iminecorp_07",
+    "pdf": "samples/public/cuad_iminecorp.pdf",
+    "question": "On what date was this agreement made?",
+    "reference_answer": "July 19, 2018",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "entered into as of this 19th day of july 2018"
+    }
+  },
+  {
+    "id": "cuad_innerscopehearingtechn_01",
+    "pdf": "samples/public/cuad_innerscopehearingtechn.pdf",
+    "question": "How long is the initial term of the agreement?",
+    "reference_answer": "Three (3)",
+    "evidence": {
+      "pdf_page_index": 3,
+      "source_type": "text_layer",
+      "text": "have an initial term of three (3) years."
+    }
+  },
+  {
+    "id": "cuad_innerscopehearingtechn_02",
+    "pdf": "samples/public/cuad_innerscopehearingtechn.pdf",
+    "question": "Who can inspect the distributor's information on reasonable notice?",
+    "reference_answer": "Erchonia",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "be available for inspection by erchonia, upon reasonable"
+    }
+  },
+  {
+    "id": "cuad_innerscopehearingtechn_03",
+    "pdf": "samples/public/cuad_innerscopehearingtechn.pdf",
+    "question": "Which state's laws govern this agreement?",
+    "reference_answer": "Florida",
+    "evidence": {
+      "pdf_page_index": 5,
+      "source_type": "text_layer",
+      "text": "the united states and the state of florida"
+    }
+  },
+  {
+    "id": "cuad_innerscopehearingtechn_04",
+    "pdf": "samples/public/cuad_innerscopehearingtechn.pdf",
+    "question": "What insurance does this agreement require?",
+    "reference_answer": null,
+    "evidence": null
+  },
+  {
+    "id": "cuad_integritymediainc_01",
+    "pdf": "samples/public/cuad_integritymediainc.pdf",
+    "question": "Through what date does the agreement continue?",
+    "reference_answer": "December 31, 2004",
+    "evidence": {
+      "pdf_page_index": 4,
+      "source_type": "text_layer",
+      "text": "and shall continue through december 31, 2004 (\"the"
+    }
+  },
+  {
+    "id": "cuad_integritymediainc_02",
+    "pdf": "samples/public/cuad_integritymediainc.pdf",
+    "question": "How many units of each recorded product must TL buy at minimum?",
+    "reference_answer": "10,000 units",
+    "evidence": {
+      "pdf_page_index": 3,
+      "source_type": "text_layer",
+      "text": "of ten thousand (10,000) units of each recorded"
+    }
+  },
+  {
+    "id": "cuad_integritymediainc_03",
+    "pdf": "samples/public/cuad_integritymediainc.pdf",
+    "question": "In how many months must TL buy its minimum number of units?",
+    "reference_answer": "Thirty-two (32)",
+    "evidence": {
+      "pdf_page_index": 3,
+      "source_type": "text_layer",
+      "text": "product during the first thirty-two (32) months of"
+    }
+  },
+  {
+    "id": "cuad_integritymediainc_04",
+    "pdf": "samples/public/cuad_integritymediainc.pdf",
+    "question": "How much written notice is needed before inspecting the other party's books?",
+    "reference_answer": "Thirty (30)",
+    "evidence": {
+      "pdf_page_index": 4,
+      "source_type": "text_layer",
+      "text": "at least thirty (30) days written notice (and"
+    }
+  },
+  {
+    "id": "cuad_integritymediainc_05",
+    "pdf": "samples/public/cuad_integritymediainc.pdf",
+    "question": "What is the maximum percentage of units TL can buy for promotional use?",
+    "reference_answer": "Seven (7)",
+    "evidence": {
+      "pdf_page_index": 3,
+      "source_type": "text_layer",
+      "text": "not exceed seven percent (7%) of the total"
+    }
+  },
+  {
+    "id": "cuad_integritymediainc_06",
+    "pdf": "samples/public/cuad_integritymediainc.pdf",
+    "question": "On what date was this agreement made?",
+    "reference_answer": "January 10, 2000",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "agreement, entered into this the 10th day of january 2000"
+    }
+  },
+  {
+    "id": "cuad_integritymediainc_07",
+    "pdf": "samples/public/cuad_integritymediainc.pdf",
+    "question": "What insurance does this agreement require?",
+    "reference_answer": null,
+    "evidence": null
+  },
+  {
+    "id": "cuad_ivillageinc_01",
+    "pdf": "samples/public/cuad_ivillageinc.pdf",
+    "question": "How long is the initial production period?",
+    "reference_answer": "Two (2)",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "period of two (2) months to commence on"
+    }
+  },
+  {
+    "id": "cuad_ivillageinc_02",
+    "pdf": "samples/public/cuad_ivillageinc.pdf",
+    "question": "What is the tentative launch date?",
+    "reference_answer": "January 4, 1999",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "launch date of january 4, 1999, unless terminated"
+    }
+  },
+  {
+    "id": "cuad_ivillageinc_03",
+    "pdf": "samples/public/cuad_ivillageinc.pdf",
+    "question": "By what date must FMM accept or reject the renewal proposal?",
+    "reference_answer": "August 31, 2000",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "no later than august 31, 2000. if ivillage"
+    }
+  },
+  {
+    "id": "cuad_ivillageinc_04",
+    "pdf": "samples/public/cuad_ivillageinc.pdf",
+    "question": "How many business days does FMM have to accept or reject the bridge site design?",
+    "reference_answer": "Five (5)",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "more than five (5) business days in which"
+    }
+  },
+  {
+    "id": "cuad_ivillageinc_05",
+    "pdf": "samples/public/cuad_ivillageinc.pdf",
+    "question": "Which company is the exclusive automobile sponsor on the network?",
+    "reference_answer": "Ford",
+    "evidence": {
+      "pdf_page_index": 2,
+      "source_type": "text_layer",
+      "text": "agreement, ivillage agrees that ford shall be the"
+    }
+  },
+  {
+    "id": "cuad_ivillageinc_06",
+    "pdf": "samples/public/cuad_ivillageinc.pdf",
+    "question": "On what date was this agreement made?",
+    "reference_answer": "December 18, 1998",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "(\"agreement\") is entered into as of december 18, 1998"
+    }
+  },
+  {
+    "id": "cuad_ivillageinc_07",
+    "pdf": "samples/public/cuad_ivillageinc.pdf",
+    "question": "In which city does arbitration take place?",
+    "reference_answer": null,
+    "evidence": null
+  },
+  {
+    "id": "cuad_jointcorp_01",
+    "pdf": "samples/public/cuad_jointcorp.pdf",
+    "question": "What minimum percentage of equity must the principal owners hold together?",
+    "reference_answer": "Seventy-five (75)",
+    "evidence": {
+      "pdf_page_index": 64,
+      "source_type": "text_layer",
+      "text": "no less than seventy-five percent (75%) of the"
+    }
+  },
+  {
+    "id": "cuad_jointcorp_02",
+    "pdf": "samples/public/cuad_jointcorp.pdf",
+    "question": "What percentage of gross revenues is the current ad fund contribution?",
+    "reference_answer": "One (1)",
+    "evidence": {
+      "pdf_page_index": 18,
+      "source_type": "text_layer",
+      "text": "fund is one percent (1%) of the gross"
+    }
+  },
+  {
+    "id": "cuad_jointcorp_03",
+    "pdf": "samples/public/cuad_jointcorp.pdf",
+    "question": "How many days of notice are needed to terminate the ad fund?",
+    "reference_answer": "Thirty (30)",
+    "evidence": {
+      "pdf_page_index": 34,
+      "source_type": "text_layer",
+      "text": "by giving you thirty (30) days’ advance written"
+    }
+  },
+  {
+    "id": "cuad_jointcorp_04",
+    "pdf": "samples/public/cuad_jointcorp.pdf",
+    "question": "Which state's laws govern this agreement?",
+    "reference_answer": "Arizona",
+    "evidence": {
+      "pdf_page_index": 51,
+      "source_type": "text_layer",
+      "text": "the internal laws of the state of arizona"
+    }
+  },
+  {
+    "id": "cuad_kiromicbiopharma_01",
+    "pdf": "samples/public/cuad_kiromicbiopharma.pdf",
+    "question": "What is the consultant's hourly rate?",
+    "reference_answer": "$400 per hour",
+    "evidence": {
+      "pdf_page_index": 7,
+      "source_type": "text_layer",
+      "text": "the rate of $400 per hour (19 hours"
+    }
+  },
+  {
+    "id": "cuad_kiromicbiopharma_02",
+    "pdf": "samples/public/cuad_kiromicbiopharma.pdf",
+    "question": "What is the monthly cap on the consultant's hours?",
+    "reference_answer": "19",
+    "evidence": {
+      "pdf_page_index": 7,
+      "source_type": "text_layer",
+      "text": "of $400 per hour (19 hours cap monthly;"
+    }
+  },
+  {
+    "id": "cuad_kiromicbiopharma_03",
+    "pdf": "samples/public/cuad_kiromicbiopharma.pdf",
+    "question": "Which state's laws govern this agreement?",
+    "reference_answer": "Texas",
+    "evidence": {
+      "pdf_page_index": 4,
+      "source_type": "text_layer",
+      "text": "by the laws of the state of texas"
+    }
+  },
+  {
+    "id": "cuad_kiromicbiopharma_04",
+    "pdf": "samples/public/cuad_kiromicbiopharma.pdf",
+    "question": "On what date was this agreement made?",
+    "reference_answer": "July 20, 2018",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "texas 77054 t: 832.968.4888 consulting agreement july 20, 2018"
+    }
+  },
+  {
+    "id": "cuad_kiromicbiopharma_05",
+    "pdf": "samples/public/cuad_kiromicbiopharma.pdf",
+    "question": "What insurance does this agreement require?",
+    "reference_answer": null,
+    "evidence": null
+  },
+  {
+    "id": "cuad_kubient_01",
+    "pdf": "samples/public/cuad_kubient.pdf",
+    "question": "How long is the initial term of the agreement?",
+    "reference_answer": "One (1)",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "shall be one (1) year from the effective"
+    }
+  },
+  {
+    "id": "cuad_kubient_02",
+    "pdf": "samples/public/cuad_kubient.pdf",
+    "question": "For how long does the agreement automatically renew?",
+    "reference_answer": "One (1)",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "automatically renew for additional 1-year terms unless earlier"
+    }
+  },
+  {
+    "id": "cuad_kubient_03",
+    "pdf": "samples/public/cuad_kubient.pdf",
+    "question": "How many days of notice are needed to end the agreement after the initial term?",
+    "reference_answer": "Ninety (90)",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "term upon ninety (90) days written notice to"
+    }
+  },
+  {
+    "id": "cuad_kubient_04",
+    "pdf": "samples/public/cuad_kubient.pdf",
+    "question": "Which state's laws govern this agreement?",
+    "reference_answer": "Delaware",
+    "evidence": {
+      "pdf_page_index": 4,
+      "source_type": "text_layer",
+      "text": "by the laws of the state of delaware"
+    }
+  },
+  {
+    "id": "cuad_kubient_05",
+    "pdf": "samples/public/cuad_kubient.pdf",
+    "question": "On what date was this agreement made?",
+    "reference_answer": "February 5, 2020",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "\"agreement\"), dated as of the 5th day of february, 2020"
+    }
+  },
+  {
+    "id": "cuad_kubient_06",
+    "pdf": "samples/public/cuad_kubient.pdf",
+    "question": "Which company holds the source code in escrow?",
+    "reference_answer": null,
+    "evidence": null
+  },
+  {
+    "id": "cuad_legacytechnologyholdin_01",
+    "pdf": "samples/public/cuad_legacytechnologyholdin.pdf",
+    "question": "How long is the term of the distributor agreement?",
+    "reference_answer": "Two (2)",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "this agreement shall be two (2) years from"
+    }
+  },
+  {
+    "id": "cuad_legacytechnologyholdin_02",
+    "pdf": "samples/public/cuad_legacytechnologyholdin.pdf",
+    "question": "How much product liability insurance does Envision carry per occurrence?",
+    "reference_answer": "$2 million",
+    "evidence": {
+      "pdf_page_index": 2,
+      "source_type": "text_layer",
+      "text": "not less than $2 million per occurrence and"
+    }
+  },
+  {
+    "id": "cuad_legacytechnologyholdin_03",
+    "pdf": "samples/public/cuad_legacytechnologyholdin.pdf",
+    "question": "How long does Envision have to use up its inventory after termination?",
+    "reference_answer": "Eighteen (18)",
+    "evidence": {
+      "pdf_page_index": 2,
+      "source_type": "text_layer",
+      "text": "shall have eighteen (18) months to exhaust any"
+    }
+  },
+  {
+    "id": "cuad_legacytechnologyholdin_04",
+    "pdf": "samples/public/cuad_legacytechnologyholdin.pdf",
+    "question": "Which state's laws govern this agreement?",
+    "reference_answer": "Colorado",
+    "evidence": {
+      "pdf_page_index": 3,
+      "source_type": "text_layer",
+      "text": "with the laws of the state of colorado"
+    }
+  },
+  {
+    "id": "cuad_legacytechnologyholdin_05",
+    "pdf": "samples/public/cuad_legacytechnologyholdin.pdf",
+    "question": "In which city does arbitration take place?",
+    "reference_answer": null,
+    "evidence": null
+  },
+  {
+    "id": "cuad_lifewayfoodsinc_01",
+    "pdf": "samples/public/cuad_lifewayfoodsinc.pdf",
+    "question": "How much royalty does Lifeway pay for each product sold?",
+    "reference_answer": "$0.02",
+    "evidence": {
+      "pdf_page_index": 2,
+      "source_type": "text_layer",
+      "text": "(the \"royalty\") equal to $0.02 for each lifeway"
+    }
+  },
+  {
+    "id": "cuad_lifewayfoodsinc_02",
+    "pdf": "samples/public/cuad_lifewayfoodsinc.pdf",
+    "question": "For which type of product must the individual not advertise for other companies?",
+    "reference_answer": "Kefir",
+    "evidence": {
+      "pdf_page_index": 2,
+      "source_type": "text_layer",
+      "text": "in any medium for any other kefir product,"
+    }
+  },
+  {
+    "id": "cuad_lifewayfoodsinc_03",
+    "pdf": "samples/public/cuad_lifewayfoodsinc.pdf",
+    "question": "Which state's laws govern this agreement?",
+    "reference_answer": "Illinois",
+    "evidence": {
+      "pdf_page_index": 3,
+      "source_type": "text_layer",
+      "text": "with the laws of the state of illinois"
+    }
+  },
+  {
+    "id": "cuad_lifewayfoodsinc_04",
+    "pdf": "samples/public/cuad_lifewayfoodsinc.pdf",
+    "question": "On what date was this agreement made?",
+    "reference_answer": "March 14, 2016",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "agreement (\"agreement\") is made this 14th day of march, 2016"
+    }
+  },
+  {
+    "id": "cuad_linkpluscorp_01",
+    "pdf": "samples/public/cuad_linkpluscorp.pdf",
+    "question": "What percentage of gross proceeds does LKPL pay Axiometric for product sales?",
+    "reference_answer": "Five (5)",
+    "evidence": {
+      "pdf_page_index": 4,
+      "source_type": "text_layer",
+      "text": "higher of: a) five-percent (5%) of the gross"
+    }
+  },
+  {
+    "id": "cuad_linkpluscorp_02",
+    "pdf": "samples/public/cuad_linkpluscorp.pdf",
+    "question": "Within how many days must the payor pay a deficiency after the invoice?",
+    "reference_answer": "Fifteen (15)",
+    "evidence": {
+      "pdf_page_index": 5,
+      "source_type": "text_layer",
+      "text": "deficiency within fifteen (15) days from the time"
+    }
+  },
+  {
+    "id": "cuad_linkpluscorp_03",
+    "pdf": "samples/public/cuad_linkpluscorp.pdf",
+    "question": "How much notice must Axiometric give to end the office space license?",
+    "reference_answer": "Two (2)",
+    "evidence": {
+      "pdf_page_index": 2,
+      "source_type": "text_layer",
+      "text": "space at any time upon two weeks notice."
+    }
+  },
+  {
+    "id": "cuad_linkpluscorp_04",
+    "pdf": "samples/public/cuad_linkpluscorp.pdf",
+    "question": "Within how many years must a legal action be started after its cause arises?",
+    "reference_answer": "One (1)",
+    "evidence": {
+      "pdf_page_index": 6,
+      "source_type": "text_layer",
+      "text": "more than one (1) year after the cause"
+    }
+  },
+  {
+    "id": "cuad_linkpluscorp_05",
+    "pdf": "samples/public/cuad_linkpluscorp.pdf",
+    "question": "To which company does LKPL have the exclusive right to sell AMR product suites?",
+    "reference_answer": "Datamatic",
+    "evidence": {
+      "pdf_page_index": 3,
+      "source_type": "text_layer",
+      "text": "product suites to datamatic ltd, a plano tx"
+    }
+  },
+  {
+    "id": "cuad_linkpluscorp_06",
+    "pdf": "samples/public/cuad_linkpluscorp.pdf",
+    "question": "How many days does LKPL have to respond to an RFM?",
+    "reference_answer": "Thirty (30)",
+    "evidence": {
+      "pdf_page_index": 4,
+      "source_type": "text_layer",
+      "text": "rfm within thirty (30) days, or cannot provide"
+    }
+  },
+  {
+    "id": "cuad_linkpluscorp_07",
+    "pdf": "samples/public/cuad_linkpluscorp.pdf",
+    "question": "Which state's laws govern this agreement?",
+    "reference_answer": "Maryland",
+    "evidence": {
+      "pdf_page_index": 6,
+      "source_type": "text_layer",
+      "text": "with the laws of the state of maryland"
+    }
+  },
+  {
+    "id": "cuad_linkpluscorp_08",
+    "pdf": "samples/public/cuad_linkpluscorp.pdf",
+    "question": "On what date was this agreement made?",
+    "reference_answer": "July 15, 2005",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "exhibit 10.1 affliate agreement dated july 15, 2005"
+    }
+  },
+  {
+    "id": "cuad_linkpluscorp_09",
+    "pdf": "samples/public/cuad_linkpluscorp.pdf",
+    "question": "In which city does arbitration take place?",
+    "reference_answer": null,
+    "evidence": null
+  },
+  {
+    "id": "cuad_martinmidstreampartner_01",
+    "pdf": "samples/public/cuad_martinmidstreampartner.pdf",
+    "question": "How long is the initial term of the transportation agreement?",
+    "reference_answer": "Three (3)",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "shall be for 3 years (the “initial term”)"
+    }
+  },
+  {
+    "id": "cuad_martinmidstreampartner_02",
+    "pdf": "samples/public/cuad_martinmidstreampartner.pdf",
+    "question": "For how long does the agreement renew each time?",
+    "reference_answer": "One (1)",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "renew for successive one year terms (each a"
+    }
+  },
+  {
+    "id": "cuad_martinmidstreampartner_03",
+    "pdf": "samples/public/cuad_martinmidstreampartner.pdf",
+    "question": "How much pollution insurance must the owner maintain?",
+    "reference_answer": "$500,000,000",
+    "evidence": {
+      "pdf_page_index": 4,
+      "source_type": "text_layer",
+      "text": "coverage for sudden and accidental pollution of $500,000,000."
+    }
+  },
+  {
+    "id": "cuad_martinmidstreampartner_04",
+    "pdf": "samples/public/cuad_martinmidstreampartner.pdf",
+    "question": "Which state's laws govern this agreement?",
+    "reference_answer": "Texas",
+    "evidence": {
+      "pdf_page_index": 2,
+      "source_type": "text_layer",
+      "text": "with the laws of the state of texas"
+    }
+  },
+  {
+    "id": "cuad_martinmidstreampartner_05",
+    "pdf": "samples/public/cuad_martinmidstreampartner.pdf",
+    "question": "On what date was this agreement made?",
+    "reference_answer": "December 23, 2003",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "(this “agreement”) is executed this 23rd day of december, 2003"
+    }
+  },
+  {
+    "id": "cuad_martinmidstreampartner_06",
+    "pdf": "samples/public/cuad_martinmidstreampartner.pdf",
+    "question": "Which company holds the source code in escrow?",
+    "reference_answer": null,
+    "evidence": null
+  },
+  {
+    "id": "cuad_medalistdiversifiedrei_01",
+    "pdf": "samples/public/cuad_medalistdiversifiedrei.pdf",
+    "question": "How long is the first term of the consulting agreement?",
+    "reference_answer": "Twelve (12)",
+    "evidence": {
+      "pdf_page_index": 8,
+      "source_type": "text_layer",
+      "text": "twelve (12) months from the date of the"
+    }
+  },
+  {
+    "id": "cuad_medalistdiversifiedrei_02",
+    "pdf": "samples/public/cuad_medalistdiversifiedrei.pdf",
+    "question": "How many days of written notice must the consultant give to end the agreement?",
+    "reference_answer": "Ninety (90)",
+    "evidence": {
+      "pdf_page_index": 4,
+      "source_type": "text_layer",
+      "text": "ninety (90) days following the date the company"
+    }
+  },
+  {
+    "id": "cuad_medalistdiversifiedrei_03",
+    "pdf": "samples/public/cuad_medalistdiversifiedrei.pdf",
+    "question": "How large is the termination fee after a change of control?",
+    "reference_answer": "Twelve (12)",
+    "evidence": {
+      "pdf_page_index": 5,
+      "source_type": "text_layer",
+      "text": "equal to twelve (12) months compensation hereunder at"
+    }
+  },
+  {
+    "id": "cuad_medalistdiversifiedrei_04",
+    "pdf": "samples/public/cuad_medalistdiversifiedrei.pdf",
+    "question": "Which state's laws govern this agreement?",
+    "reference_answer": "Virginia",
+    "evidence": {
+      "pdf_page_index": 6,
+      "source_type": "text_layer",
+      "text": "to the laws of the commonwealth of virginia"
+    }
+  },
+  {
+    "id": "cuad_medalistdiversifiedrei_05",
+    "pdf": "samples/public/cuad_medalistdiversifiedrei.pdf",
+    "question": "On what date was this agreement made?",
+    "reference_answer": "March 1, 2020",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "(“agreement”) effective as of this 1st day of march 2020"
+    }
+  },
+  {
+    "id": "cuad_medalistdiversifiedrei_06",
+    "pdf": "samples/public/cuad_medalistdiversifiedrei.pdf",
+    "question": "In which city does arbitration take place?",
+    "reference_answer": null,
+    "evidence": null
+  },
+  {
+    "id": "cuad_meritlifeinsuranceco_01",
+    "pdf": "samples/public/cuad_meritlifeinsuranceco.pdf",
+    "question": "What is the minimum general liability insurance coverage for the contractor?",
+    "reference_answer": "$1,000,000",
+    "evidence": {
+      "pdf_page_index": 9,
+      "source_type": "text_layer",
+      "text": "least one million dollars ($1,000,000) and professional errors"
+    }
+  },
+  {
+    "id": "cuad_meritlifeinsuranceco_02",
+    "pdf": "samples/public/cuad_meritlifeinsuranceco.pdf",
+    "question": "How many days of notice end the agreement when no statement of work is open?",
+    "reference_answer": "Fifteen (15)",
+    "evidence": {
+      "pdf_page_index": 7,
+      "source_type": "text_layer",
+      "text": "reason upon fifteen (15) days advance notice to"
+    }
+  },
+  {
+    "id": "cuad_meritlifeinsuranceco_03",
+    "pdf": "samples/public/cuad_meritlifeinsuranceco.pdf",
+    "question": "What is the contractor's maximum liability to the company?",
+    "reference_answer": "The amount of fees paid to contractor",
+    "evidence": {
+      "pdf_page_index": 7,
+      "source_type": "text_layer",
+      "text": "the amount of fees paid to contractor for"
+    }
+  },
+  {
+    "id": "cuad_midwestenergyemissions_01",
+    "pdf": "samples/public/cuad_midwestenergyemissions.pdf",
+    "question": "How long is the initial term of the agreement?",
+    "reference_answer": "Two (2)",
+    "evidence": {
+      "pdf_page_index": 4,
+      "source_type": "text_layer",
+      "text": "for an initial term of two (2) years."
+    }
+  },
+  {
+    "id": "cuad_midwestenergyemissions_02",
+    "pdf": "samples/public/cuad_midwestenergyemissions.pdf",
+    "question": "How many preferred shares does the company issue to YGP?",
+    "reference_answer": "16,200 shares",
+    "evidence": {
+      "pdf_page_index": 2,
+      "source_type": "text_layer",
+      "text": "issue to ygp 16,200 shares of its series"
+    }
+  },
+  {
+    "id": "cuad_midwestenergyemissions_03",
+    "pdf": "samples/public/cuad_midwestenergyemissions.pdf",
+    "question": "How many days of notice must the company give to end the agreement?",
+    "reference_answer": "Ten (10)",
+    "evidence": {
+      "pdf_page_index": 4,
+      "source_type": "text_layer",
+      "text": "giving content provider ten (10) days advance notice"
+    }
+  },
+  {
+    "id": "cuad_midwestenergyemissions_04",
+    "pdf": "samples/public/cuad_midwestenergyemissions.pdf",
+    "question": "What is the maximum amount of liability under this agreement?",
+    "reference_answer": "$31,200.00",
+    "evidence": {
+      "pdf_page_index": 8,
+      "source_type": "text_layer",
+      "text": "is limited to, and shall not exceed $31,200.00."
+    }
+  },
+  {
+    "id": "cuad_midwestenergyemissions_05",
+    "pdf": "samples/public/cuad_midwestenergyemissions.pdf",
+    "question": "On what date was this agreement made?",
+    "reference_answer": "June 2, 2008",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "is made as of this 2nd day of june, 2008"
+    }
+  },
+  {
+    "id": "cuad_midwestenergyemissions_06",
+    "pdf": "samples/public/cuad_midwestenergyemissions.pdf",
+    "question": "What insurance does this agreement require?",
+    "reference_answer": null,
+    "evidence": null
+  },
+  {
+    "id": "cuad_mjbiotech_01",
+    "pdf": "samples/public/cuad_mjbiotech.pdf",
+    "question": "When does the joint venture end?",
+    "reference_answer": "November 30th, 2019",
+    "evidence": {
+      "pdf_page_index": 2,
+      "source_type": "text_layer",
+      "text": "2018 and ending november 30th, 2019 or as"
+    }
+  },
+  {
+    "id": "cuad_mjbiotech_02",
+    "pdf": "samples/public/cuad_mjbiotech.pdf",
+    "question": "How many audits per fiscal year can the participants require at most?",
+    "reference_answer": "One (1)",
+    "evidence": {
+      "pdf_page_index": 5,
+      "source_type": "text_layer",
+      "text": "than one (1) audit will be required by"
+    }
+  },
+  {
+    "id": "cuad_mjbiotech_03",
+    "pdf": "samples/public/cuad_mjbiotech.pdf",
+    "question": "How many business days of notice must a participant give before withdrawing?",
+    "reference_answer": "Thirty (30)",
+    "evidence": {
+      "pdf_page_index": 7,
+      "source_type": "text_layer",
+      "text": "at least thirty (30) business days prior to"
+    }
+  },
+  {
+    "id": "cuad_mjbiotech_04",
+    "pdf": "samples/public/cuad_mjbiotech.pdf",
+    "question": "On what date was this agreement made?",
+    "reference_answer": "November 27, 2018",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "made and entered into this 27th day of november 2018"
+    }
+  },
+  {
+    "id": "cuad_moelis_01",
+    "pdf": "samples/public/cuad_moelis.pdf",
+    "question": "How long is the initial term of the strategic alliance?",
+    "reference_answer": "Three (3)",
+    "evidence": {
+      "pdf_page_index": 19,
+      "source_type": "text_layer",
+      "text": "continue for three (3) years, subject to the"
+    }
+  },
+  {
+    "id": "cuad_moelis_02",
+    "pdf": "samples/public/cuad_moelis.pdf",
+    "question": "How much notice is needed to terminate during a renewed term?",
+    "reference_answer": "Six (6)",
+    "evidence": {
+      "pdf_page_index": 20,
+      "source_type": "text_layer",
+      "text": "party on six (6) months prior notice that"
+    }
+  },
+  {
+    "id": "cuad_moelis_03",
+    "pdf": "samples/public/cuad_moelis.pdf",
+    "question": "In which country must Moelis Holdings not open an office?",
+    "reference_answer": "Japan",
+    "evidence": {
+      "pdf_page_index": 16,
+      "source_type": "text_layer",
+      "text": "open an office in japan conducting covered businesses"
+    }
+  },
+  {
+    "id": "cuad_moelis_04",
+    "pdf": "samples/public/cuad_moelis.pdf",
+    "question": "On what date was this agreement made?",
+    "reference_answer": "December 27, 2011",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "& company holdings gp llc dated december 27, 2011"
+    }
+  },
+  {
+    "id": "cuad_morganstanleydirectlen_01",
+    "pdf": "samples/public/cuad_morganstanleydirectlen.pdf",
+    "question": "How long does the trademark license continue?",
+    "reference_answer": "In perpetuity",
+    "evidence": {
+      "pdf_page_index": 2,
+      "source_type": "text_layer",
+      "text": "date and continues in perpetuity, unless termination occurs"
+    }
+  },
+  {
+    "id": "cuad_mossimoinc_01",
+    "pdf": "samples/public/cuad_mossimoinc.pdf",
+    "question": "When does the contract period conclude?",
+    "reference_answer": "December 31, 2003",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "2000 and concluding december 31, 2003, unless terminated"
+    }
+  },
+  {
+    "id": "cuad_mossimoinc_02",
+    "pdf": "samples/public/cuad_mossimoinc.pdf",
+    "question": "How much of the license fee is unearned if Duval misses the minimum performance requirements?",
+    "reference_answer": "$375,000",
+    "evidence": {
+      "pdf_page_index": 2,
+      "source_type": "text_layer",
+      "text": "for a contract year, $375,000 of the additional"
+    }
+  },
+  {
+    "id": "cuad_mossimoinc_03",
+    "pdf": "samples/public/cuad_mossimoinc.pdf",
+    "question": "What is the minimum limit of the liability insurance?",
+    "reference_answer": "Three million dollars ($3,000,000)",
+    "evidence": {
+      "pdf_page_index": 4,
+      "source_type": "text_layer",
+      "text": "less than three million dollars ($3,000,000) and naming"
+    }
+  },
+  {
+    "id": "cuad_mossimoinc_04",
+    "pdf": "samples/public/cuad_mossimoinc.pdf",
+    "question": "By what date must an unearned license fee be paid back?",
+    "reference_answer": "January 31st of the following year",
+    "evidence": {
+      "pdf_page_index": 2,
+      "source_type": "text_layer",
+      "text": "then january 31st of the following year. in"
+    }
+  },
+  {
+    "id": "cuad_mossimoinc_05",
+    "pdf": "samples/public/cuad_mossimoinc.pdf",
+    "question": "On what date was this agreement made?",
+    "reference_answer": "January 1, 2000",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "entered into as of this 1st day of january, 2000"
+    }
+  },
+  {
+    "id": "cuad_mossimoinc_06",
+    "pdf": "samples/public/cuad_mossimoinc.pdf",
+    "question": "Which company holds the source code in escrow?",
+    "reference_answer": null,
+    "evidence": null
+  },
+  {
+    "id": "cuad_mtitechnologycorp_01",
+    "pdf": "samples/public/cuad_mtitechnologycorp.pdf",
+    "question": "How long is the initial term of the reseller agreement?",
+    "reference_answer": "One (1)",
+    "evidence": {
+      "pdf_page_index": 6,
+      "source_type": "text_layer",
+      "text": "period of one (1) year from the effective"
+    }
+  },
+  {
+    "id": "cuad_mtitechnologycorp_02",
+    "pdf": "samples/public/cuad_mtitechnologycorp.pdf",
+    "question": "How many days of notice end the agreement without cause?",
+    "reference_answer": "Sixty (60)",
+    "evidence": {
+      "pdf_page_index": 2,
+      "source_type": "text_layer",
+      "text": "cause upon sixty (60) days prior written notice"
+    }
+  },
+  {
+    "id": "cuad_mtitechnologycorp_03",
+    "pdf": "samples/public/cuad_mtitechnologycorp.pdf",
+    "question": "What insurance does this agreement require?",
+    "reference_answer": null,
+    "evidence": null
+  },
+  {
+    "id": "cuad_nmfslfiinc_01",
+    "pdf": "samples/public/cuad_nmfslfiinc.pdf",
+    "question": "For how long after termination must the licensee say it no longer uses the licensed mark?",
+    "reference_answer": "Twenty-four (24)",
+    "evidence": {
+      "pdf_page_index": 3,
+      "source_type": "text_layer",
+      "text": "for twenty-four (24) months following termination of this"
+    }
+  },
+  {
+    "id": "cuad_nmfslfiinc_02",
+    "pdf": "samples/public/cuad_nmfslfiinc.pdf",
+    "question": "In which city does arbitration take place?",
+    "reference_answer": null,
+    "evidence": null
+  },
+  {
+    "id": "cuad_ofgbancorp_01",
+    "pdf": "samples/public/cuad_ofgbancorp.pdf",
+    "question": "On what date does the initial term end?",
+    "reference_answer": "November 30, 2014",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "and end on november 30, 2014 (the “initial"
+    }
+  },
+  {
+    "id": "cuad_ofgbancorp_02",
+    "pdf": "samples/public/cuad_ofgbancorp.pdf",
+    "question": "For how long does the agreement automatically renew?",
+    "reference_answer": "Twelve (12)",
+    "evidence": {
+      "pdf_page_index": 2,
+      "source_type": "text_layer",
+      "text": "(including pricing terms) for one (1) twelve-month period."
+    }
+  },
+  {
+    "id": "cuad_ofgbancorp_03",
+    "pdf": "samples/public/cuad_ofgbancorp.pdf",
+    "question": "Within how many years must a lawsuit be brought?",
+    "reference_answer": "Two (2)",
+    "evidence": {
+      "pdf_page_index": 9,
+      "source_type": "text_layer",
+      "text": "this agreement, after two(2) years from the date"
+    }
+  },
+  {
+    "id": "cuad_ofgbancorp_04",
+    "pdf": "samples/public/cuad_ofgbancorp.pdf",
+    "question": "On what date was this agreement made?",
+    "reference_answer": "January 26, 2007",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "is made as of the 26 day of january, 2007"
+    }
+  },
+  {
+    "id": "cuad_ofgbancorp_05",
+    "pdf": "samples/public/cuad_ofgbancorp.pdf",
+    "question": "Which company holds the source code in escrow?",
+    "reference_answer": null,
+    "evidence": null
+  },
+  {
+    "id": "cuad_ominto_01",
+    "pdf": "samples/public/cuad_ominto.pdf",
+    "question": "How long is the initial term of the reseller agreement?",
+    "reference_answer": "One (1)",
+    "evidence": {
+      "pdf_page_index": 2,
+      "source_type": "text_layer",
+      "text": "a period of 1 year after the effective"
+    }
+  },
+  {
+    "id": "cuad_ominto_02",
+    "pdf": "samples/public/cuad_ominto.pdf",
+    "question": "What percentage of the price of each portal does Medianet send to the member provider?",
+    "reference_answer": "Twenty (20)",
+    "evidence": {
+      "pdf_page_index": 5,
+      "source_type": "text_layer",
+      "text": "to member provider 20% of the price of"
+    }
+  },
+  {
+    "id": "cuad_ominto_03",
+    "pdf": "samples/public/cuad_ominto.pdf",
+    "question": "How many days of notice end the agreement during a renewed term?",
+    "reference_answer": "Sixty (60)",
+    "evidence": {
+      "pdf_page_index": 2,
+      "source_type": "text_layer",
+      "text": "terminate the agreement on 60-days written notice during"
+    }
+  },
+  {
+    "id": "cuad_ominto_04",
+    "pdf": "samples/public/cuad_ominto.pdf",
+    "question": "Which state's laws govern this agreement?",
+    "reference_answer": "Florida",
+    "evidence": {
+      "pdf_page_index": 3,
+      "source_type": "text_layer",
+      "text": "law. the laws of the state of florida"
+    }
+  },
+  {
+    "id": "cuad_ominto_05",
+    "pdf": "samples/public/cuad_ominto.pdf",
+    "question": "On what date was this agreement made?",
+    "reference_answer": "March 19, 2004",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "entered into as of the 19 day of march, 2004"
+    }
+  },
+  {
+    "id": "cuad_pandiontherapeuticshol_01",
+    "pdf": "samples/public/cuad_pandiontherapeuticshol.pdf",
+    "question": "How long does the consultation period last?",
+    "reference_answer": "Four (4)",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "shall continue until the four-year anniversary of the"
+    }
+  },
+  {
+    "id": "cuad_pandiontherapeuticshol_02",
+    "pdf": "samples/public/cuad_pandiontherapeuticshol.pdf",
+    "question": "How much notice must the consultant give to end the consultation period?",
+    "reference_answer": "Thirty (30)",
+    "evidence": {
+      "pdf_page_index": 2,
+      "source_type": "text_layer",
+      "text": "any time upon thirty (30) days’ written notice."
+    }
+  },
+  {
+    "id": "cuad_pandiontherapeuticshol_03",
+    "pdf": "samples/public/cuad_pandiontherapeuticshol.pdf",
+    "question": "On what date was this agreement made?",
+    "reference_answer": "March 27, 2017",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "agreement (the “agreement”), made this 27th day of march, 2017"
+    }
+  },
+  {
+    "id": "cuad_pandiontherapeuticshol_04",
+    "pdf": "samples/public/cuad_pandiontherapeuticshol.pdf",
+    "question": "In which city does arbitration take place?",
+    "reference_answer": null,
+    "evidence": null
+  },
+  {
+    "id": "cuad_performancesportsbrand_01",
+    "pdf": "samples/public/cuad_performancesportsbrand.pdf",
+    "question": "On what date does the contract period with North end?",
+    "reference_answer": "December 31, 2012",
+    "evidence": {
+      "pdf_page_index": 3,
+      "source_type": "text_layer",
+      "text": "from february 21, 2011 through december 31, 2012."
+    }
+  },
+  {
+    "id": "cuad_performancesportsbrand_02",
+    "pdf": "samples/public/cuad_performancesportsbrand.pdf",
+    "question": "What royalty percentage does North receive on company product sales?",
+    "reference_answer": "One (1)",
+    "evidence": {
+      "pdf_page_index": 6,
+      "source_type": "text_layer",
+      "text": "north a one percent (1%) royalty on all"
+    }
+  },
+  {
+    "id": "cuad_performancesportsbrand_03",
+    "pdf": "samples/public/cuad_performancesportsbrand.pdf",
+    "question": "What rating must the insurance company have?",
+    "reference_answer": "A++",
+    "evidence": {
+      "pdf_page_index": 9,
+      "source_type": "text_layer",
+      "text": "has a rating of a++ (per am best),"
+    }
+  },
+  {
+    "id": "cuad_performancesportsbrand_04",
+    "pdf": "samples/public/cuad_performancesportsbrand.pdf",
+    "question": "For how long after the agreement ends must the books and records be kept?",
+    "reference_answer": "Two (2)",
+    "evidence": {
+      "pdf_page_index": 6,
+      "source_type": "text_layer",
+      "text": "for a two (2) year period following the"
+    }
+  },
+  {
+    "id": "cuad_performancesportsbrand_05",
+    "pdf": "samples/public/cuad_performancesportsbrand.pdf",
+    "question": "Which state's laws govern this agreement?",
+    "reference_answer": "Florida",
+    "evidence": {
+      "pdf_page_index": 10,
+      "source_type": "text_layer",
+      "text": "under the laws of the state of florida"
+    }
+  },
+  {
+    "id": "cuad_performancesportsbrand_06",
+    "pdf": "samples/public/cuad_performancesportsbrand.pdf",
+    "question": "In which city does arbitration take place?",
+    "reference_answer": null,
+    "evidence": null
+  },
+  {
+    "id": "cuad_pfhospitalitygroupinc_01",
+    "pdf": "samples/public/cuad_pfhospitalitygroupinc.pdf",
+    "question": "How many years from the agreement date does the franchise agreement expire?",
+    "reference_answer": "Ten (10)",
+    "evidence": {
+      "pdf_page_index": 6,
+      "source_type": "text_layer",
+      "text": "expires ten (10) years from the agreement date"
+    }
+  },
+  {
+    "id": "cuad_pfhospitalitygroupinc_02",
+    "pdf": "samples/public/cuad_pfhospitalitygroupinc.pdf",
+    "question": "How many additional terms can the franchise continue for?",
+    "reference_answer": "Two (2)",
+    "evidence": {
+      "pdf_page_index": 6,
+      "source_type": "text_layer",
+      "text": "with us for two (2) additional terms of"
+    }
+  },
+  {
+    "id": "cuad_pfhospitalitygroupinc_03",
+    "pdf": "samples/public/cuad_pfhospitalitygroupinc.pdf",
+    "question": "How much must be spent at minimum on grand opening advertising?",
+    "reference_answer": "$12,000",
+    "evidence": {
+      "pdf_page_index": 24,
+      "source_type": "text_layer",
+      "text": "date, spending an amount not less than $12,000."
+    }
+  },
+  {
+    "id": "cuad_pfhospitalitygroupinc_04",
+    "pdf": "samples/public/cuad_pfhospitalitygroupinc.pdf",
+    "question": "How many days of notice end the right to serve a major account customer?",
+    "reference_answer": "Thirty (30)",
+    "evidence": {
+      "pdf_page_index": 16,
+      "source_type": "text_layer",
+      "text": "you at least 30 days’ prior written notice,"
+    }
+  },
+  {
+    "id": "cuad_pfhospitalitygroupinc_05",
+    "pdf": "samples/public/cuad_pfhospitalitygroupinc.pdf",
+    "question": "Which state's laws govern this agreement?",
+    "reference_answer": "Florida",
+    "evidence": {
+      "pdf_page_index": 38,
+      "source_type": "text_layer",
+      "text": "with the laws of the state of florida"
+    }
+  },
+  {
+    "id": "cuad_phoenixnewmedialtd_01",
+    "pdf": "samples/public/cuad_phoenixnewmedialtd.pdf",
+    "question": "How long is the term of the agreement?",
+    "reference_answer": "Five (5)",
+    "evidence": {
+      "pdf_page_index": 8,
+      "source_type": "text_layer",
+      "text": "term of five (5) years commencing as of"
+    }
+  },
+  {
+    "id": "cuad_phoenixnewmedialtd_02",
+    "pdf": "samples/public/cuad_phoenixnewmedialtd.pdf",
+    "question": "On what date was this agreement made?",
+    "reference_answer": "November 24, 2009",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "tianying jiuzhou network technology co., ltd. november 24, 2009"
+    }
+  },
+  {
+    "id": "cuad_rareelementresourceslt_01",
+    "pdf": "samples/public/cuad_rareelementresourceslt.pdf",
+    "question": "Which company holds the source code in escrow?",
+    "reference_answer": null,
+    "evidence": null
+  },
+  {
+    "id": "cuad_sightlife_01",
+    "pdf": "samples/public/cuad_sightlife.pdf",
+    "question": "How many months does the agreement continue after the effective date?",
+    "reference_answer": "Thirty-six (36)",
+    "evidence": {
+      "pdf_page_index": 10,
+      "source_type": "text_layer",
+      "text": "effect for thirty six (36) months following the"
+    }
+  },
+  {
+    "id": "cuad_sightlife_02",
+    "pdf": "samples/public/cuad_sightlife.pdf",
+    "question": "To whom must Surgical deliver its work product after termination?",
+    "reference_answer": "Imprimis",
+    "evidence": {
+      "pdf_page_index": 3,
+      "source_type": "text_layer",
+      "text": "surgical shall deliver to imprimis all work product,"
+    }
+  },
+  {
+    "id": "cuad_sightlife_03",
+    "pdf": "samples/public/cuad_sightlife.pdf",
+    "question": "Which company holds the source code in escrow?",
+    "reference_answer": null,
+    "evidence": null
+  },
+  {
+    "id": "cuad_simplicityesportsgamin_01",
+    "pdf": "samples/public/cuad_simplicityesportsgamin.pdf",
+    "question": "How many centres must the franchisee set up at least?",
+    "reference_answer": "Six (6)",
+    "evidence": {
+      "pdf_page_index": 2,
+      "source_type": "text_layer",
+      "text": "an obligation to set up at least 6"
+    }
+  },
+  {
+    "id": "cuad_simplicityesportsgamin_02",
+    "pdf": "samples/public/cuad_simplicityesportsgamin.pdf",
+    "question": "What percentage of the capital expenditure can the franchisee receive as a sign-on fee?",
+    "reference_answer": "Five (5)",
+    "evidence": {
+      "pdf_page_index": 2,
+      "source_type": "text_layer",
+      "text": "entitled to receive, (i) 5% (five percent) of"
+    }
+  },
+  {
+    "id": "cuad_simplicityesportsgamin_03",
+    "pdf": "samples/public/cuad_simplicityesportsgamin.pdf",
+    "question": "Who can request the insurance policies that the franchisee must maintain?",
+    "reference_answer": "Franchisor",
+    "evidence": {
+      "pdf_page_index": 6,
+      "source_type": "text_layer",
+      "text": "may be requested by franchisor, subject to applicable"
+    }
+  },
+  {
+    "id": "cuad_simplicityesportsgamin_04",
+    "pdf": "samples/public/cuad_simplicityesportsgamin.pdf",
+    "question": "On what date was this agreement made?",
+    "reference_answer": "November 20, 2018",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "and entered into on the 20th day of november, 2018"
+    }
+  },
+  {
+    "id": "cuad_simplicityesportsgamin_05",
+    "pdf": "samples/public/cuad_simplicityesportsgamin.pdf",
+    "question": "In which city does arbitration take place?",
+    "reference_answer": null,
+    "evidence": null
+  },
+  {
+    "id": "cuad_soupmaninc_01",
+    "pdf": "samples/public/cuad_soupmaninc.pdf",
+    "question": "How many years after the effective date does the initial term expire?",
+    "reference_answer": "Ten (10)",
+    "evidence": {
+      "pdf_page_index": 8,
+      "source_type": "text_layer",
+      "text": "shall expire ten (10) years from the effective"
+    }
+  },
+  {
+    "id": "cuad_soupmaninc_02",
+    "pdf": "samples/public/cuad_soupmaninc.pdf",
+    "question": "How many additional terms can the franchisee renew for?",
+    "reference_answer": "Four (4)",
+    "evidence": {
+      "pdf_page_index": 8,
+      "source_type": "text_layer",
+      "text": "this agreement, for four (4) additional ten (10)"
+    }
+  },
+  {
+    "id": "cuad_soupmaninc_03",
+    "pdf": "samples/public/cuad_soupmaninc.pdf",
+    "question": "What percentage of the royalty fees from unit franchisees is paid as the performance royalty fee?",
+    "reference_answer": "Twenty-five (25)",
+    "evidence": {
+      "pdf_page_index": 9,
+      "source_type": "text_layer",
+      "text": "fee”) equal to twenty-five percent (25%) of aggregate"
+    }
+  },
+  {
+    "id": "cuad_soupmaninc_04",
+    "pdf": "samples/public/cuad_soupmaninc.pdf",
+    "question": "Within how many years must a claim about the agreement be started?",
+    "reference_answer": "Two (2)",
+    "evidence": {
+      "pdf_page_index": 44,
+      "source_type": "text_layer",
+      "text": "commenced within two (2) years from the occurrence"
+    }
+  },
+  {
+    "id": "cuad_soupmaninc_05",
+    "pdf": "samples/public/cuad_soupmaninc.pdf",
+    "question": "Within how many days after termination must liquidated damages be paid?",
+    "reference_answer": "Fifteen (15)",
+    "evidence": {
+      "pdf_page_index": 31,
+      "source_type": "text_layer",
+      "text": "us within fifteen (15) days after the effective"
+    }
+  },
+  {
+    "id": "cuad_sparklingspringwaterho_01",
+    "pdf": "samples/public/cuad_sparklingspringwaterho.pdf",
+    "question": "How long is the renewable maintenance term?",
+    "reference_answer": "One (1)",
+    "evidence": {
+      "pdf_page_index": 3,
+      "source_type": "text_layer",
+      "text": "a renewable one-year term commencing upon the maintenance"
+    }
+  },
+  {
+    "id": "cuad_sparklingspringwaterho_02",
+    "pdf": "samples/public/cuad_sparklingspringwaterho.pdf",
+    "question": "How many days after the acceptance period does Sparkling have to report deficiencies?",
+    "reference_answer": "Ten (10)",
+    "evidence": {
+      "pdf_page_index": 2,
+      "source_type": "text_layer",
+      "text": "deficiencies within ten (10) business days after the"
+    }
+  },
+  {
+    "id": "cuad_sparklingspringwaterho_03",
+    "pdf": "samples/public/cuad_sparklingspringwaterho.pdf",
+    "question": "How much notice must Sparkling give to end the agreement?",
+    "reference_answer": "Ninety (90)",
+    "evidence": {
+      "pdf_page_index": 5,
+      "source_type": "text_layer",
+      "text": "time upon ninety (90) calendar days written notice"
+    }
+  },
+  {
+    "id": "cuad_sparklingspringwaterho_04",
+    "pdf": "samples/public/cuad_sparklingspringwaterho.pdf",
+    "question": "What insurance does this agreement require?",
+    "reference_answer": null,
+    "evidence": null
+  },
+  {
+    "id": "cuad_stwresourcesholdingcor_01",
+    "pdf": "samples/public/cuad_stwresourcesholdingcor.pdf",
+    "question": "How long is the term of the agreement from the effective date?",
+    "reference_answer": "Thirty (30)",
+    "evidence": {
+      "pdf_page_index": 2,
+      "source_type": "text_layer",
+      "text": "term of thirty (30) years from the effective"
+    }
+  },
+  {
+    "id": "cuad_stwresourcesholdingcor_02",
+    "pdf": "samples/public/cuad_stwresourcesholdingcor.pdf",
+    "question": "What royalty percentage does STW pay COFS for water sold?",
+    "reference_answer": "Seventeen (17)",
+    "evidence": {
+      "pdf_page_index": 4,
+      "source_type": "text_layer",
+      "text": "cofs a seventeen percent (17%) royalty of the"
+    }
+  },
+  {
+    "id": "cuad_stwresourcesholdingcor_03",
+    "pdf": "samples/public/cuad_stwresourcesholdingcor.pdf",
+    "question": "Who must be listed as an additional insured on STW's insurance?",
+    "reference_answer": "COFS",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "to the agreement and shall list cofs as"
+    }
+  },
+  {
+    "id": "cuad_stwresourcesholdingcor_04",
+    "pdf": "samples/public/cuad_stwresourcesholdingcor.pdf",
+    "question": "Which state's laws govern this agreement?",
+    "reference_answer": "Texas",
+    "evidence": {
+      "pdf_page_index": 6,
+      "source_type": "text_layer",
+      "text": "by the laws of the state of texas"
+    }
+  },
+  {
+    "id": "cuad_teardropgolfco_01",
+    "pdf": "samples/public/cuad_teardropgolfco.pdf",
+    "question": "When does the endorsement agreement conclude?",
+    "reference_answer": "December 31, 1998",
+    "evidence": {
+      "pdf_page_index": 5,
+      "source_type": "text_layer",
+      "text": "three (3) years, concluding december 31, 1998. -"
+    }
+  },
+  {
+    "id": "cuad_teardropgolfco_02",
+    "pdf": "samples/public/cuad_teardropgolfco.pdf",
+    "question": "What is the minimum number of tournaments Ogle must play?",
+    "reference_answer": "Seventeen (17)",
+    "evidence": {
+      "pdf_page_index": 4,
+      "source_type": "text_layer",
+      "text": "to play a minimum of seventeen (17) u.s."
+    }
+  },
+  {
+    "id": "cuad_teardropgolfco_03",
+    "pdf": "samples/public/cuad_teardropgolfco.pdf",
+    "question": "What royalty percentage is paid on net sales of endorsed products?",
+    "reference_answer": "Ten (10)",
+    "evidence": {
+      "pdf_page_index": 3,
+      "source_type": "text_layer",
+      "text": "compensation of ten percent (10%) of the net"
+    }
+  },
+  {
+    "id": "cuad_teardropgolfco_04",
+    "pdf": "samples/public/cuad_teardropgolfco.pdf",
+    "question": "For how long after termination can the TPC books be inspected?",
+    "reference_answer": "Two (2)",
+    "evidence": {
+      "pdf_page_index": 4,
+      "source_type": "text_layer",
+      "text": "and until two (2) years after the termination"
+    }
+  },
+  {
+    "id": "cuad_teardropgolfco_05",
+    "pdf": "samples/public/cuad_teardropgolfco.pdf",
+    "question": "On what date was this agreement made?",
+    "reference_answer": "January 1, 1996",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "1st) day of january, 1996"
+    }
+  },
+  {
+    "id": "cuad_teardropgolfco_06",
+    "pdf": "samples/public/cuad_teardropgolfco.pdf",
+    "question": "In which city does arbitration take place?",
+    "reference_answer": null,
+    "evidence": null
+  },
+  {
+    "id": "cuad_theravancebiopharma_01",
+    "pdf": "samples/public/cuad_theravancebiopharma.pdf",
+    "question": "Which country's laws govern this agreement?",
+    "reference_answer": "England",
+    "evidence": {
+      "pdf_page_index": 13,
+      "source_type": "text_layer",
+      "text": "construed in accordance with the law of england"
+    }
+  },
+  {
+    "id": "cuad_todosmedicalltd_01",
+    "pdf": "samples/public/cuad_todosmedicalltd.pdf",
+    "question": "How long does the reseller agreement last from the first purchase order?",
+    "reference_answer": "Five (5)",
+    "evidence": {
+      "pdf_page_index": 8,
+      "source_type": "text_layer",
+      "text": "period of five (5) years from the reseller’s"
+    }
+  },
+  {
+    "id": "cuad_todosmedicalltd_02",
+    "pdf": "samples/public/cuad_todosmedicalltd.pdf",
+    "question": "For how long does the agreement renew at the end of each term?",
+    "reference_answer": "Two (2)",
+    "evidence": {
+      "pdf_page_index": 8,
+      "source_type": "text_layer",
+      "text": "an additional two (2) years unless one party"
+    }
+  },
+  {
+    "id": "cuad_todosmedicalltd_03",
+    "pdf": "samples/public/cuad_todosmedicalltd.pdf",
+    "question": "How long is Todos's warranty on each product after delivery?",
+    "reference_answer": "One (1)",
+    "evidence": {
+      "pdf_page_index": 6,
+      "source_type": "text_layer",
+      "text": "period of one (1) year from the date"
+    }
+  },
+  {
+    "id": "cuad_todosmedicalltd_04",
+    "pdf": "samples/public/cuad_todosmedicalltd.pdf",
+    "question": "Below what share of the annual milestone can Todos cancel the reseller's exclusivity?",
+    "reference_answer": "Fifty (50)",
+    "evidence": {
+      "pdf_page_index": 2,
+      "source_type": "text_layer",
+      "text": "sells less than 50% of any year’s annual"
+    }
+  },
+  {
+    "id": "cuad_todosmedicalltd_05",
+    "pdf": "samples/public/cuad_todosmedicalltd.pdf",
+    "question": "Which country's laws govern this agreement?",
+    "reference_answer": "Israel",
+    "evidence": {
+      "pdf_page_index": 10,
+      "source_type": "text_layer",
+      "text": "with the laws of the state of israel"
+    }
+  },
+  {
+    "id": "cuad_todosmedicalltd_06",
+    "pdf": "samples/public/cuad_todosmedicalltd.pdf",
+    "question": "On what date was this agreement made?",
+    "reference_answer": "December 20, 2018",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "made and entered into this 20th day of december 2018"
+    }
+  },
+  {
+    "id": "cuad_tomonlineinc_01",
+    "pdf": "samples/public/cuad_tomonlineinc.pdf",
+    "question": "How long is the initial term of the agreement?",
+    "reference_answer": "Five (5)",
+    "evidence": {
+      "pdf_page_index": 17,
+      "source_type": "text_layer",
+      "text": "a period of five years following the initial"
+    }
+  },
+  {
+    "id": "cuad_tomonlineinc_02",
+    "pdf": "samples/public/cuad_tomonlineinc.pdf",
+    "question": "For how long does the agreement continue after the initial term?",
+    "reference_answer": "Three (3)",
+    "evidence": {
+      "pdf_page_index": 17,
+      "source_type": "text_layer",
+      "text": "period of three (3) years, unless a party"
+    }
+  },
+  {
+    "id": "cuad_tomonlineinc_03",
+    "pdf": "samples/public/cuad_tomonlineinc.pdf",
+    "question": "What share of adjusted net revenue does Skype receive?",
+    "reference_answer": "Fifty (50)",
+    "evidence": {
+      "pdf_page_index": 15,
+      "source_type": "text_layer",
+      "text": "be entitled to receive 50% of all adjusted"
+    }
+  },
+  {
+    "id": "cuad_tomonlineinc_04",
+    "pdf": "samples/public/cuad_tomonlineinc.pdf",
+    "question": "How long is the non-competition period?",
+    "reference_answer": "Five (5)",
+    "evidence": {
+      "pdf_page_index": 19,
+      "source_type": "text_layer",
+      "text": "a period of five years (“non-competition period”) from"
+    }
+  },
+  {
+    "id": "cuad_tomonlineinc_05",
+    "pdf": "samples/public/cuad_tomonlineinc.pdf",
+    "question": "Which country's laws govern this agreement?",
+    "reference_answer": "England",
+    "evidence": {
+      "pdf_page_index": 26,
+      "source_type": "text_layer",
+      "text": "construed in accordance with the laws of england"
+    }
+  },
+  {
+    "id": "cuad_tomonlineinc_06",
+    "pdf": "samples/public/cuad_tomonlineinc.pdf",
+    "question": "On what date was this agreement made?",
+    "reference_answer": "August 22, 2005",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "“agreement”), entered into on the 22nd day of august 2005"
+    }
+  },
+  {
+    "id": "cuad_tomonlineinc_07",
+    "pdf": "samples/public/cuad_tomonlineinc.pdf",
+    "question": "In which city does arbitration take place?",
+    "reference_answer": null,
+    "evidence": null
+  },
+  {
+    "id": "cuad_tuniucorp_01",
+    "pdf": "samples/public/cuad_tuniucorp.pdf",
+    "question": "How often does Party B charge the service fee?",
+    "reference_answer": "Quarterly",
+    "evidence": {
+      "pdf_page_index": 3,
+      "source_type": "text_layer",
+      "text": "to charge, on a quarterly basis, the service"
+    }
+  },
+  {
+    "id": "cuad_tuniucorp_02",
+    "pdf": "samples/public/cuad_tuniucorp.pdf",
+    "question": "Which country's laws govern this agreement?",
+    "reference_answer": "China",
+    "evidence": {
+      "pdf_page_index": 5,
+      "source_type": "text_layer",
+      "text": "the laws of the people’s republic of china"
+    }
+  },
+  {
+    "id": "cuad_tuniucorp_03",
+    "pdf": "samples/public/cuad_tuniucorp.pdf",
+    "question": "On what date was this agreement made?",
+    "reference_answer": "January 24, 2014",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "(this “agreement”) is entered into on january 24, 2014"
+    }
+  },
+  {
+    "id": "cuad_tuniucorp_04",
+    "pdf": "samples/public/cuad_tuniucorp.pdf",
+    "question": "What insurance does this agreement require?",
+    "reference_answer": null,
+    "evidence": null
+  },
+  {
+    "id": "cuad_usioinc_01",
+    "pdf": "samples/public/cuad_usioinc.pdf",
+    "question": "How many days is the normal term of the affiliate agreement?",
+    "reference_answer": "180",
+    "evidence": {
+      "pdf_page_index": 4,
+      "source_type": "text_layer",
+      "text": "one hundred eighty days (180) from the date"
+    }
+  },
+  {
+    "id": "cuad_usioinc_02",
+    "pdf": "samples/public/cuad_usioinc.pdf",
+    "question": "How many days of notice stop the automatic renewal?",
+    "reference_answer": "Thirty (30)",
+    "evidence": {
+      "pdf_page_index": 4,
+      "source_type": "text_layer",
+      "text": "the other with 30 days written notice that"
+    }
+  },
+  {
+    "id": "cuad_usioinc_03",
+    "pdf": "samples/public/cuad_usioinc.pdf",
+    "question": "Through which company must contractors process all merchant applications?",
+    "reference_answer": "Network 1",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "merchant applications and transactions exclusively through network 1."
+    }
+  },
+  {
+    "id": "cuad_virtuososurgicalinc_01",
+    "pdf": "samples/public/cuad_virtuososurgicalinc.pdf",
+    "question": "Until when does the license agreement continue in each country?",
+    "reference_answer": "Until the last patent expires",
+    "evidence": {
+      "pdf_page_index": 6,
+      "source_type": "text_layer",
+      "text": "country, until the date of expiration of the last to expire patent"
+    }
+  },
+  {
+    "id": "cuad_virtuososurgicalinc_02",
+    "pdf": "samples/public/cuad_virtuososurgicalinc.pdf",
+    "question": "How much notice must the company give JHU to end the agreement?",
+    "reference_answer": "Sixty (60)",
+    "evidence": {
+      "pdf_page_index": 6,
+      "source_type": "text_layer",
+      "text": "giving jhu sixty (60) days written notice under"
+    }
+  },
+  {
+    "id": "cuad_virtuososurgicalinc_03",
+    "pdf": "samples/public/cuad_virtuososurgicalinc.pdf",
+    "question": "What fee must the company pay JHU when a liquidity event happens?",
+    "reference_answer": "One (1)",
+    "evidence": {
+      "pdf_page_index": 13,
+      "source_type": "text_layer",
+      "text": "fee equal one percent (1%) of the aggregate"
+    }
+  },
+  {
+    "id": "cuad_virtuososurgicalinc_04",
+    "pdf": "samples/public/cuad_virtuososurgicalinc.pdf",
+    "question": "Which company holds the source code in escrow?",
+    "reference_answer": null,
+    "evidence": null
+  },
+  {
+    "id": "cuad_vnue_01",
+    "pdf": "samples/public/cuad_vnue.pdf",
+    "question": "On what date does the sponsorship agreement terminate?",
+    "reference_answer": "August 2nd, 2015",
+    "evidence": {
+      "pdf_page_index": 3,
+      "source_type": "text_layer",
+      "text": "and terminates on august 2nd, 2015 upon completion"
+    }
+  },
+  {
+    "id": "cuad_vnue_02",
+    "pdf": "samples/public/cuad_vnue.pdf",
+    "question": "In which state must the insurance company be authorized to do business?",
+    "reference_answer": "Illinois",
+    "evidence": {
+      "pdf_page_index": 6,
+      "source_type": "text_layer",
+      "text": "in the state of illinois with limits of"
+    }
+  },
+  {
+    "id": "cuad_vnue_03",
+    "pdf": "samples/public/cuad_vnue.pdf",
+    "question": "What is the minimum insurance limit per occurrence?",
+    "reference_answer": "$1,000,000.00",
+    "evidence": {
+      "pdf_page_index": 6,
+      "source_type": "text_layer",
+      "text": "limits of no less than $1,000,000.00 per occurrence"
+    }
+  },
+  {
+    "id": "cuad_vnue_04",
+    "pdf": "samples/public/cuad_vnue.pdf",
+    "question": "On what date was this agreement made?",
+    "reference_answer": "June 23, 2015",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "agreement) is entered into as of june 23, 2015"
+    }
+  },
+  {
+    "id": "cuad_vnue_05",
+    "pdf": "samples/public/cuad_vnue.pdf",
+    "question": "Which company holds the source code in escrow?",
+    "reference_answer": null,
+    "evidence": null
+  },
+  {
+    "id": "cuad_warningmanagementservi_01",
+    "pdf": "samples/public/cuad_warningmanagementservi.pdf",
+    "question": "When does the contract period end?",
+    "reference_answer": "May 31, 2000",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "may 31, 1999 and concluding may 31, 2000."
+    }
+  },
+  {
+    "id": "cuad_warningmanagementservi_02",
+    "pdf": "samples/public/cuad_warningmanagementservi.pdf",
+    "question": "By what date must the endorsed products be distributed to a significant number of stores?",
+    "reference_answer": "October 1, 1999",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "number of stores by october 1, 1999. 3."
+    }
+  },
+  {
+    "id": "cuad_warningmanagementservi_03",
+    "pdf": "samples/public/cuad_warningmanagementservi.pdf",
+    "question": "How many shares can Pey Dirt buy under the option?",
+    "reference_answer": "50,000 shares",
+    "evidence": {
+      "pdf_page_index": 2,
+      "source_type": "text_layer",
+      "text": "an aggregate of 50,000 shares of company's publicly"
+    }
+  },
+  {
+    "id": "cuad_warningmanagementservi_04",
+    "pdf": "samples/public/cuad_warningmanagementservi.pdf",
+    "question": "What is the exercise price per share of the option given to Pey Dirt?",
+    "reference_answer": "$0.15 per share",
+    "evidence": {
+      "pdf_page_index": 2,
+      "source_type": "text_layer",
+      "text": "an exercise price of $0.15 per share (the"
+    }
+  },
+  {
+    "id": "cuad_warningmanagementservi_05",
+    "pdf": "samples/public/cuad_warningmanagementservi.pdf",
+    "question": "What is the minimum limit of the insurance the company must have?",
+    "reference_answer": "$3,000,000",
+    "evidence": {
+      "pdf_page_index": 5,
+      "source_type": "text_layer",
+      "text": "limits no less than $3,000,000 and within thirty"
+    }
+  },
+  {
+    "id": "cuad_warningmanagementservi_06",
+    "pdf": "samples/public/cuad_warningmanagementservi.pdf",
+    "question": "For how many days after the agreement ends can the company still sell the endorsed products?",
+    "reference_answer": "Ninety (90)",
+    "evidence": {
+      "pdf_page_index": 4,
+      "source_type": "text_layer",
+      "text": "during the ninety (90) day period next following"
+    }
+  },
+  {
+    "id": "cuad_warningmanagementservi_07",
+    "pdf": "samples/public/cuad_warningmanagementservi.pdf",
+    "question": "Which state's laws govern this agreement?",
+    "reference_answer": "Tennessee",
+    "evidence": {
+      "pdf_page_index": 5,
+      "source_type": "text_layer",
+      "text": "and construed according to the law of tennessee"
+    }
+  },
+  {
+    "id": "cuad_warningmanagementservi_08",
+    "pdf": "samples/public/cuad_warningmanagementservi.pdf",
+    "question": "On what date was this agreement made?",
+    "reference_answer": "May 31, 1999",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "made and entered into as of may 31, 1999"
+    }
+  },
+  {
+    "id": "cuad_womensgolfunlimitedinc_01",
+    "pdf": "samples/public/cuad_womensgolfunlimitedinc.pdf",
+    "question": "How long is the initial period of the endorsement agreement?",
+    "reference_answer": "Five (5)",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "period of five (5) years unless earlier terminated"
+    }
+  },
+  {
+    "id": "cuad_womensgolfunlimitedinc_02",
+    "pdf": "samples/public/cuad_womensgolfunlimitedinc.pdf",
+    "question": "By what date must the company give notice that it wants to renew?",
+    "reference_answer": "November 30, 2004",
+    "evidence": {
+      "pdf_page_index": 4,
+      "source_type": "text_layer",
+      "text": "to the professional by november 30, 2004. 9."
+    }
+  },
+  {
+    "id": "cuad_womensgolfunlimitedinc_03",
+    "pdf": "samples/public/cuad_womensgolfunlimitedinc.pdf",
+    "question": "In how many other events per year must the professional take part?",
+    "reference_answer": "Five (5)",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "a minimum of five (5) other events per"
+    }
+  },
+  {
+    "id": "cuad_womensgolfunlimitedinc_04",
+    "pdf": "samples/public/cuad_womensgolfunlimitedinc.pdf",
+    "question": "What royalty percentage does the company pay the professional on product sales?",
+    "reference_answer": "Two (2)",
+    "evidence": {
+      "pdf_page_index": 2,
+      "source_type": "text_layer",
+      "text": "sentence, of two percent (2%) of the \"royalty"
+    }
+  },
+  {
+    "id": "cuad_womensgolfunlimitedinc_05",
+    "pdf": "samples/public/cuad_womensgolfunlimitedinc.pdf",
+    "question": "Whose name is on the signature line of women's golf clubs?",
+    "reference_answer": "Kathy Whitworth",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "sale of a \"kathy whitworth\" signature line of"
+    }
+  },
+  {
+    "id": "cuad_womensgolfunlimitedinc_06",
+    "pdf": "samples/public/cuad_womensgolfunlimitedinc.pdf",
+    "question": "Which state's laws govern this agreement?",
+    "reference_answer": "New Jersey",
+    "evidence": {
+      "pdf_page_index": 5,
+      "source_type": "text_layer",
+      "text": "with the laws of the state of new jersey"
+    }
+  },
+  {
+    "id": "cuad_womensgolfunlimitedinc_07",
+    "pdf": "samples/public/cuad_womensgolfunlimitedinc.pdf",
+    "question": "On what date was this agreement made?",
+    "reference_answer": "October 13, 1999",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "agreement (\"agreement\") is made this 13th day of october, 1999"
+    }
+  },
+  {
+    "id": "qasper_arabic_offensive_01",
+    "pdf": "samples/public/qasper_arabic_offensive.pdf",
+    "question": "How many tweets are in the dataset?",
+    "reference_answer": "10,000",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "dataset for offensiveness, where offensive tweets account for"
+    }
+  },
+  {
+    "id": "qasper_arabic_offensive_02",
+    "pdf": "samples/public/qasper_arabic_offensive.pdf",
+    "question": "In what way is the offensive dataset not biased by topic, dialect or target?",
+    "reference_answer": "our methodology does not use a seed list of offensive words",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "our methodology does not use a seed list of offensive words"
+    }
+  },
+  {
+    "id": "qasper_hate_speech_01",
+    "pdf": "samples/public/qasper_hate_speech.pdf",
+    "question": "What languages are were included in the dataset of hateful content?",
+    "reference_answer": "German",
+    "evidence": {
+      "pdf_page_index": 2,
+      "source_type": "text_layer",
+      "text": "there is no german hate speech corpus available"
+    }
+  },
+  {
+    "id": "qasper_hate_speech_02",
+    "pdf": "samples/public/qasper_hate_speech.pdf",
+    "question": "What definition was one of the groups was shown?",
+    "reference_answer": "Twitter definition of hateful conduct",
+    "evidence": {
+      "pdf_page_index": 3,
+      "source_type": "text_layer",
+      "text": "we used the twitter definition of hateful conduct"
+    }
+  },
+  {
+    "id": "qasper_nepali_ner_01",
+    "pdf": "samples/public/qasper_nepali_ner.pdf",
+    "question": "What is the best model?",
+    "reference_answer": "BiLSTM+CNN(grapheme-level) and BiLSTM+CNN(G)+POS",
+    "evidence": {
+      "pdf_page_index": 7,
+      "source_type": "text_layer",
+      "text": "our model bilstm+cnn(grapheme-level) and bilstm+cnn(g)+pos outperforms all other"
+    }
+  },
+  {
+    "id": "qasper_nepali_ner_02",
+    "pdf": "samples/public/qasper_nepali_ner.pdf",
+    "question": "What is the source of their dataset?",
+    "reference_answer": "daily newspaper of the year 2015-2016",
+    "evidence": {
+      "pdf_page_index": 4,
+      "source_type": "text_layer",
+      "text": "daily newspaper of the year 2015-2016"
+    }
+  },
+  {
+    "id": "qasper_nepali_ner_03",
+    "pdf": "samples/public/qasper_nepali_ner.pdf",
+    "question": "How many different types of entities exist in the dataset?",
+    "reference_answer": "Three (3)",
+    "evidence": {
+      "pdf_page_index": 4,
+      "source_type": "text_layer",
+      "text": "this dataset has three major classes"
+    }
+  },
+  {
+    "id": "qasper_nepali_ner_04",
+    "pdf": "samples/public/qasper_nepali_ner.pdf",
+    "question": "Which machine learning models do they explore?",
+    "reference_answer": "BiLSTM, BiLSTM-CNN, BiLSTM-CRF, BiLSTM-CNN-CRF",
+    "evidence": {
+      "pdf_page_index": 5,
+      "source_type": "text_layer",
+      "text": "bilstm-crf bilstm-cnn-crf using the hyper-parameters"
+    }
+  },
+  {
+    "id": "qasper_schema_dialogue_01",
+    "pdf": "samples/public/qasper_schema_dialogue.pdf",
+    "question": "Where is the dataset from?",
+    "reference_answer": "dialogue simulator",
+    "evidence": {
+      "pdf_page_index": 3,
+      "source_type": "text_layer",
+      "text": "our data collection setup uses a dialogue simulator"
+    }
+  },
+  {
+    "id": "qasper_schema_dialogue_02",
+    "pdf": "samples/public/qasper_schema_dialogue.pdf",
+    "question": "What data augmentation techniques are used?",
+    "reference_answer": "back translation between English and Chinese",
+    "evidence": {
+      "pdf_page_index": 4,
+      "source_type": "text_layer",
+      "text": "data augmentation by back translation between english and chinese"
+    }
+  },
+  {
+    "id": "qasper_schema_dialogue_03",
+    "pdf": "samples/public/qasper_schema_dialogue.pdf",
+    "question": "How are the models evaluated?",
+    "reference_answer": "Active Intent Accuracy, Requested Slot F1, Average Goal Accuracy, Joint Goal Accuracy",
+    "evidence": {
+      "pdf_page_index": 5,
+      "source_type": "text_layer",
+      "text": "the following metrics for automatic evaluation of different submissions"
+    }
+  },
+  {
+    "id": "qasper_shallow_syntax_01",
+    "pdf": "samples/public/qasper_shallow_syntax.pdf",
+    "question": "What are improvements for these two approaches relative to ELMo-only baselines?",
+    "reference_answer": "the performance differences across all tasks are small enough",
+    "evidence": {
+      "pdf_page_index": 4,
+      "source_type": "text_layer",
+      "text": "the performance differences across all tasks are small enough"
+    }
+  },
+  {
+    "id": "qasper_shallow_syntax_02",
+    "pdf": "samples/public/qasper_shallow_syntax.pdf",
+    "question": "What are the black-box probes used?",
+    "reference_answer": "Probes are linear models trained on frozen cwrs",
+    "evidence": {
+      "pdf_page_index": 4,
+      "source_type": "text_layer",
+      "text": "probes are linear models trained on frozen cwrs"
+    }
+  },
+  {
+    "id": "qasper_support_groups_01",
+    "pdf": "samples/public/qasper_support_groups.pdf",
+    "question": "How large is the Twitter dataset?",
+    "reference_answer": "1,873 Twitter conversation threads, roughly 14k tweets",
+    "evidence": {
+      "pdf_page_index": 4,
+      "source_type": "text_layer",
+      "text": "we have downloaded 1,873 twitter conversation threads"
+    }
+  },
+  {
+    "id": "qasper_vietnamese_captions_01",
+    "pdf": "samples/public/qasper_vietnamese_captions.pdf",
+    "question": "Which English dataset do they evaluate on?",
+    "reference_answer": "MS-COCO",
+    "evidence": {
+      "pdf_page_index": 8,
+      "source_type": "text_layer",
+      "text": "original ms-coco english dataset with 3,850 sportball images"
+    }
+  },
+  {
+    "id": "qasper_vietnamese_captions_02",
+    "pdf": "samples/public/qasper_vietnamese_captions.pdf",
+    "question": "What neural network models do they use in their evaluation?",
+    "reference_answer": "CNN, RNN - LSTM",
+    "evidence": {
+      "pdf_page_index": 7,
+      "source_type": "text_layer",
+      "text": "cnn is first used for extracting image features"
+    }
+  },
+  {
+    "id": "qasper_visual_questions_01",
+    "pdf": "samples/public/qasper_visual_questions.pdf",
+    "question": "What is the input to the differential network?",
+    "reference_answer": "image",
+    "evidence": {
+      "pdf_page_index": 3,
+      "source_type": "text_layer",
+      "text": "we take an image as input"
+    }
+  },
+  {
+    "id": "qasper_visual_questions_02",
+    "pdf": "samples/public/qasper_visual_questions.pdf",
+    "question": "How do the authors define exemplars?",
+    "reference_answer": "Exemplars aim to provide appropriate context",
+    "evidence": {
+      "pdf_page_index": 3,
+      "source_type": "text_layer",
+      "text": "exemplars aim to provide appropriate context"
+    }
+  },
+  {
+    "id": "qasper_visual_questions_03",
+    "pdf": "samples/public/qasper_visual_questions.pdf",
+    "question": "How/where are the natural question generated?",
+    "reference_answer": "Decoder that generates question using an LSTM-based language model",
+    "evidence": {
+      "pdf_page_index": 3,
+      "source_type": "text_layer",
+      "text": "generates question using an lstm-based language model"
+    }
+  }
+]
