@@ -10,6 +10,7 @@ from uuid import uuid4
 import streamlit as st
 
 import explain
+import export
 import highlight
 import pipeline
 import study
@@ -44,7 +45,8 @@ def load_document(config: AppConfig) -> None:
     upload = st.file_uploader("Upload a PDF", type="pdf")
     file_id = upload.file_id if upload else None
     if file_id != st.session_state.get("file_id"):
-        st.session_state.update(file_id=file_id, document=None, upload_error=None, chat=[])
+        st.session_state.update(file_id=file_id, document=None, upload_error=None, chat=[],
+                                file_name=upload.name if upload else None)
         if upload:
             try:
                 retriever = get_retriever(str(config.chroma_dir))
@@ -188,6 +190,11 @@ def main() -> None:
         with st.chat_message("assistant", avatar=AVATARS["assistant"]):
             show_result(result, document, number)
             show_feedback(answer_id, result, answer_mode, config)
+
+    if st.session_state.chat:
+        name = st.session_state.get("file_name") or "document"
+        chat = [(q, r) for _, q, r, _ in st.session_state.chat]
+        export.download_buttons(export.chat_markdown(chat, name), export.file_stem(name, "chat"))
 
     question = st.chat_input("Ask a question about the document")
     if question and question.strip():

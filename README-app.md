@@ -9,6 +9,7 @@ The app only calls the team's modules: Areej's PDF processing, Manar's retrieval
 | `pipeline.py` | `ingest()`: check, read, split and index a PDF. `ask()`: answer a question. Turns errors into clear messages |
 | `config.yaml`, `config.py` | Settings in one place (top-k, threshold, model, Ollama address, timeout, upload limits) |
 | `feedback.py` | Saves 👍/👎 ratings |
+| `export.py` | Save buttons: chat and summary as Markdown or PDF; quiz and flashcards also as CSV. Files go to the browser, nothing is saved on the computer |
 | `metrics.py` | Saves answer metrics and computes the Stats page numbers |
 | `metrics_exporter.py`, `prometheus/`, `grafana/` | Monitoring: the Stats numbers in Prometheus and a Grafana dashboard |
 | `Dockerfile`, `docker-compose.yml`, `docker-compose.cpu.yml` | Run the app (and Ollama) in Docker |
