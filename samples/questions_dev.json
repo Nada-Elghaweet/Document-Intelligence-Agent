@@ -1,0 +1,469 @@
+[
+  {
+    "id": "threads_01",
+    "pdf": "samples/threads_pages_3-7.pdf",
+    "question": "Which example of an app task checks written words for errors?",
+    "reference_answer": "Spell checking.",
+    "evidence": {
+      "pdf_page_index": 2,
+      "source_type": "text_layer",
+      "text": "Spell checking"
+    }
+  },
+  {
+    "id": "threads_04",
+    "pdf": "samples/threads_pages_3-7.pdf",
+    "question": "Which benefit lets an app keep running when part of the process is blocked?",
+    "reference_answer": "Responsiveness.",
+    "evidence": {
+      "pdf_page_index": 5,
+      "source_type": "text_layer",
+      "text": "Responsiveness – may allow continued execution if part of process is blocked"
+    }
+  },
+  {
+    "id": "threads_06",
+    "pdf": "samples/threads_pages_3-7.pdf",
+    "question": "Which threading APIs are used to design multithreaded applications in this chapter?",
+    "reference_answer": "Pthreads, Java, and Windows threading APIs.",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "Pthreads, Java, and Windows threading APIs"
+    }
+  },
+  {
+    "id": "threads_09",
+    "pdf": "samples/threads_pages_3-7.pdf",
+    "question": "Which benefit lets a process take advantage of multicore architectures?",
+    "reference_answer": "Scalability.",
+    "evidence": {
+      "pdf_page_index": 5,
+      "source_type": "text_layer",
+      "text": "process can take advantage of multicore architectures"
+    }
+  },
+  {
+    "id": "proposal_04",
+    "pdf": "samples/proposal_pages_7-11.pdf",
+    "question": "Which library is proposed for extracting text from PDFs?",
+    "reference_answer": "PyMuPDF.",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "Use PyMuPDF"
+    }
+  },
+  {
+    "id": "proposal_07",
+    "pdf": "samples/proposal_pages_7-11.pdf",
+    "question": "How many chunks does the baseline retrieve for each question?",
+    "reference_answer": "5 chunks.",
+    "evidence": {
+      "pdf_page_index": 2,
+      "source_type": "text_layer",
+      "text": "baseline k = 5"
+    }
+  },
+  {
+    "id": "proposal_10",
+    "pdf": "samples/proposal_pages_7-11.pdf",
+    "question": "What tool serves the language model locally?",
+    "reference_answer": "Ollama.",
+    "evidence": {
+      "pdf_page_index": 3,
+      "source_type": "text_layer",
+      "text": "served locally through Ollama"
+    }
+  },
+  {
+    "id": "proposal_13",
+    "pdf": "samples/proposal_pages_7-11.pdf",
+    "question": "What Recall@5 target does the proposal set for the team-built set?",
+    "reference_answer": "0.70.",
+    "evidence": {
+      "pdf_page_index": 5,
+      "source_type": "text_layer",
+      "text": "Recall@5 (team-built set)"
+    }
+  },
+  {
+    "id": "maya_02",
+    "pdf": "samples/riverbend_library_handbook.pdf",
+    "question": "How long can one person stay on the board of trustees without a break?",
+    "reference_answer": "Two terms of three years in a row.",
+    "evidence": {
+      "pdf_page_index": 2,
+      "source_type": "text_layer",
+      "text": "no more than two terms in a row"
+    }
+  },
+  {
+    "id": "maya_05",
+    "pdf": "samples/riverbend_library_handbook.pdf",
+    "question": "If I renew a book, when does the new loan period start?",
+    "reference_answer": "On the day of renewal.",
+    "evidence": {
+      "pdf_page_index": 4,
+      "source_type": "text_layer",
+      "text": "begins on the day of renewal"
+    }
+  },
+  {
+    "id": "maya_08",
+    "pdf": "samples/riverbend_library_handbook.pdf",
+    "question": "How much does it cost to fix a damaged item?",
+    "reference_answer": "A fixed 4 crowns.",
+    "evidence": {
+      "pdf_page_index": 5,
+      "source_type": "text_layer",
+      "text": "A repair costs a fixed 4 crowns"
+    }
+  },
+  {
+    "id": "maya_11",
+    "pdf": "samples/riverbend_library_handbook.pdf",
+    "question": "How long is security camera footage stored?",
+    "reference_answer": "14 days.",
+    "evidence": {
+      "pdf_page_index": 10,
+      "source_type": "text_layer",
+      "text": "Security camera recordings are kept for 14 days"
+    }
+  },
+  {
+    "id": "maya_17",
+    "pdf": "samples/document_question_answering_guide.pdf",
+    "question": "Which character does OCR often mix up with the digit zero?",
+    "reference_answer": "The letter O.",
+    "evidence": {
+      "pdf_page_index": 3,
+      "source_type": "text_layer",
+      "text": "the letter O and the digit zero"
+    }
+  },
+  {
+    "id": "maya_20",
+    "pdf": "samples/document_question_answering_guide.pdf",
+    "question": "What value is usually chosen for the constant k in reciprocal rank fusion?",
+    "reference_answer": "60.",
+    "evidence": {
+      "pdf_page_index": 6,
+      "source_type": "text_layer",
+      "text": "often set to 60"
+    }
+  },
+  {
+    "id": "maya_23",
+    "pdf": "samples/document_question_answering_guide.pdf",
+    "question": "What is the MRR in the guide's four-question example?",
+    "reference_answer": "0.4375.",
+    "evidence": {
+      "pdf_page_index": 9,
+      "source_type": "text_layer",
+      "text": "0.4375"
+    }
+  },
+  {
+    "id": "qasper_sentence_bert_03",
+    "pdf": "samples/public/qasper_sentence_bert.pdf",
+    "question": "What transfer learning tasks are evaluated?",
+    "reference_answer": "MR, CR, SUBJ, MPQA, SST, TREC, MRPC",
+    "evidence": {
+      "pdf_page_index": 6,
+      "source_type": "text_layer",
+      "text": "MR: Sentiment prediction for movie reviews"
+    }
+  },
+  {
+    "id": "qasper_irony_detection_03",
+    "pdf": "samples/public/qasper_irony_detection.pdf",
+    "question": "What dialect is used in the Google BERT model and what is used in the task data?",
+    "reference_answer": "Modern Standard Arabic (MSA) in the Google BERT model; MSA as well as dialects such as Egyptian, Gulf, and Levantine in the task data",
+    "evidence": {
+      "pdf_page_index": 2,
+      "source_type": "text_layer",
+      "text": "almost exclusively Modern Standard Arabic (MSA)"
+    }
+  },
+  {
+    "id": "qasper_online_harassment_02",
+    "pdf": "samples/public/qasper_online_harassment.pdf",
+    "question": "What baseline model is used?",
+    "reference_answer": "LastStateRNN, AvgRNN, AttentionRNN",
+    "evidence": {
+      "pdf_page_index": 8,
+      "source_type": "text_layer",
+      "text": "LastStateRNN is the classic RNN model"
+    }
+  },
+  {
+    "id": "qasper_online_harassment_05",
+    "pdf": "samples/public/qasper_online_harassment.pdf",
+    "question": "What types of online harassment are studied?",
+    "reference_answer": "Indirect harassment, sexual and physical harassment",
+    "evidence": {
+      "pdf_page_index": 3,
+      "source_type": "text_layer",
+      "text": "three sub-categories which are indirect harassment, sexual and physical harassment"
+    }
+  },
+  {
+    "id": "cuad_egain_hosting_03",
+    "pdf": "samples/public/cuad_egain_hosting.pdf",
+    "question": "For how long does the agreement renew each time?",
+    "reference_answer": "One year",
+    "evidence": {
+      "pdf_page_index": 3,
+      "source_type": "text_layer",
+      "text": "renew automatically for successive one (1) year periods"
+    }
+  },
+  {
+    "id": "cuad_lucid_distributor_01",
+    "pdf": "samples/public/cuad_lucid_distributor.pdf",
+    "question": "How long is the first term of the agreement?",
+    "reference_answer": "Three years",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "shall be three (3) calendar years from the Agreement date"
+    }
+  },
+  {
+    "id": "cuad_lucid_distributor_04",
+    "pdf": "samples/public/cuad_lucid_distributor.pdf",
+    "question": "How much written notice does a party need to give to end the agreement for any reason?",
+    "reference_answer": "Ninety days",
+    "evidence": {
+      "pdf_page_index": 6,
+      "source_type": "text_layer",
+      "text": "terminate this agreement by providing Ninety days Written Notice"
+    }
+  },
+  {
+    "id": "cuad_torvec_sponsorship_02",
+    "pdf": "samples/public/cuad_torvec_sponsorship.pdf",
+    "question": "When does the term of the agreement end?",
+    "reference_answer": "October 31, 2010",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "conclude on October 31, 2010"
+    }
+  },
+  {
+    "id": "qasper_seva_concepts_01",
+    "pdf": "samples/public/qasper_seva_concepts.pdf",
+    "question": "What metrics are used for evaluation?",
+    "reference_answer": "F1-score",
+    "evidence": {
+      "pdf_page_index": 3,
+      "source_type": "text_layer",
+      "text": "The model gives an F1-score"
+    }
+  },
+  {
+    "id": "qasper_seva_concepts_04",
+    "pdf": "samples/public/qasper_seva_concepts.pdf",
+    "question": "How big is constructed dataset?",
+    "reference_answer": "3700 sentences",
+    "evidence": {
+      "pdf_page_index": 3,
+      "source_type": "text_layer",
+      "text": "we annotate roughly 3700 sentences"
+    }
+  },
+  {
+    "id": "qasper_word2vec_03",
+    "pdf": "samples/public/qasper_word2vec.pdf",
+    "question": "What sentiment analysis dataset is used?",
+    "reference_answer": "IMDb dataset of movie reviews",
+    "evidence": {
+      "pdf_page_index": 2,
+      "source_type": "text_layer",
+      "text": "The corpus used for sentiment analysis is the internet movie database (IMDb) of movie reviews"
+    }
+  },
+  {
+    "id": "qasper_data_to_text_03",
+    "pdf": "samples/public/qasper_data_to_text.pdf",
+    "question": "How is neural planning component trained?",
+    "reference_answer": "Plan-to-DFS mapping to perform the correct sequence of traversals, and train a neural classifier to act as a controller",
+    "evidence": {
+      "pdf_page_index": 2,
+      "source_type": "text_layer",
+      "text": "we use the plan-to-DFS mapping to perform the correct sequence of traversals"
+    }
+  },
+  {
+    "id": "qasper_gender_translation_03",
+    "pdf": "samples/public/qasper_gender_translation.pdf",
+    "question": "What conclusions are drawn from the syntactic analysis?",
+    "reference_answer": "The method enables to control the morphological realization of first and second-person pronouns, together with verbs and adjectives related to them",
+    "evidence": {
+      "pdf_page_index": 6,
+      "source_type": "text_layer",
+      "text": "enables to control the morphological realization of first and second-person pronouns"
+    }
+  },
+  {
+    "id": "cuad_tickets_sponsorship_01",
+    "pdf": "samples/public/cuad_tickets_sponsorship.pdf",
+    "question": "On what date was this agreement made?",
+    "reference_answer": "February 17, 1999",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "entered into on February 17, 1999"
+    }
+  },
+  {
+    "id": "cuad_tickets_sponsorship_04",
+    "pdf": "samples/public/cuad_tickets_sponsorship.pdf",
+    "question": "How long does the agreement last?",
+    "reference_answer": "One year",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "until one (1) year subsequent to the Effective Date"
+    }
+  },
+  {
+    "id": "cuad_gainsco_sponsorship_01",
+    "pdf": "samples/public/cuad_gainsco_sponsorship.pdf",
+    "question": "Which two companies made this agreement?",
+    "reference_answer": "Stallings Capital Group Consultants, Ltd. and GAINSCO, INC.",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "by and between Stallings Capital Group Consultants, Ltd."
+    }
+  },
+  {
+    "id": "cuad_gainsco_sponsorship_04",
+    "pdf": "samples/public/cuad_gainsco_sponsorship.pdf",
+    "question": "What is the minimum limit of the automobile liability insurance?",
+    "reference_answer": "$5,000,000 per occurrence",
+    "evidence": {
+      "pdf_page_index": 3,
+      "source_type": "text_layer",
+      "text": "not less than $5,000,000 per occurrence"
+    }
+  },
+  {
+    "id": "cuad_purinix_service_01",
+    "pdf": "samples/public/cuad_purinix_service.pdf",
+    "question": "Which two companies made this agreement?",
+    "reference_answer": "CRO Consulting (Pty) Limited and Purinix Pharmaceuticals LLC",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "by and between CRO Consulting (Pty) Limited"
+    }
+  },
+  {
+    "id": "cuad_purinix_service_04",
+    "pdf": "samples/public/cuad_purinix_service.pdf",
+    "question": "Within how many years must a legal action about the agreement be started?",
+    "reference_answer": "Five years",
+    "evidence": {
+      "pdf_page_index": 5,
+      "source_type": "text_layer",
+      "text": "must be commenced within five (5) years"
+    }
+  },
+  {
+    "id": "cuad_hertz_trademark_01",
+    "pdf": "samples/public/cuad_hertz_trademark.pdf",
+    "question": "Which state's laws govern this agreement?",
+    "reference_answer": "California",
+    "evidence": {
+      "pdf_page_index": 4,
+      "source_type": "text_layer",
+      "text": "in accordance with the laws of the State of California"
+    }
+  },
+  {
+    "id": "cuad_hertz_trademark_04",
+    "pdf": "samples/public/cuad_hertz_trademark.pdf",
+    "question": "In which country can the Licensed Mark be used under this license?",
+    "reference_answer": "United States",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "the Licensed Mark in the United States solely in connection with"
+    }
+  },
+  {
+    "id": "cuad_comware_distributor_01",
+    "pdf": "samples/public/cuad_comware_distributor.pdf",
+    "question": "What is the minimum value of products that COMWARE must buy by April 15, 2000?",
+    "reference_answer": "$22,710.00",
+    "evidence": {
+      "pdf_page_index": 1,
+      "source_type": "text_layer",
+      "text": "must purchase no less than $22,710.00 worth of Products"
+    }
+  },
+  {
+    "id": "cuad_comware_distributor_04",
+    "pdf": "samples/public/cuad_comware_distributor.pdf",
+    "question": "How long is the warranty on the products?",
+    "reference_answer": "3 years",
+    "evidence": {
+      "pdf_page_index": 2,
+      "source_type": "text_layer",
+      "text": "for 3 years after shipment from the manufacturer"
+    }
+  },
+  {
+    "id": "threads_05",
+    "pdf": "samples/threads_pages_3-7.pdf",
+    "question": "What network port does the server in the diagram listen on?",
+    "reference_answer": null,
+    "evidence": null
+  },
+  {
+    "id": "proposal_15",
+    "pdf": "samples/proposal_pages_7-11.pdf",
+    "question": "What is the project's total budget?",
+    "reference_answer": null,
+    "evidence": null
+  },
+  {
+    "id": "maya_15",
+    "pdf": "samples/riverbend_library_handbook.pdf",
+    "question": "How much does a cup of coffee cost in the lounge?",
+    "reference_answer": null,
+    "evidence": null
+  },
+  {
+    "id": "maya_25",
+    "pdf": "samples/document_question_answering_guide.pdf",
+    "question": "In which year was the BM25 method first published?",
+    "reference_answer": null,
+    "evidence": null
+  },
+  {
+    "id": "cuad_lucid_distributor_06",
+    "pdf": "samples/public/cuad_lucid_distributor.pdf",
+    "question": "How long is the warranty on the products?",
+    "reference_answer": null,
+    "evidence": null
+  },
+  {
+    "id": "cuad_gainsco_sponsorship_07",
+    "pdf": "samples/public/cuad_gainsco_sponsorship.pdf",
+    "question": "Who has the right to audit Racing's financial records?",
+    "reference_answer": null,
+    "evidence": null
+  },
+  {
+    "id": "cuad_comware_distributor_07",
+    "pdf": "samples/public/cuad_comware_distributor.pdf",
+    "question": "What insurance must COMWARE have?",
+    "reference_answer": null,
+    "evidence": null
+  }
+]
