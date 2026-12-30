@@ -9,6 +9,7 @@ from time import perf_counter
 TOP_K = 5
 EXPERIMENT_NAME = "pdf-retrieval"
 RUN_NAME = "minilm-chroma-baseline"
+SYSTEM_METRICS_INTERVAL_S = 0.5
 
 
 def evidence_ranks(hits: list[dict], expected: dict) -> tuple[int | None, int | None]:
@@ -57,41 +58,6 @@ def evaluate(question_file: Path, run_dir: Path) -> None:
 
     run_dir = run_dir.resolve()
     run_dir.mkdir(parents=True, exist_ok=True)
-    retriever = Retriever(run_dir / "chroma")
-
-    documents: dict[Path, tuple[str, str]] = {}
-    results = []
-    for case in answerable:
-        pdf = Path(case["pdf"])
-        if pdf not in documents:
-            captions = pdf.with_suffix(".captions.json")
-            prepared = prepare_chunks(pdf, captions_path=captions if captions.is_file() else None)
-            documents[pdf] = (prepared["doc_id"], retriever.index_document(prepared))
-
-        doc_id, index_id = documents[pdf]
-        started = perf_counter()
-        hits = retriever.search(case["question"], doc_id=doc_id, index_id=index_id, top_k=TOP_K)
-        search_ms = (perf_counter() - started) * 1_000
-        page_rank, evidence_rank = evidence_ranks(hits, case["evidence"])
-        results.append({
-            "id": case["id"],
-            "pdf": case["pdf"],
-            "question": case["question"],
-            "doc_id": doc_id,
-            "index_id": index_id,
-            "expected": case["evidence"],
-            "page_rank": page_rank,
-            "evidence_rank": evidence_rank,
-            "search_ms": round(search_ms, 3),
-            "hits": [{
-                "pdf_page_index": hit["pdf_page_index"],
-                "chunk_id": hit["chunk_id"],
-                "source_type": hit["source_type"],
-                "score": hit["score"],
-            } for hit in hits],
-        })
-
-    metrics = summarize(results)
     tracking_uri = f"sqlite:///{(run_dir / 'mlflow.db').as_posix()}"
     mlflow.set_tracking_uri(tracking_uri)
     experiment = mlflow.get_experiment_by_name(EXPERIMENT_NAME)
@@ -102,7 +68,45 @@ def evaluate(question_file: Path, run_dir: Path) -> None:
     else:
         experiment_id = experiment.experiment_id
 
-    with mlflow.start_run(experiment_id=experiment_id, run_name=RUN_NAME) as run:
+    # Save CPU, memory and GPU use. The default (every 10 s) is too slow for this short test.
+    mlflow.set_system_metrics_sampling_interval(SYSTEM_METRICS_INTERVAL_S)
+    with mlflow.start_run(experiment_id=experiment_id, log_system_metrics=True,
+                          run_name=RUN_NAME) as run:
+        retriever = Retriever(run_dir / "chroma")
+
+        documents: dict[Path, tuple[str, str]] = {}
+        results = []
+        for case in answerable:
+            pdf = Path(case["pdf"])
+            if pdf not in documents:
+                captions = pdf.with_suffix(".captions.json")
+                prepared = prepare_chunks(pdf, captions_path=captions if captions.is_file() else None)
+                documents[pdf] = (prepared["doc_id"], retriever.index_document(prepared))
+
+            doc_id, index_id = documents[pdf]
+            started = perf_counter()
+            hits = retriever.search(case["question"], doc_id=doc_id, index_id=index_id, top_k=TOP_K)
+            search_ms = (perf_counter() - started) * 1_000
+            page_rank, evidence_rank = evidence_ranks(hits, case["evidence"])
+            results.append({
+                "id": case["id"],
+                "pdf": case["pdf"],
+                "question": case["question"],
+                "doc_id": doc_id,
+                "index_id": index_id,
+                "expected": case["evidence"],
+                "page_rank": page_rank,
+                "evidence_rank": evidence_rank,
+                "search_ms": round(search_ms, 3),
+                "hits": [{
+                    "pdf_page_index": hit["pdf_page_index"],
+                    "chunk_id": hit["chunk_id"],
+                    "source_type": hit["source_type"],
+                    "score": hit["score"],
+                } for hit in hits],
+            })
+
+        metrics = summarize(results)
         mlflow.log_params({
             "embedding_model": EMBEDDING_MODEL,
             "model_revision": MODEL_REVISION,
