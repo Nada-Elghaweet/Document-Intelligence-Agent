@@ -65,6 +65,20 @@ Laptop: Intel Core 7 240H, NVIDIA RTX 3050.
 
 BM25 scored higher than MiniLM on all three scores.
 
+Answers from `qwen3:4b-instruct` with MiniLM search and threshold 0.20:
+
+| Score | Result |
+|---|---|
+| Correct answers | 80% (353 of 443) |
+| Correct "not found" | 100% (57 of 57) |
+| Wrong "not found" | 14% (61 of 443) |
+| Right page cited | 89% (339 of 382) |
+| Time per answer (median) | 1.5 s |
+| Time per answer (p95) | 4.9 s |
+| Speed | 43 tokens/s |
+
+These answers are also marked automatically. The laptop was in use during this test, so the times can be a little slower than normal.
+
 Where the questions and PDFs come from: `samples/public/SOURCES.md`.
 
 ## Final answer test (Task 5)
