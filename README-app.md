@@ -10,6 +10,7 @@ The app only calls the team's modules: Areej's PDF processing, Manar's retrieval
 | `config.yaml`, `config.py` | Settings in one place (top-k, threshold, model, Ollama address, timeout, upload limits) |
 | `feedback.py` | Saves 👍/👎 ratings |
 | `metrics.py` | Saves answer metrics and computes the Stats page numbers |
+| `metrics_exporter.py`, `prometheus/`, `grafana/` | Monitoring: the Stats numbers in Prometheus and a Grafana dashboard |
 | `Dockerfile`, `docker-compose.yml`, `docker-compose.cpu.yml` | Run the app (and Ollama) in Docker |
 | `.github/workflows/ci.yml` | GitHub checks on every pull request and push to `main` |
 
@@ -74,6 +75,26 @@ docker run --rm -p 127.0.0.1:8503:8501 doc-agent-app
 
 The image includes Tesseract and the search model, runs as a normal user, and works offline once built.
 The search index and the `monitoring/` folder are kept in Docker volumes, so they survive restarts.
+
+## Monitoring (Prometheus + Grafana)
+
+Optional. It starts with the app in Docker, using the same `monitoring/` data as the Stats page:
+
+```powershell
+docker compose --profile monitoring up -d --build
+```
+
+| Service | Address | What it does |
+|---|---|---|
+| `metrics` | inside Docker only | `metrics_exporter.py` turns `monitoring/*.jsonl` into Prometheus numbers |
+| Prometheus | http://localhost:9090 | Reads those numbers every 15 seconds and keeps their history |
+| Grafana | http://localhost:3000 | Opens the "Document Intelligence Agent" dashboard, no login needed to view |
+
+The dashboard shows answers, typical and slowest-5% time, % not found, % errors, % 👍, time over time and errors by type,
+filtered by Qwen or Demo. The Grafana admin password is `admin` unless you set `GRAFANA_ADMIN_PASSWORD`.
+Stop with `docker compose --profile monitoring down`.
+
+Without Docker: `.venv\Scripts\python metrics_exporter.py` serves the numbers at http://localhost:9101/metrics.
 
 ## Tests and CI
 
