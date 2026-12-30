@@ -9,6 +9,7 @@ sentence-transformers==5.7.0
 mlflow==3.18.0
 streamlit==1.68.0
 PyYAML==6.0.4
+prometheus-client==0.27.0
 
 # Tests only (the tests skip automatically if these are missing)
 reportlab>=4.0

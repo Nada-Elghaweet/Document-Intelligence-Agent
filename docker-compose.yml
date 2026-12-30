@@ -65,6 +65,7 @@ services:
 
   # Streamlit app: http://localhost:8501
   app:
+    image: doc-agent-app
     build: .
     restart: unless-stopped
     environment:
@@ -79,7 +80,47 @@ services:
       ollama-pull:
         condition: service_completed_successfully
 
+  # Monitoring (optional): docker compose --profile monitoring up -d
+  # Grafana: http://localhost:3000   Prometheus: http://localhost:9090
+  metrics:                                # serves the Stats numbers to Prometheus
+    image: doc-agent-app                  # same image as the app
+    profiles: [monitoring]
+    restart: unless-stopped
+    command: ["python", "metrics_exporter.py"]
+    volumes:
+      - monitoring:/app/monitoring:ro
+
+  prometheus:
+    image: prom/prometheus:v3.16.0
+    profiles: [monitoring]
+    restart: unless-stopped
+    volumes:
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus_data:/prometheus
+    ports:
+      - "127.0.0.1:9090:9090"
+
+  grafana:
+    image: grafana/grafana:13.4.0
+    profiles: [monitoring]
+    restart: unless-stopped
+    environment:
+      GF_AUTH_ANONYMOUS_ENABLED: "true"   # view the dashboard without logging in
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:-admin}
+      GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /etc/grafana/dashboards/doc-agent.json
+    volumes:
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./grafana/dashboards:/etc/grafana/dashboards:ro
+      - grafana_data:/var/lib/grafana
+    ports:
+      - "127.0.0.1:3000:3000"
+    depends_on:
+      - prometheus
+
 volumes:
   ollama_models:
   chroma_db:
   monitoring:
+  prometheus_data:
+  grafana_data:

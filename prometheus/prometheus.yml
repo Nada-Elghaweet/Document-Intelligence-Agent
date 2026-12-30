@@ -1,0 +1,8 @@
+# Prometheus reads the app's numbers from the metrics service every 15 seconds.
+global:
+  scrape_interval: 15s
+
+scrape_configs:
+  - job_name: doc-agent
+    static_configs:
+      - targets: ["metrics:9101"]
