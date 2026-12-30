@@ -44,9 +44,10 @@ def summarize(results: list[dict]) -> dict:
     }
 
 
-def evaluate(question_file: Path, run_dir: Path) -> None:
+def evaluate(question_file: Path, run_dir: Path, search: str = "minilm") -> None:
     import mlflow
 
+    from bm25 import BM25Retriever
     from prepare_chunks import CHUNK_OVERLAP, CHUNK_SIZE, prepare_chunks
     from retrieval import EMBEDDING_MODEL, MODEL_REVISION, Retriever
 
@@ -71,8 +72,8 @@ def evaluate(question_file: Path, run_dir: Path) -> None:
     # Save CPU, memory and GPU use. The default (every 10 s) is too slow for this short test.
     mlflow.set_system_metrics_sampling_interval(SYSTEM_METRICS_INTERVAL_S)
     with mlflow.start_run(experiment_id=experiment_id, log_system_metrics=True,
-                          run_name=RUN_NAME) as run:
-        retriever = Retriever(run_dir / "chroma")
+                          run_name="bm25" if search == "bm25" else RUN_NAME) as run:
+        retriever = BM25Retriever() if search == "bm25" else Retriever(run_dir / "chroma")
 
         documents: dict[Path, tuple[str, str]] = {}
         results = []
@@ -108,10 +109,11 @@ def evaluate(question_file: Path, run_dir: Path) -> None:
 
         metrics = summarize(results)
         mlflow.log_params({
-            "embedding_model": EMBEDDING_MODEL,
-            "model_revision": MODEL_REVISION,
-            "vector_store": "ChromaDB",
-            "distance": "cosine",
+            "search": search,
+            "embedding_model": EMBEDDING_MODEL if search == "minilm" else "none",
+            "model_revision": MODEL_REVISION if search == "minilm" else "none",
+            "vector_store": "ChromaDB" if search == "minilm" else "none",
+            "distance": "cosine" if search == "minilm" else "none",
             "chunk_size_tokens": CHUNK_SIZE,
             "target_overlap_tokens": CHUNK_OVERLAP,
             "top_k": TOP_K,
@@ -126,9 +128,10 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Log a retrieval baseline in local MLflow.")
     parser.add_argument("--questions", type=Path, default=Path("samples/retrieval_questions.json"))
     parser.add_argument("--run-dir", required=True, type=Path, help="Folder for Chroma and MLflow data.")
+    parser.add_argument("--search", choices=["minilm", "bm25"], default="minilm")
     args = parser.parse_args()
     try:
-        evaluate(args.questions, args.run_dir)
+        evaluate(args.questions, args.run_dir, args.search)
     except (OSError, KeyError, ValueError) as exc:
         parser.exit(1, f"{exc}\n")
 

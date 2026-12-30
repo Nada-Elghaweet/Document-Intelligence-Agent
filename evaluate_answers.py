@@ -176,9 +176,10 @@ def pick_best(sweep: dict[float, dict]) -> float:
 # ---------- real run: index PDFs, run Qwen, log to MLflow ----------
 
 def evaluate(question_file: Path, run_dir: Path, thresholds: Sequence[float],
-             model: str | None, qa_prompt: str) -> None:
+             model: str | None, qa_prompt: str, search: str = "minilm") -> None:
     import mlflow
 
+    from bm25 import BM25Retriever
     from llm import DEFAULT_MODEL, OllamaLLM
     from prepare_chunks import CHUNK_OVERLAP, CHUNK_SIZE, prepare_chunks
     from prompts import PROMPTS_DIR
@@ -192,7 +193,7 @@ def evaluate(question_file: Path, run_dir: Path, thresholds: Sequence[float],
 
     run_dir = run_dir.resolve()
     run_dir.mkdir(parents=True, exist_ok=True)
-    retriever = Retriever(run_dir / "chroma")
+    retriever = BM25Retriever() if search == "bm25" else Retriever(run_dir / "chroma")
     llm = OllamaLLM(model or DEFAULT_MODEL)
 
     documents: dict[str, tuple[str, str]] = {}
@@ -215,10 +216,11 @@ def evaluate(question_file: Path, run_dir: Path, thresholds: Sequence[float],
 
     common_params = {
         "llm_model": llm.model,
+        "search": search,
         "qa_prompt": qa_prompt,
         "qa_prompt_sha256_12": prompt_hash,
-        "embedding_model": EMBEDDING_MODEL,
-        "embedding_revision": MODEL_REVISION,
+        "embedding_model": EMBEDDING_MODEL if search == "minilm" else "none",
+        "embedding_revision": MODEL_REVISION if search == "minilm" else "none",
         "chunk_size_tokens": CHUNK_SIZE,
         "chunk_overlap_tokens": CHUNK_OVERLAP,
         "top_k": base.top_k,
@@ -262,14 +264,18 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Evaluate agent answers and tune the not-found threshold.")
     parser.add_argument("--questions", type=Path, default=Path("samples/retrieval_questions.json"))
     parser.add_argument("--run-dir", required=True, type=Path, help="Folder for Chroma and MLflow data.")
-    parser.add_argument("--thresholds", default=",".join(map(str, DEFAULT_THRESHOLDS)),
-                        help="Comma-separated similarity thresholds to try.")
+    parser.add_argument("--thresholds", default=None,
+                        help="Comma-separated similarity thresholds to try (BM25 default: only 0).")
     parser.add_argument("--model", default=None, help="Ollama model tag (default: llm.DEFAULT_MODEL).")
     parser.add_argument("--qa-prompt", default="qa_v2", help="Prompt version in prompts/.")
+    parser.add_argument("--search", choices=["minilm", "bm25"], default="minilm")
     args = parser.parse_args()
-    thresholds = [float(t) for t in args.thresholds.split(",") if t.strip()]
+    # BM25 scores are not between 0 and 1, so the MiniLM thresholds make no sense for it.
+    default = (0.0,) if args.search == "bm25" else DEFAULT_THRESHOLDS
+    thresholds = ([float(t) for t in args.thresholds.split(",") if t.strip()]
+                  if args.thresholds else list(default))
     try:
-        evaluate(args.questions, args.run_dir, thresholds, args.model, args.qa_prompt)
+        evaluate(args.questions, args.run_dir, thresholds, args.model, args.qa_prompt, args.search)
     except (OSError, KeyError, ValueError) as exc:
         parser.exit(1, f"{exc}\n")
 
