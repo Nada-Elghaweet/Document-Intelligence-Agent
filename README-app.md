@@ -1,0 +1,91 @@
+# App, pipeline, Docker and CI
+
+The Streamlit app lets a user upload a PDF and ask questions about it. Answers cite pages like `[p. 3]`.
+The app only calls the team's modules: Areej's PDF processing, Manar's retrieval and Maya's agent.
+
+| File | What it does |
+|---|---|
+| `app.py` | The Streamlit app: upload, chat, evidence, 👍/👎, page menu, Stats page |
+| `pipeline.py` | `ingest()`: check, read, split and index a PDF. `ask()`: answer a question. Turns errors into clear messages |
+| `config.yaml`, `config.py` | Settings in one place (top-k, threshold, model, Ollama address, timeout, upload limits) |
+| `feedback.py` | Saves 👍/👎 ratings |
+| `metrics.py` | Saves answer metrics and computes the Stats page numbers |
+| `Dockerfile`, `docker-compose.yml`, `docker-compose.cpu.yml` | Run the app (and Ollama) in Docker |
+| `.github/workflows/ci.yml` | GitHub checks on every pull request and push to `main` |
+
+## Run the app
+
+Python 3.11 or newer.
+
+```powershell
+python -m venv .venv
+.venv\Scripts\python -m pip install -r requirements.txt
+.venv\Scripts\python -m streamlit run app.py
+```
+
+Open http://localhost:8501 and upload a PDF. The first upload is slow while the search model loads.
+
+In the sidebar, **Answers from** has two modes:
+
+- **Demo (no AI):** quotes the closest text. Works without Ollama. Use it to try the app on any laptop.
+- **Qwen (Ollama):** real answers. Needs Ollama running with `qwen3:4b-instruct` (see `README-qwen-answers.md`).
+
+Scanned pages need Tesseract (see `README.md`). Without it, scanned PDFs say "No readable text was found".
+
+## Settings
+
+Edit `config.yaml`. These environment variables override the `llm` section (Docker uses them):
+
+| Variable | Default | Notes |
+|---|---|---|
+| `QWEN_MODEL` | `qwen3:4b-instruct` | Ollama model tag |
+| `OLLAMA_URL` | `http://127.0.0.1:11434` | Ollama in Docker on the host: `http://127.0.0.1:11435` |
+| `LLM_TIMEOUT_S` | `120` | Raise it on a CPU, for example `600` |
+
+Chunk size and the embedding model are set in Manar's `prepare_chunks.py` and `retrieval.py`. The app shows them under **Settings**.
+
+## Pages
+
+| Page | What it shows |
+|---|---|
+| Chat | Questions and answers with page citations, evidence, and 👍/👎 |
+| Summary, Study, Read | New features, filled in by teammates. They need Qwen mode |
+| Stats | Answers, typical and slowest time, % not found, % errors, errors by type, % 👍. Filter by Qwen or Demo |
+
+Stats and ratings are saved in the `monitoring/` folder on the computer that runs the app (`answers.jsonl`, `feedback.jsonl`).
+They hold metadata only: **never the question, the answer or PDF text.** The folder is not committed to git.
+
+## Docker
+
+```powershell
+docker compose up -d --build                                                  # NVIDIA GPU laptop
+docker compose -f docker-compose.yml -f docker-compose.cpu.yml up -d --build  # laptop without a GPU
+```
+
+This starts Ollama, downloads Qwen once (about 2.5 GB), then starts the app at http://localhost:8501.
+Stop everything with `docker compose down` (add the same `-f` files for the CPU version).
+
+To run only the app, without Ollama (Demo mode):
+
+```powershell
+docker build -t doc-agent-app .
+docker run --rm -p 127.0.0.1:8503:8501 doc-agent-app
+```
+
+The image includes Tesseract and the search model, runs as a normal user, and works offline once built.
+The search index and the `monitoring/` folder are kept in Docker volumes, so they survive restarts.
+
+## Tests and CI
+
+```powershell
+.venv\Scripts\python -m pip install -r requirements-dev.txt
+.venv\Scripts\python -m pytest -q tests
+```
+
+Tests use a fake model and a fake search, so they need no GPU, Ollama or Chroma.
+
+On every pull request and push to `main`, GitHub runs two jobs:
+
+1. **test:** `ruff` (code style) and all tests, with Tesseract installed so the OCR tests run too.
+   Six older files are skipped by `ruff` for now because they had warnings before CI existed.
+2. **docker:** builds the image, starts it, checks the app answers, and checks it does not run as root.
