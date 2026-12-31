@@ -6,6 +6,7 @@ Text from the PDF, the model and the user is always escaped before it is drawn.
 
 from __future__ import annotations
 
+import base64
 import html
 import re
 from pathlib import Path
@@ -64,12 +65,77 @@ export default function ({ parentElement, data, setTriggerValue }) {
 }
 """
 
+# Read page: the page text with a small bar that appears under the selected words.
+# isolate_styles=False, so style.css applies and the browser can read the selection.
+_SELECT_HTML = """<div class="ox-page ox-select"><p class="ox-doc"></p><p class="ox-soft ox-number"></p>
+<div class="ox-buddy-bar" role="toolbar" aria-label="ORBIX" hidden></div></div>"""
+_SELECT_JS = r"""
+export default function ({ parentElement, data, setTriggerValue }) {
+  const root = parentElement.querySelector(".ox-select");
+  const words = root.querySelector(".ox-doc"), bar = root.querySelector(".ox-buddy-bar");
+  if (words.textContent !== data.text) words.textContent = data.text;
+  root.querySelector(".ox-number").textContent = data.number;
+  let text = "", pressing = false;
+
+  const icon = document.createElement("img");
+  icon.src = data.icon; icon.alt = "";
+  const note = document.createElement("span");
+  note.textContent = "Select a shorter part";
+  const buttons = Object.entries(data.actions).map(([action, label]) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.textContent = label;
+    b.onclick = () => {
+      setTriggerValue("pick", { action, text });
+      // On a phone the panel is under the page, so scroll to it only when it is out of view.
+      const panel = document.querySelector(".st-key-ox-buddy");
+      if (panel?.getBoundingClientRect().top > window.innerHeight - 80) panel.scrollIntoView();
+    };
+    return b;
+  });
+  bar.replaceChildren(icon, note, ...buttons);
+
+  function update() {
+    const selection = document.getSelection();
+    bar.hidden = true;
+    if (pressing || !selection.rangeCount || selection.isCollapsed) return;
+    const range = selection.getRangeAt(0).cloneRange();
+    if (!range.intersectsNode(words)) return;
+    // Keep only the part inside the page text.
+    if (!words.contains(range.startContainer)) range.setStart(words, 0);
+    if (!words.contains(range.endContainer)) range.setEnd(words, words.childNodes.length);
+    text = range.toString().trim();
+    if (!text) return;
+    const tooLong = text.length > data.max;
+    note.hidden = !tooLong;
+    buttons.forEach((b) => { b.hidden = tooLong; });
+    bar.hidden = false;
+    const box = root.getBoundingClientRect(), end = [...range.getClientRects()].at(-1);
+    const top = Math.min(end.bottom + 8, window.innerHeight - bar.offsetHeight - 12);
+    bar.style.top = `${Math.max(top - box.top, 0)}px`;
+    bar.style.left = `${Math.max(Math.min(end.right - box.left - 40, box.width - bar.offsetWidth - 8), 8)}px`;
+  }
+
+  // This function runs again on every rerun, so drop the listeners of the last run first.
+  root.oxStop?.abort();
+  const stop = root.oxStop = new AbortController(), on = { signal: stop.signal };
+  bar.addEventListener("pointerdown", (e) => e.stopPropagation(), on);
+  bar.addEventListener("mousedown", (e) => e.preventDefault(), on);  // keep the text selected
+  document.addEventListener("pointerdown", () => { pressing = true; }, on);
+  for (const name of ["pointerup", "pointercancel"])
+    document.addEventListener(name, () => { pressing = false; setTimeout(update); }, on);
+  document.addEventListener("selectionchange", update, on);
+  update();
+  return () => stop.abort();
+}
+"""
+
 _answer_component = None
+_select_component = None
 
 
 def setup() -> None:
     """Page settings, CSS and logo. Call once, before any other Streamlit call."""
-    global _answer_component
+    global _answer_component, _select_component
     st.set_page_config(page_title="ORBIX", page_icon=str(_ASSETS / "orbix-mark.svg"), layout="wide")
     st.html(f"<style>{(_HERE / 'style.css').read_text(encoding='utf-8')}</style>")
     dark = getattr(getattr(st, "context", None), "theme", None)
@@ -79,6 +145,9 @@ def setup() -> None:
     if v2 is not None:
         _answer_component = v2.component(
             "orbix_answer", html='<div class="a"></div>', css=_ANSWER_CSS, js=_ANSWER_JS
+        )
+        _select_component = v2.component(
+            "orbix_select", html=_SELECT_HTML, js=_SELECT_JS, isolate_styles=False
         )
 
 
@@ -112,7 +181,7 @@ def mode_status(qwen: bool, reachable: bool) -> None:
         _html('<p class="ox-good">✓ Ollama connected</p>')
     else:
         _html('<p class="ox-bad">✕ Ollama not reachable</p>'
-              '<p class="ox-soft">Start Ollama, or switch to Demo.</p>')
+              '<p class="ox-soft">Start Ollama to get answers.</p>')
 
 
 def privacy_badge() -> None:
@@ -150,7 +219,7 @@ def model_error(key: str) -> None:
 
 
 def needs_qwen(key: str) -> None:
-    notice("info", key, "This page needs Qwen.", "Choose Qwen (Ollama) in the sidebar to use this page.")
+    notice("info", key, "This page needs Qwen.", "The app was started in Demo mode, which has no AI.")
 
 
 def thinking(label: str = "Searching the document...") -> None:
@@ -264,3 +333,38 @@ def flashcard(card: dict, key: str) -> None:
 def reading_page(number: int, text: str, highlight: str = "") -> None:
     _html(f'<div class="ox-page"><p class="ox-doc">{_marked(text, highlight)}</p>'
           f'<p class="ox-soft" style="text-align:center;margin-top:1.25rem">{number}</p></div>')
+
+
+def _buddy_icon() -> str:
+    svg = (_ASSETS / "orbix-student.svg").read_bytes()
+    return "data:image/svg+xml;base64," + base64.b64encode(svg).decode()
+
+
+def selectable_page(number: int, text: str, actions: dict[str, str], max_chars: int) -> dict | None:
+    """A page the user can select text on. Returns {'action', 'text'} when a button is pressed."""
+    if _select_component is None:  # old Streamlit: the paste box still works
+        reading_page(number, text)
+        return None
+    return _select_component(
+        data={"number": number, "text": text, "actions": actions, "max": max_chars, "icon": _buddy_icon()},
+        key="ox-select", on_pick_change=lambda: None).pick
+
+
+def buddy_panel():
+    """The panel next to the page. Use it as: with buddy_panel(): ..."""
+    panel = st.container(key="ox-buddy")
+    with panel:
+        _html(f'<div class="ox-buddy-title"><img src="{_buddy_icon()}" alt=""><strong>ORBIX</strong></div>')
+    return panel
+
+
+def buddy_hint() -> None:
+    _html('<p class="ox-soft">Select text on the page, then press Explain, Summary or Quiz.</p>')
+
+
+def buddy_quote(label: str, text: str, page: int) -> None:
+    """What the answer is about: the button and the start of the selected text."""
+    short = " ".join(text.split())
+    short = short if len(short) <= 160 else short[:160].rstrip() + "…"
+    _html(f'<p class="ox-soft">{html.escape(label)}, page {page}</p>'
+          f'<p class="ox-doc ox-buddy-quote">{html.escape(short)}</p>')

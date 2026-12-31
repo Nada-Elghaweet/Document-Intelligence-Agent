@@ -196,7 +196,7 @@
       "targets": [
         {
           "refId": "A",
-          "expr": "100 * sum(doc_agent_not_found_total{mode=~\"$mode\"}) / sum(doc_agent_answers_total{mode=~\"$mode\"})",
+          "expr": "100 * sum(doc_agent_not_found_total{mode=~\"$mode\",feature=\"chat\"}) / sum(doc_agent_answers_total{mode=~\"$mode\",feature=\"chat\"})",
           "datasource": {
             "type": "prometheus",
             "uid": "prometheus"
@@ -405,6 +405,55 @@
           "color": {
             "mode": "fixed",
             "fixedColor": "red"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "orientation": "horizontal",
+        "displayMode": "basic",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        }
+      }
+    },
+    {
+      "id": 9,
+      "type": "bargauge",
+      "title": "Answers by feature",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "h": 7,
+        "w": 24,
+        "x": 0,
+        "y": 14
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (feature) (doc_agent_answers_total{mode=~\"$mode\"})",
+          "legendFormat": "{{feature}}",
+          "instant": true,
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "blue"
           }
         },
         "overrides": []

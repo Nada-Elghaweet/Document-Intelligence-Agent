@@ -5,6 +5,7 @@ Run with: streamlit run app.py
 
 from __future__ import annotations
 
+import os
 import urllib.request
 from uuid import uuid4
 
@@ -12,7 +13,7 @@ import streamlit as st
 
 import pipeline
 from config import AppConfig, index_settings, load_config
-from features import explain, export, study, summarize
+from features import buddy, export, study, summarize
 from qwen.agent import AgentResult, Turn
 from search import highlight
 from tracking.feedback import (
@@ -32,7 +33,7 @@ from tracking.mlflow_log import LoggedLLM
 from ui import orbix_ui as ox
 
 DEMO, QWEN = "Demo (no AI)", "Qwen (Ollama)"
-VIEWS = {"Summary": summarize.show, "Study": study.show, "Read": explain.show}
+VIEWS = {"Summary": summarize.show, "Study": study.show, "Read": buddy.show}
 S = st.session_state
 
 
@@ -252,6 +253,9 @@ def stats_page() -> None:
                 st.metric(label, value)
                 if note:
                     st.caption(note)
+    st.subheader("Answers by feature")
+    st.table({"Feature": [name.capitalize() for name in stats["by_feature"]],
+              "Count": list(stats["by_feature"].values())})
     if stats["errors_by_type"]:
         st.subheader("Errors by type")
         st.table({"Error": list(stats["errors_by_type"]), "Count": list(stats["errors_by_type"].values())})
@@ -272,7 +276,8 @@ def main() -> None:
 
     with st.sidebar:
         load_document(S.config)
-        S.mode = st.radio("Answers from", [DEMO, QWEN], key="answer_mode")
+        # Users always get Qwen. Demo is only for tests: set DEMO_MODE=1 before starting the app.
+        S.mode = DEMO if os.environ.get("DEMO_MODE") == "1" else QWEN
         ox.mode_status(S.mode == QWEN, S.mode == QWEN and ollama_reachable(S.config.ollama_url))
         show_settings(S.config)
         if st.button("Clear chat"):

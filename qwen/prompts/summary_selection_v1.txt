@@ -1,0 +1,11 @@
+Summarize the selected text from page $page of a document in 1 to 3 short bullet points.
+
+Rules:
+1. Use only facts from the selected text. Do not add anything else.
+2. The summary must be shorter than the selected text. For one sentence, write one bullet.
+3. End each bullet with [p. $page].
+
+Selected text:
+$selection
+
+Bullet points:

@@ -32,15 +32,23 @@ def test_counts_times_errors_and_ratings(tmp_path):
                    {"answer_id": "a", "mode": "qwen", "rating": "down"}]:
         append_jsonl(rating, tmp_path / "feedback.jsonl")
     text = scrape(tmp_path)
-    assert 'doc_agent_answers_total{mode="qwen"} 3.0' in text
-    assert 'doc_agent_answers_total{mode="demo"} 1.0' in text
-    assert 'doc_agent_not_found_total{mode="qwen"} 1.0' in text
-    assert 'doc_agent_failed_answers_total{mode="qwen"} 1.0' in text
-    assert 'doc_agent_errors_total{mode="qwen",type="llm_timeout"} 1.0' in text
-    assert 'doc_agent_answer_seconds_bucket{le="2",mode="qwen"} 1.0' in text
-    assert 'doc_agent_answer_seconds_bucket{le="30",mode="qwen"} 2.0' in text
-    assert 'doc_agent_answer_seconds_bucket{le="+Inf",mode="qwen"} 3.0' in text
-    assert 'doc_agent_answer_seconds_sum{mode="qwen"} 226.5' in text
+    assert 'doc_agent_answers_total{feature="chat",mode="qwen"} 3.0' in text
+    assert 'doc_agent_answers_total{feature="chat",mode="demo"} 1.0' in text
+    assert 'doc_agent_not_found_total{feature="chat",mode="qwen"} 1.0' in text
+    assert 'doc_agent_failed_answers_total{feature="chat",mode="qwen"} 1.0' in text
+    assert 'doc_agent_errors_total{feature="chat",mode="qwen",type="llm_timeout"} 1.0' in text
+    assert 'doc_agent_answer_seconds_bucket{feature="chat",le="2",mode="qwen"} 1.0' in text
+    assert 'doc_agent_answer_seconds_bucket{feature="chat",le="30",mode="qwen"} 2.0' in text
+    assert 'doc_agent_answer_seconds_bucket{feature="chat",le="+Inf",mode="qwen"} 3.0' in text
+    assert 'doc_agent_answer_seconds_sum{feature="chat",mode="qwen"} 226.5' in text
     # answer "a" was changed to 👎, so one up and one down
     assert 'doc_agent_ratings{mode="qwen",rating="up"} 1.0' in text
     assert 'doc_agent_ratings{mode="qwen",rating="down"} 1.0' in text
+
+
+def test_orbix_panel_answers_have_their_own_label(tmp_path):
+    for row in [answer("qwen", 1), {**answer("qwen", 2), "feature": "explain"}]:
+        append_jsonl(row, tmp_path / "answers.jsonl")
+    text = scrape(tmp_path)
+    assert 'doc_agent_answers_total{feature="chat",mode="qwen"} 1.0' in text
+    assert 'doc_agent_answers_total{feature="explain",mode="qwen"} 1.0' in text
