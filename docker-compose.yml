@@ -90,6 +90,8 @@ services:
     profiles: [monitoring]
     restart: unless-stopped
     command: ["python", "-m", "tracking.metrics_exporter"]
+    healthcheck:                          # the image's own check is for the app's port 8501
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:9101/metrics', timeout=3)"]
     volumes:
       - monitoring:/app/monitoring:ro
 
@@ -98,6 +100,8 @@ services:
     profiles: [monitoring]
     restart: unless-stopped
     command: ["mlflow", "ui", "--backend-store-uri", "sqlite:////app/runs/mlflow.db", "--host", "0.0.0.0", "--port", "5000"]
+    healthcheck:                          # the image's own check is for the app's port 8501
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/health', timeout=3)"]
     volumes:
       - runs:/app/runs
     ports:
