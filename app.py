@@ -6,7 +6,6 @@ Run with: streamlit run app.py
 from __future__ import annotations
 
 import os
-import urllib.request
 from uuid import uuid4
 
 import streamlit as st
@@ -43,16 +42,6 @@ def get_retriever(chroma_dir: str):
     from search.retrieval import Retriever
 
     return Retriever(chroma_dir)
-
-
-@st.cache_data(ttl=10, show_spinner=False)
-def ollama_reachable(url: str) -> bool:
-    """Quick check for the sidebar, so the user always sees if Ollama is up."""
-    try:
-        with urllib.request.urlopen(f"{url.rstrip('/')}/api/tags", timeout=1):
-            return True
-    except OSError:
-        return False
 
 
 def load_document(config: AppConfig) -> None:
@@ -278,11 +267,9 @@ def main() -> None:
         load_document(S.config)
         # Users always get Qwen. Demo is only for tests: set DEMO_MODE=1 before starting the app.
         S.mode = DEMO if os.environ.get("DEMO_MODE") == "1" else QWEN
-        ox.mode_status(S.mode == QWEN, S.mode == QWEN and ollama_reachable(S.config.ollama_url))
         show_settings(S.config)
         if st.button("Clear chat"):
             S.chat, S.selected = [], None
-        ox.privacy_badge()
 
     page.run()
 
