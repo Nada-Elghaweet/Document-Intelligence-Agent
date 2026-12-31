@@ -1,7 +1,6 @@
-"""Reading mode: explain text that the user picked from a page."""
+"""Explain text that the user picked from a page. The Read page itself is in features/buddy.py."""
 
 from qwen.agent import _format_context, check_citations
-from qwen.llm import LLMError
 from qwen.prompts import render_prompt
 
 TOP_K = 4
@@ -32,29 +31,3 @@ def explain(selection, page, document, llm, retriever):
                            context=_format_context(context))
     reply = llm.generate(prompt, max_tokens=350).text
     return check_citations(reply, {int(c["pdf_page_index"]) for c in context})[0]
-
-
-def show(document, llm, retriever):
-    import streamlit as st  # imported here because the GitHub checks do not install it
-
-    from ui import orbix_ui as ox
-    st.title("Read")
-    left, right = st.columns([3, 2], gap="large")
-    with left:
-        page = st.number_input("Page", 1, document.page_count, 1)
-        ox.reading_page(page, page_text(document.chunks, page) or "This page has no text.")
-    with right:
-        selection = st.text_area("Copy the text you don't understand and paste it here",
-                                 max_chars=1000, height=140)
-        if st.button("Explain", type="primary") and selection.strip():
-            llm.question = selection.strip()  # shown next to this call in MLflow
-            waiting = st.empty()
-            with waiting:
-                ox.thinking("Thinking...")
-            try:
-                text = explain(selection.strip(), page, document, llm, retriever)
-                waiting.empty()
-                ox.answer(text, "read")
-            except LLMError as exc:
-                waiting.empty()
-                ox.notice("error", "read", "Qwen could not finish.", str(exc))

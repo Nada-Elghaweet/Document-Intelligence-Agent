@@ -8,6 +8,7 @@ The app only calls the team's modules: Areej's PDF processing, Manar's retrieval
 | `app.py` | The Streamlit app: upload, chat, evidence, 👍/👎, page menu, Stats page |
 | `pipeline.py` | `ingest()`: check, read, split and index a PDF. `ask()`: answer a question. Turns errors into clear messages |
 | `config.yaml`, `config.py` | Settings in one place (top-k, threshold, model, Ollama address, timeout, upload limits) |
+| `features/buddy.py` | The Read page: select text, then Explain, Summary or Quiz in the ORBIX panel |
 | `tracking/feedback.py` | Saves 👍/👎 ratings |
 | `features/export.py` | Save buttons: chat and summary as Markdown or PDF; quiz and flashcards also as CSV. Files go to the browser, nothing is saved on the computer |
 | `tracking/metrics.py` | Saves answer metrics and computes the Stats page numbers |
@@ -27,10 +28,9 @@ python -m venv .venv
 
 Open http://localhost:8501 and upload a PDF. The first upload is slow while the search model loads.
 
-In the sidebar, **Answers from** has two modes:
+Answers come from Qwen, so Ollama must be running with `qwen3:4b-instruct` (see `README-qwen-answers.md`).
 
-- **Demo (no AI):** quotes the closest text. Works without Ollama. Use it to try the app on any laptop.
-- **Qwen (Ollama):** real answers. Needs Ollama running with `qwen3:4b-instruct` (see `README-qwen-answers.md`).
+For tests without Ollama, set `DEMO_MODE=1` before starting the app. Demo mode has no AI: Chat quotes the closest text.
 
 Scanned pages need Tesseract (see `README.md`). Without it, scanned PDFs say "No readable text was found".
 
@@ -43,6 +43,7 @@ Edit `config.yaml`. These environment variables override the `llm` section (Dock
 | `QWEN_MODEL` | `qwen3:4b-instruct` | Ollama model tag |
 | `OLLAMA_URL` | `http://127.0.0.1:11434` | Ollama in Docker on the host: `http://127.0.0.1:11435` |
 | `LLM_TIMEOUT_S` | `120` | Raise it on a CPU, for example `600` |
+| `DEMO_MODE` | not set | `1` starts the app without AI, for tests |
 
 Chunk size and the embedding model are set in Manar's `pdf/prepare_chunks.py` and `search/retrieval.py`. The app shows them under **Settings**.
 
@@ -51,8 +52,9 @@ Chunk size and the embedding model are set in Manar's `pdf/prepare_chunks.py` an
 | Page | What it shows |
 |---|---|
 | Chat | Questions and answers with page citations, evidence, and 👍/👎 |
-| Summary, Study, Read | New features, filled in by teammates. They need Qwen mode |
-| Stats | Answers, typical and slowest time, % not found, % errors, errors by type, % 👍. Filter by Qwen or Demo |
+| Summary, Study | Summary of the whole PDF, quiz and flashcards. They need Qwen |
+| Read | Select text on a page, then press Explain, Summary or Quiz. The answer appears in the ORBIX panel. Text can also be pasted |
+| Stats | Answers (also by feature), typical and slowest time, % not found, % errors, errors by type, % 👍. Filter by Qwen or Demo |
 
 Stats and ratings are saved in the `monitoring/` folder on the computer that runs the app (`answers.jsonl`, `feedback.jsonl`).
 They hold metadata only: **never the question, the answer or PDF text.** The folder is not committed to git.
@@ -74,7 +76,7 @@ To run only the app, without Ollama (Demo mode):
 
 ```powershell
 docker build -t doc-agent-app .
-docker run --rm -p 127.0.0.1:8503:8501 doc-agent-app
+docker run --rm -e DEMO_MODE=1 -p 127.0.0.1:8503:8501 doc-agent-app
 ```
 
 The image includes Tesseract and the search model, runs as a normal user, and works offline once built.
@@ -94,7 +96,7 @@ docker compose --profile monitoring up -d --build
 | Prometheus | http://localhost:9090 | Reads those numbers every 15 seconds and keeps their history |
 | Grafana | http://localhost:3000 | Opens the "Document Intelligence Agent" dashboard, no login needed to view |
 
-The dashboard shows answers, typical and slowest-5% time, % not found, % errors, % 👍, time over time and errors by type,
+The dashboard shows answers, typical and slowest-5% time, % not found, % errors, % 👍, time over time, errors by type and answers by feature,
 filtered by Qwen or Demo. The Grafana admin password is `admin` unless you set `GRAFANA_ADMIN_PASSWORD`.
 Stop with `docker compose --profile monitoring down`.
 

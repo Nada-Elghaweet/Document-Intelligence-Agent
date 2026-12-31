@@ -1,7 +1,13 @@
 import json
 
 from qwen.agent import AgentResult
-from tracking.metrics import answer_record, append_jsonl, read_jsonl, summarize_answers
+from tracking.metrics import (
+    answer_record,
+    append_jsonl,
+    buddy_record,
+    read_jsonl,
+    summarize_answers,
+)
 
 
 def answer(total_s=1.0, not_found=False, errors=()):
@@ -41,3 +47,10 @@ def test_summarize_empty():
     stats = summarize_answers([], [])
     assert stats["answers"] == 0
     assert stats["median_s"] is None and stats["thumbs_up_pct"] is None
+
+
+def test_orbix_panel_answers_count_but_do_not_change_not_found():
+    buddy = buddy_record("b1", "explain", 2.0, model="m", error=None)
+    stats = summarize_answers([answer(not_found=True), buddy], [])
+    assert stats["by_feature"] == {"chat": 1, "explain": 1}
+    assert (stats["answers"], stats["not_found_pct"]) == (2, 100.0)

@@ -23,7 +23,7 @@ from prometheus_client.core import (
 from prometheus_client.registry import Collector
 
 from tracking.feedback import FEEDBACK_FILE, load_feedback
-from tracking.metrics import ANSWERS_FILE, read_jsonl
+from tracking.metrics import ANSWERS_FILE, feature_of, read_jsonl
 
 BUCKETS = (0.5, 1, 2, 5, 10, 20, 30, 60, 120, 300)   # seconds; the proposal targets p95 <= 30 s on CPU
 
@@ -35,22 +35,24 @@ class StatsCollector(Collector):
 
     def collect(self):
         answers = read_jsonl(self.answers_file)
-        total = CounterMetricFamily("doc_agent_answers", "Answers given", labels=["mode"])
-        not_found = CounterMetricFamily("doc_agent_not_found", "Answers that were not found", labels=["mode"])
+        # feature: chat, or explain, summary and quiz from the ORBIX panel on the Read page
+        labels = ["mode", "feature"]
+        total = CounterMetricFamily("doc_agent_answers", "Answers given", labels=labels)
+        not_found = CounterMetricFamily("doc_agent_not_found", "Answers that were not found", labels=labels)
         failed = CounterMetricFamily("doc_agent_failed_answers", "Answers with at least one error",
-                                     labels=["mode"])
-        errors = CounterMetricFamily("doc_agent_errors", "Errors by type", labels=["mode", "type"])
-        seconds = HistogramMetricFamily("doc_agent_answer_seconds", "Time per answer", labels=["mode"])
-        for mode in sorted({a["mode"] for a in answers}):
-            rows = [a for a in answers if a["mode"] == mode]
-            total.add_metric([mode], len(rows))
-            not_found.add_metric([mode], sum(a["not_found"] for a in rows))
-            failed.add_metric([mode], sum(bool(a["errors"]) for a in rows))
+                                     labels=labels)
+        errors = CounterMetricFamily("doc_agent_errors", "Errors by type", labels=[*labels, "type"])
+        seconds = HistogramMetricFamily("doc_agent_answer_seconds", "Time per answer", labels=labels)
+        for group in sorted({(a["mode"], feature_of(a)) for a in answers}):
+            rows = [a for a in answers if (a["mode"], feature_of(a)) == group]
+            total.add_metric(group, len(rows))
+            not_found.add_metric(group, sum(a["not_found"] for a in rows))
+            failed.add_metric(group, sum(bool(a["errors"]) for a in rows))
             for kind, count in sorted(Counter(e for a in rows for e in a["errors"]).items()):
-                errors.add_metric([mode, kind], count)
+                errors.add_metric([*group, kind], count)
             times = [a["latency"]["total_s"] for a in rows if a["latency"].get("total_s") is not None]
             buckets = [(str(b), sum(t <= b for t in times)) for b in BUCKETS] + [("+Inf", len(times))]
-            seconds.add_metric([mode], buckets, sum(times))
+            seconds.add_metric(group, buckets, sum(times))
 
         # A user can change a rating, so this is a gauge of the latest rating per answer.
         ratings = GaugeMetricFamily("doc_agent_ratings", "Latest 👍/👎 per rated answer",
