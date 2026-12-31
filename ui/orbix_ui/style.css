@@ -46,9 +46,16 @@
 [data-testid="stChatInput"] > div { border-color: var(--ox-soft); }
 [class*="st-key-ox-q-"] { align-self: flex-end; width: fit-content !important; max-width: 80%; background: var(--ox-bubble); border-radius: 18px 18px 4px 18px; padding: 0.7rem 1.1rem; }
 [class*="st-key-ox-q-"] * { color: #FFFFFF !important; font-family: inherit; white-space: pre-wrap; }
+/* 👍/👎: the picked one is filled (dark in light mode, light in dark mode), so the choice is visible */
+[data-testid="stFeedbackButton"], [data-testid="stFeedbackButtonActive"] { border-radius: 6px; padding: 0.25rem; }
+[data-testid="stFeedbackButton"]:hover { background: var(--ox-panel); }
+[data-testid="stFeedbackButtonActive"] { background: var(--ox-ink); }
+[data-testid="stFeedbackButtonActive"] [data-testid="stIconMaterial"] { color: light-dark(#FFFFFF, #14272B) !important; }
 
-/* Evidence panel: page first, excerpts under it */
-.st-key-ox-evidence { background: var(--ox-panel); border: 1px solid var(--ox-line); padding: 1.25rem; }
+/* Evidence panel: page first, excerpts under it. Capped height with its own scroll,
+   so a long page doesn't push the chat down. */
+.st-key-ox-evidence { background: var(--ox-panel); border: 1px solid var(--ox-line); padding: 1.25rem;
+                      max-height: 70vh; overflow-y: auto; }
 .ox-page { background: light-dark(#FFFFFF, #142326); border: 1px solid var(--ox-line); padding: 1.5rem; }
 
 /* Notices: icon and words first, colour second */
